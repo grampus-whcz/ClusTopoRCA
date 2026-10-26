@@ -20,8 +20,8 @@ def extract_json_from_llm_response(text: str) -> str:
 def get_tool_agent_class(dataset: str):
     if dataset == "Telecom":
         from camel.agents.tool_agents.Telecom_local_script_tool_agent_5tools_fast import LocalScriptToolAgent
-        SCRIPT_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new/Telecom_utils"
-        BASE_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new"
+        SCRIPT_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1/Telecom_utils"
+        BASE_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1"
         
         clustering_query = f"""# How to Generate General Root Cause Analysis (RCA) Process for Microservices with Multimodal Data
 For microservice fault RCA using logs, metrics, and traces, follow this streamlined 4-step framework, leveraging the system’s dependency chain to pinpoint root causes:
@@ -43,8 +43,8 @@ You MUST respond ONLY with a JSON object containing the following keys:
         return LocalScriptToolAgent, SCRIPT_DIR, BASE_DIR, clustering_query
     elif dataset == "Bank":
         from camel.agents.tool_agents.local_script_tool_agent_5tools_fast import LocalScriptToolAgent
-        SCRIPT_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new/Bank_utils"
-        BASE_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new"
+        SCRIPT_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1/Bank_utils"
+        BASE_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1"
         
         clustering_query = f"""# How to Generate General Root Cause Analysis (RCA) Process for Microservices with Multimodal Data
 For microservice fault RCA using logs, metrics, and traces, follow this streamlined 4-step framework, leveraging the system’s dependency chain to pinpoint root causes:
@@ -104,8 +104,8 @@ You MUST respond ONLY with a JSON object containing the following keys:
         return LocalScriptToolAgent, SCRIPT_DIR, BASE_DIR, clustering_query
     elif dataset in ("Market/cloudbed-1", "Market/cloudbed-2"):
         from camel.agents.tool_agents.Market_local_script_tool_agent_5tools_fast_new import LocalScriptToolAgent
-        SCRIPT_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new/Market_utils"
-        BASE_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new"
+        SCRIPT_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1/Market_utils"
+        BASE_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1"
         
         clustering_query = f"""# How to Generate General Root Cause Analysis (RCA) Process for Microservices with Multimodal Data
 For microservice fault RCA using logs, metrics, and traces, follow this streamlined 4-step framework, leveraging the system’s dependency chain to pinpoint root causes:

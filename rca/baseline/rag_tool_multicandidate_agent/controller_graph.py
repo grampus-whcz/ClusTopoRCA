@@ -226,7 +226,7 @@ def control_loop(dataset: str, objective: str, plan: str, ap, bp, logger, max_st
         # knowledge_graph_name = f"{time_info['dataset']}_cluster_window_anomaly_report_{date_online}_{output_suffix}_programmatic_rca_summary.json"
         # knowledge_graph_name = f"{time_info['dataset']}_cluster_window_anomaly_report_{date_online}_{output_suffix}_llm_rca_summary.json"
         knowledge_graph_name = f"{time_info['dataset']}_cluster_window_anomaly_report_{date_online}_{output_suffix}_merged_rca_summary.json"
-        knowledge_graph_path = f"/root/shared-nvme/work/timeSeries/OmniTransfer_new/{output_folder_name}/{knowledge_graph_name}"
+        knowledge_graph_path = f"/root/shared-nvme/work/timeSeries/OmniTransfer_new1/{output_folder_name}/{knowledge_graph_name}"
         logger.info(f"Knowledge graph RCA path: {knowledge_graph_path}")
         cluster_id_num = cluster_id.split()[-1]
         cluster_i_report = get_cluster_multi_grain_report(knowledge_graph_path, f"cluster_{cluster_id_num}")
@@ -536,7 +536,7 @@ def Market_parse_rca_task(task_description: str, cloudbed: str):
     output_suffix = f"{start_dt.strftime('%H%M')}_{end_dt.strftime('%H%M')}"
 
     # --- Load offline normal window from CSV based on online timestamps and cloudbed ---
-    csv_path = f"/root/shared-nvme/work/timeSeries/OmniTransfer_new/Market_utils/{cloudbed}_record_with_normal_intervals_new_new.csv"
+    csv_path = f"/root/shared-nvme/work/timeSeries/OmniTransfer_new1/Market_utils/{cloudbed}_record_with_normal_intervals_new_new.csv"
     if not os.path.exists(csv_path):
         raise FileNotFoundError(f"CSV file for {cloudbed} not found at {csv_path}")
 

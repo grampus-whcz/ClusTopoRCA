@@ -4,7 +4,7 @@ report generators.
 
 Source: results/score_cache/{dataset}.jsonl — the PC-based (CIRCA) RHT entity
 scores computed under RCAEval_py3.12 (causal-learn), one entry per query.
-Target: /root/shared-nvme/work/timeSeries/OmniTransfer_new/causal_sidecar/{dataset}.json
+Target: /root/shared-nvme/work/timeSeries/OmniTransfer_new1/causal_sidecar/{dataset}.json
 with keys f"{date_online}|{output_suffix}" (CST), matching the report
 filenames: {Bank,Telecom}_cluster_window_anomaly_report_{date_online}_{suffix}.txt
 and Market_cluster_window_anomaly_report_{date_online}_{suffix}.txt.
@@ -25,8 +25,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import openrca_data as od
 
 RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
-OUT_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new/causal_sidecar"
-OMNI = "/root/shared-nvme/work/timeSeries/OmniTransfer_new"
+OUT_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1/causal_sidecar"
+OMNI = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1"
 
 TZ8 = timezone(timedelta(hours=8))
 

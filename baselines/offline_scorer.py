@@ -7,14 +7,14 @@ What this module replicates (verified against the source scripts and the tool
 agents that the paper pipeline actually invokes —
 ``camel/agents/tool_agents/*_5tools_fast*.py``):
 
-* Bank    -> ``OmniTransfer_new/Bank_utils/Bank_cluster_window_analyze_anomalies_2.7.py``
+* Bank    -> ``OmniTransfer_new1/Bank_utils/Bank_cluster_window_analyze_anomalies_2.7.py``
              weights W_time=0.3, W_topo=0.4, W_count=0.3 (no component-weight
              multiplication in code); concentration window 4 min starting at
              the 3rd distinct anomaly timestamp (``ANALYSIS_START_TIMESTAMP_INDEX=2``);
              candidate filter count>=2, fallback >=1; hardcoded call-chain
              topology; in-degree score reversed (1 - in/max_in); reachable
              count = |descendants ∩ candidates| + 1.
-* Telecom -> ``OmniTransfer_new/Telecom_utils/14.Telecom_cluster_window_analyze_anomalies.3.3.py``
+* Telecom -> ``OmniTransfer_new1/Telecom_utils/14.Telecom_cluster_window_analyze_anomalies.3.3.py``
              active "tune5" block: W_time=0.025, W_topo=0.025, W_count=0.95
              (exactly the paper's commented defaults), multiplied by
              component_weight db=1.0 / os=0.9 / docker=0.85 (unknown 0.5);
@@ -23,7 +23,7 @@ agents that the paper pipeline actually invokes —
              (bidirectional) plus default os<->docker / os<->db host edges;
              in-degree score NOT reversed (in/max_in, code-as-run); reachable
              count = |all descendants| (no +1).
-* Market  -> ``OmniTransfer_new/Market_utils/15.Market_cluster_window_analyze_anomalies_3.3.py``
+* Market  -> ``OmniTransfer_new1/Market_utils/15.Market_cluster_window_analyze_anomalies_3.3.py``
              weights W_time=0.1, W_topo=0.8, W_count=0.1 (no component-weight
              multiplication); window 5 min from the 1st distinct timestamp
              (index 0); filter count>=3, fallback >=1; static Online-Boutique
@@ -81,7 +81,7 @@ from sklearn.cluster import DBSCAN
 IN_DEGREE_FLIP = False
 
 OMNITRANSFER_ROOT = os.environ.get(
-    "OMNITRANSFER_ROOT", "/root/shared-nvme/work/timeSeries/OmniTransfer_new")
+    "OMNITRANSFER_ROOT", "/root/shared-nvme/work/timeSeries/OmniTransfer_new1")
 ARTIFACT_DIR = {"Bank": "1204", "Telecom": "1216", "Market-1": "1215", "Market-2": "1215"}
 
 TZ8 = timezone(timedelta(hours=8))

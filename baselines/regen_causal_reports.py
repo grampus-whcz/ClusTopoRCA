@@ -2,9 +2,9 @@
 """Regenerate all 335 cluster-window reports with the four-dimension scorer.
 
 Invokes the *_causal.py scripts (faiss-env) per query:
-  Bank    -> OmniTransfer_new/1204_causal/
-  Telecom -> OmniTransfer_new/1216_causal/
-  Market  -> OmniTransfer_new/1215_causal/{c1,c2}/
+  Bank    -> OmniTransfer_new1/1204_causal/
+  Telecom -> OmniTransfer_new1/1216_causal/
+  Market  -> OmniTransfer_new1/1215_causal/{c1,c2}/
 Idempotent: skips queries whose report already exists.
 """
 import os
@@ -16,7 +16,7 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import openrca_data as od
 
-OMNI = "/root/shared-nvme/work/timeSeries/OmniTransfer_new"
+OMNI = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1"
 PY = "/root/shared-nvme/.conda/envs/faiss-env/bin/python"
 
 SPECS = {

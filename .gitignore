@@ -9,6 +9,7 @@ rca/baseline/rag_agent/
 RAG/
 *.log
 rca/api_config.yaml
+*.jsonl
 
 # exclude
 !experiments/

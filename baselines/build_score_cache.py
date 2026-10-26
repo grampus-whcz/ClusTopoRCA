@@ -7,7 +7,7 @@ For every query we store, once:
                  earliest_ts} from the offline ClusTopoRCA stage-3 scorer
                  (insertion order = the wo_llm merged ranking);
   * rht_scores — entity -> topology-parents RHT (causal consistency) score
-                 from OmniTransfer_new/causal_score_helper.py
+                 from OmniTransfer_new1/causal_score_helper.py
                  (``causal_def = topo_parent_rht_v1``): parents = the
                  dataset's global topology graph (the scoring scripts' own
                  construction), LinearRegression trained on the 30 min
@@ -31,7 +31,7 @@ import time
 import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, "/root/shared-nvme/work/timeSeries/OmniTransfer_new")
+sys.path.insert(0, "/root/shared-nvme/work/timeSeries/OmniTransfer_new1")
 
 import openrca_data as od
 import offline_scorer as osf

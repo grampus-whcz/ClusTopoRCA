@@ -18,7 +18,7 @@ The original execution output of the tool is also provided below for reference:
     t1 = datetime.now()
 
     # Initialize tool agent (assume scripts are in current working dir or known path)
-    SCRIPT_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new"  # <-- 配置你的脚本目录
+    SCRIPT_DIR = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1"  # <-- 配置你的脚本目录
     tool_agent = LocalScriptToolAgent(name="RCAAnalyzer", script_dir=SCRIPT_DIR)
 
     # Build prompt to ask LLM to output structured tool call

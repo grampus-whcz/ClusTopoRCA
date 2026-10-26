@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import offline_scorer as osf
 import openrca_data as od
 
-OMNI = "/root/shared-nvme/work/timeSeries/OmniTransfer_new"
+OMNI = "/root/shared-nvme/work/timeSeries/OmniTransfer_new1"
 Z_THRESH = 5.0
 DAY_CACHE = {}
 
