@@ -1,0 +1,830 @@
+dataset,condition,model,actual,pred,n
+Bank,pred,majority,JVM Out of Memory (OOM) Heap,high CPU usage,4
+Bank,pred,majority,high CPU usage,high CPU usage,27
+Bank,pred,majority,high JVM CPU load,high CPU usage,1
+Bank,pred,majority,high disk I/O read usage,high CPU usage,15
+Bank,pred,majority,high disk space usage,high CPU usage,2
+Bank,pred,majority,high memory usage,high CPU usage,6
+Bank,pred,majority,network latency,high CPU usage,23
+Bank,pred,majority,network packet loss,high CPU usage,28
+Bank,pred,rules,JVM Out of Memory (OOM) Heap,high CPU usage,2
+Bank,pred,rules,JVM Out of Memory (OOM) Heap,high disk space usage,1
+Bank,pred,rules,JVM Out of Memory (OOM) Heap,high memory usage,1
+Bank,pred,rules,high CPU usage,high CPU usage,23
+Bank,pred,rules,high CPU usage,high disk I/O read usage,2
+Bank,pred,rules,high CPU usage,high memory usage,1
+Bank,pred,rules,high CPU usage,network latency,1
+Bank,pred,rules,high JVM CPU load,high memory usage,1
+Bank,pred,rules,high disk I/O read usage,JVM Out of Memory (OOM) Heap,1
+Bank,pred,rules,high disk I/O read usage,high CPU usage,10
+Bank,pred,rules,high disk I/O read usage,high disk I/O read usage,3
+Bank,pred,rules,high disk I/O read usage,network latency,1
+Bank,pred,rules,high disk space usage,high CPU usage,1
+Bank,pred,rules,high disk space usage,high memory usage,1
+Bank,pred,rules,high memory usage,high CPU usage,1
+Bank,pred,rules,high memory usage,high disk I/O read usage,1
+Bank,pred,rules,high memory usage,high memory usage,2
+Bank,pred,rules,high memory usage,network latency,1
+Bank,pred,rules,high memory usage,network packet loss,1
+Bank,pred,rules,network latency,high CPU usage,12
+Bank,pred,rules,network latency,high JVM CPU load,1
+Bank,pred,rules,network latency,high memory usage,5
+Bank,pred,rules,network latency,network latency,1
+Bank,pred,rules,network latency,network packet loss,4
+Bank,pred,rules,network packet loss,high CPU usage,13
+Bank,pred,rules,network packet loss,high disk I/O read usage,1
+Bank,pred,rules,network packet loss,high disk space usage,2
+Bank,pred,rules,network packet loss,high memory usage,5
+Bank,pred,rules,network packet loss,network latency,3
+Bank,pred,rules,network packet loss,network packet loss,4
+Bank,pred,logistic,JVM Out of Memory (OOM) Heap,high disk I/O read usage,2
+Bank,pred,logistic,JVM Out of Memory (OOM) Heap,high disk space usage,1
+Bank,pred,logistic,JVM Out of Memory (OOM) Heap,high memory usage,1
+Bank,pred,logistic,high CPU usage,JVM Out of Memory (OOM) Heap,1
+Bank,pred,logistic,high CPU usage,high CPU usage,12
+Bank,pred,logistic,high CPU usage,high disk I/O read usage,2
+Bank,pred,logistic,high CPU usage,high disk space usage,1
+Bank,pred,logistic,high CPU usage,high memory usage,6
+Bank,pred,logistic,high CPU usage,network latency,4
+Bank,pred,logistic,high CPU usage,network packet loss,1
+Bank,pred,logistic,high JVM CPU load,high memory usage,1
+Bank,pred,logistic,high disk I/O read usage,high disk I/O read usage,8
+Bank,pred,logistic,high disk I/O read usage,high disk space usage,1
+Bank,pred,logistic,high disk I/O read usage,high memory usage,2
+Bank,pred,logistic,high disk I/O read usage,network latency,2
+Bank,pred,logistic,high disk I/O read usage,network packet loss,2
+Bank,pred,logistic,high disk space usage,high disk space usage,1
+Bank,pred,logistic,high disk space usage,high memory usage,1
+Bank,pred,logistic,high memory usage,high disk I/O read usage,2
+Bank,pred,logistic,high memory usage,high memory usage,1
+Bank,pred,logistic,high memory usage,network packet loss,3
+Bank,pred,logistic,network latency,high disk I/O read usage,2
+Bank,pred,logistic,network latency,high memory usage,2
+Bank,pred,logistic,network latency,network latency,6
+Bank,pred,logistic,network latency,network packet loss,13
+Bank,pred,logistic,network packet loss,high CPU usage,1
+Bank,pred,logistic,network packet loss,high disk I/O read usage,3
+Bank,pred,logistic,network packet loss,high disk space usage,4
+Bank,pred,logistic,network packet loss,high memory usage,5
+Bank,pred,logistic,network packet loss,network latency,4
+Bank,pred,logistic,network packet loss,network packet loss,11
+Bank,pred,gbdt,JVM Out of Memory (OOM) Heap,high CPU usage,4
+Bank,pred,gbdt,high CPU usage,high CPU usage,27
+Bank,pred,gbdt,high JVM CPU load,high CPU usage,1
+Bank,pred,gbdt,high disk I/O read usage,high CPU usage,15
+Bank,pred,gbdt,high disk space usage,high CPU usage,2
+Bank,pred,gbdt,high memory usage,high CPU usage,6
+Bank,pred,gbdt,network latency,high CPU usage,23
+Bank,pred,gbdt,network packet loss,high CPU usage,28
+Bank,oracle,majority,JVM Out of Memory (OOM) Heap,high CPU usage,4
+Bank,oracle,majority,high CPU usage,high CPU usage,27
+Bank,oracle,majority,high JVM CPU load,high CPU usage,1
+Bank,oracle,majority,high disk I/O read usage,high CPU usage,15
+Bank,oracle,majority,high disk space usage,high CPU usage,2
+Bank,oracle,majority,high memory usage,high CPU usage,6
+Bank,oracle,majority,network latency,high CPU usage,23
+Bank,oracle,majority,network packet loss,high CPU usage,28
+Bank,oracle,rules,JVM Out of Memory (OOM) Heap,high CPU usage,2
+Bank,oracle,rules,JVM Out of Memory (OOM) Heap,high disk I/O read usage,1
+Bank,oracle,rules,JVM Out of Memory (OOM) Heap,network packet loss,1
+Bank,oracle,rules,high CPU usage,high CPU usage,27
+Bank,oracle,rules,high JVM CPU load,high memory usage,1
+Bank,oracle,rules,high disk I/O read usage,high CPU usage,5
+Bank,oracle,rules,high disk I/O read usage,high disk I/O read usage,9
+Bank,oracle,rules,high disk I/O read usage,high disk space usage,1
+Bank,oracle,rules,high disk space usage,high CPU usage,1
+Bank,oracle,rules,high disk space usage,high disk space usage,1
+Bank,oracle,rules,high memory usage,high CPU usage,1
+Bank,oracle,rules,high memory usage,high disk I/O read usage,1
+Bank,oracle,rules,high memory usage,high disk space usage,1
+Bank,oracle,rules,high memory usage,high memory usage,2
+Bank,oracle,rules,high memory usage,network packet loss,1
+Bank,oracle,rules,network latency,high CPU usage,8
+Bank,oracle,rules,network latency,high disk space usage,1
+Bank,oracle,rules,network latency,high memory usage,4
+Bank,oracle,rules,network latency,network packet loss,10
+Bank,oracle,rules,network packet loss,high CPU usage,6
+Bank,oracle,rules,network packet loss,high disk space usage,1
+Bank,oracle,rules,network packet loss,high memory usage,3
+Bank,oracle,rules,network packet loss,network latency,1
+Bank,oracle,rules,network packet loss,network packet loss,17
+Bank,oracle,logistic,JVM Out of Memory (OOM) Heap,JVM Out of Memory (OOM) Heap,2
+Bank,oracle,logistic,JVM Out of Memory (OOM) Heap,high CPU usage,1
+Bank,oracle,logistic,JVM Out of Memory (OOM) Heap,high disk I/O read usage,1
+Bank,oracle,logistic,high CPU usage,JVM Out of Memory (OOM) Heap,2
+Bank,oracle,logistic,high CPU usage,high CPU usage,17
+Bank,oracle,logistic,high CPU usage,high disk I/O read usage,3
+Bank,oracle,logistic,high CPU usage,high disk space usage,1
+Bank,oracle,logistic,high CPU usage,high memory usage,4
+Bank,oracle,logistic,high JVM CPU load,high disk I/O read usage,1
+Bank,oracle,logistic,high disk I/O read usage,JVM Out of Memory (OOM) Heap,3
+Bank,oracle,logistic,high disk I/O read usage,high disk I/O read usage,11
+Bank,oracle,logistic,high disk I/O read usage,high disk space usage,1
+Bank,oracle,logistic,high disk space usage,network packet loss,2
+Bank,oracle,logistic,high memory usage,high disk space usage,1
+Bank,oracle,logistic,high memory usage,high memory usage,4
+Bank,oracle,logistic,high memory usage,network latency,1
+Bank,oracle,logistic,network latency,high disk space usage,3
+Bank,oracle,logistic,network latency,high memory usage,3
+Bank,oracle,logistic,network latency,network latency,4
+Bank,oracle,logistic,network latency,network packet loss,13
+Bank,oracle,logistic,network packet loss,high disk space usage,4
+Bank,oracle,logistic,network packet loss,network latency,6
+Bank,oracle,logistic,network packet loss,network packet loss,18
+Bank,oracle,gbdt,JVM Out of Memory (OOM) Heap,high CPU usage,4
+Bank,oracle,gbdt,high CPU usage,high CPU usage,27
+Bank,oracle,gbdt,high JVM CPU load,high CPU usage,1
+Bank,oracle,gbdt,high disk I/O read usage,high CPU usage,15
+Bank,oracle,gbdt,high disk space usage,high CPU usage,2
+Bank,oracle,gbdt,high memory usage,high CPU usage,6
+Bank,oracle,gbdt,network latency,high CPU usage,23
+Bank,oracle,gbdt,network packet loss,high CPU usage,28
+Bank,correct_pred,majority,JVM Out of Memory (OOM) Heap,high CPU usage,3
+Bank,correct_pred,majority,high CPU usage,high CPU usage,20
+Bank,correct_pred,majority,high JVM CPU load,high CPU usage,1
+Bank,correct_pred,majority,high disk I/O read usage,high CPU usage,10
+Bank,correct_pred,majority,high memory usage,high CPU usage,2
+Bank,correct_pred,majority,network latency,high CPU usage,4
+Bank,correct_pred,majority,network packet loss,high CPU usage,5
+Bank,correct_pred,rules,JVM Out of Memory (OOM) Heap,high CPU usage,2
+Bank,correct_pred,rules,JVM Out of Memory (OOM) Heap,high memory usage,1
+Bank,correct_pred,rules,high CPU usage,high CPU usage,19
+Bank,correct_pred,rules,high CPU usage,high disk I/O read usage,1
+Bank,correct_pred,rules,high JVM CPU load,high memory usage,1
+Bank,correct_pred,rules,high disk I/O read usage,high CPU usage,7
+Bank,correct_pred,rules,high disk I/O read usage,high disk I/O read usage,3
+Bank,correct_pred,rules,high memory usage,high memory usage,1
+Bank,correct_pred,rules,high memory usage,network packet loss,1
+Bank,correct_pred,rules,network latency,high CPU usage,3
+Bank,correct_pred,rules,network latency,network packet loss,1
+Bank,correct_pred,rules,network packet loss,high CPU usage,3
+Bank,correct_pred,rules,network packet loss,high memory usage,2
+Bank,correct_pred,logistic,JVM Out of Memory (OOM) Heap,high disk I/O read usage,2
+Bank,correct_pred,logistic,JVM Out of Memory (OOM) Heap,high memory usage,1
+Bank,correct_pred,logistic,high CPU usage,JVM Out of Memory (OOM) Heap,1
+Bank,correct_pred,logistic,high CPU usage,high CPU usage,12
+Bank,correct_pred,logistic,high CPU usage,high disk I/O read usage,2
+Bank,correct_pred,logistic,high CPU usage,high memory usage,3
+Bank,correct_pred,logistic,high CPU usage,network latency,2
+Bank,correct_pred,logistic,high JVM CPU load,high memory usage,1
+Bank,correct_pred,logistic,high disk I/O read usage,high disk I/O read usage,7
+Bank,correct_pred,logistic,high disk I/O read usage,high memory usage,1
+Bank,correct_pred,logistic,high disk I/O read usage,network packet loss,2
+Bank,correct_pred,logistic,high memory usage,high memory usage,1
+Bank,correct_pred,logistic,high memory usage,network packet loss,1
+Bank,correct_pred,logistic,network latency,high disk I/O read usage,2
+Bank,correct_pred,logistic,network latency,network packet loss,2
+Bank,correct_pred,logistic,network packet loss,high disk I/O read usage,2
+Bank,correct_pred,logistic,network packet loss,network packet loss,3
+Bank,correct_pred,gbdt,JVM Out of Memory (OOM) Heap,high CPU usage,3
+Bank,correct_pred,gbdt,high CPU usage,high CPU usage,20
+Bank,correct_pred,gbdt,high JVM CPU load,high CPU usage,1
+Bank,correct_pred,gbdt,high disk I/O read usage,high CPU usage,10
+Bank,correct_pred,gbdt,high memory usage,high CPU usage,2
+Bank,correct_pred,gbdt,network latency,high CPU usage,4
+Bank,correct_pred,gbdt,network packet loss,high CPU usage,5
+Telecom,pred,majority,CPU fault,db connection limit,18
+Telecom,pred,majority,db close,db connection limit,4
+Telecom,pred,majority,db connection limit,db connection limit,6
+Telecom,pred,majority,network delay,db connection limit,12
+Telecom,pred,majority,network loss,db connection limit,6
+Telecom,pred,rules,CPU fault,CPU fault,17
+Telecom,pred,rules,CPU fault,network delay,1
+Telecom,pred,rules,db close,CPU fault,1
+Telecom,pred,rules,db close,db close,1
+Telecom,pred,rules,db close,db connection limit,1
+Telecom,pred,rules,db close,network delay,1
+Telecom,pred,rules,db connection limit,CPU fault,4
+Telecom,pred,rules,db connection limit,db connection limit,1
+Telecom,pred,rules,db connection limit,network delay,1
+Telecom,pred,rules,network delay,CPU fault,12
+Telecom,pred,rules,network loss,CPU fault,6
+Telecom,pred,logistic,CPU fault,CPU fault,8
+Telecom,pred,logistic,CPU fault,db close,2
+Telecom,pred,logistic,CPU fault,db connection limit,1
+Telecom,pred,logistic,CPU fault,network delay,4
+Telecom,pred,logistic,CPU fault,network loss,3
+Telecom,pred,logistic,db close,db connection limit,1
+Telecom,pred,logistic,db close,network delay,1
+Telecom,pred,logistic,db close,network loss,2
+Telecom,pred,logistic,db connection limit,db connection limit,1
+Telecom,pred,logistic,db connection limit,network delay,3
+Telecom,pred,logistic,db connection limit,network loss,2
+Telecom,pred,logistic,network delay,CPU fault,4
+Telecom,pred,logistic,network delay,db close,2
+Telecom,pred,logistic,network delay,network delay,2
+Telecom,pred,logistic,network delay,network loss,4
+Telecom,pred,logistic,network loss,CPU fault,2
+Telecom,pred,logistic,network loss,network delay,3
+Telecom,pred,logistic,network loss,network loss,1
+Telecom,pred,gbdt,CPU fault,CPU fault,18
+Telecom,pred,gbdt,db close,CPU fault,4
+Telecom,pred,gbdt,db connection limit,CPU fault,6
+Telecom,pred,gbdt,network delay,CPU fault,12
+Telecom,pred,gbdt,network loss,CPU fault,6
+Telecom,oracle,majority,CPU fault,db connection limit,18
+Telecom,oracle,majority,db close,db connection limit,4
+Telecom,oracle,majority,db connection limit,db connection limit,6
+Telecom,oracle,majority,network delay,db connection limit,12
+Telecom,oracle,majority,network loss,db connection limit,6
+Telecom,oracle,rules,CPU fault,CPU fault,17
+Telecom,oracle,rules,CPU fault,network loss,1
+Telecom,oracle,rules,db close,CPU fault,1
+Telecom,oracle,rules,db close,db close,1
+Telecom,oracle,rules,db close,db connection limit,1
+Telecom,oracle,rules,db close,network loss,1
+Telecom,oracle,rules,db connection limit,CPU fault,4
+Telecom,oracle,rules,db connection limit,db close,2
+Telecom,oracle,rules,network delay,CPU fault,12
+Telecom,oracle,rules,network loss,CPU fault,6
+Telecom,oracle,logistic,CPU fault,CPU fault,12
+Telecom,oracle,logistic,CPU fault,network delay,6
+Telecom,oracle,logistic,db close,db close,3
+Telecom,oracle,logistic,db close,network loss,1
+Telecom,oracle,logistic,db connection limit,db close,3
+Telecom,oracle,logistic,db connection limit,db connection limit,1
+Telecom,oracle,logistic,db connection limit,network delay,1
+Telecom,oracle,logistic,db connection limit,network loss,1
+Telecom,oracle,logistic,network delay,CPU fault,2
+Telecom,oracle,logistic,network delay,db close,2
+Telecom,oracle,logistic,network delay,network delay,4
+Telecom,oracle,logistic,network delay,network loss,4
+Telecom,oracle,logistic,network loss,CPU fault,1
+Telecom,oracle,logistic,network loss,db connection limit,1
+Telecom,oracle,logistic,network loss,network delay,3
+Telecom,oracle,logistic,network loss,network loss,1
+Telecom,oracle,gbdt,CPU fault,CPU fault,18
+Telecom,oracle,gbdt,db close,CPU fault,4
+Telecom,oracle,gbdt,db connection limit,CPU fault,6
+Telecom,oracle,gbdt,network delay,CPU fault,12
+Telecom,oracle,gbdt,network loss,CPU fault,6
+Telecom,correct_pred,majority,CPU fault,db connection limit,6
+Telecom,correct_pred,majority,db close,db connection limit,2
+Telecom,correct_pred,majority,db connection limit,db connection limit,3
+Telecom,correct_pred,majority,network delay,db connection limit,1
+Telecom,correct_pred,majority,network loss,db connection limit,1
+Telecom,correct_pred,rules,CPU fault,CPU fault,6
+Telecom,correct_pred,rules,db close,db close,1
+Telecom,correct_pred,rules,db close,db connection limit,1
+Telecom,correct_pred,rules,db connection limit,CPU fault,1
+Telecom,correct_pred,rules,db connection limit,db connection limit,1
+Telecom,correct_pred,rules,db connection limit,network delay,1
+Telecom,correct_pred,rules,network delay,CPU fault,1
+Telecom,correct_pred,rules,network loss,CPU fault,1
+Telecom,correct_pred,logistic,CPU fault,CPU fault,5
+Telecom,correct_pred,logistic,CPU fault,network delay,1
+Telecom,correct_pred,logistic,db close,db connection limit,1
+Telecom,correct_pred,logistic,db close,network loss,1
+Telecom,correct_pred,logistic,db connection limit,db connection limit,1
+Telecom,correct_pred,logistic,db connection limit,network loss,2
+Telecom,correct_pred,logistic,network delay,network loss,1
+Telecom,correct_pred,logistic,network loss,CPU fault,1
+Telecom,correct_pred,gbdt,CPU fault,CPU fault,6
+Telecom,correct_pred,gbdt,db close,CPU fault,2
+Telecom,correct_pred,gbdt,db connection limit,CPU fault,3
+Telecom,correct_pred,gbdt,network delay,CPU fault,1
+Telecom,correct_pred,gbdt,network loss,CPU fault,1
+Market-1,pred,majority,container CPU load,container read I/O load,5
+Market-1,pred,majority,container memory load,container read I/O load,5
+Market-1,pred,majority,container network latency,container read I/O load,2
+Market-1,pred,majority,container network packet corruption,container read I/O load,4
+Market-1,pred,majority,container network packet retransmission,container read I/O load,3
+Market-1,pred,majority,container packet loss,container read I/O load,1
+Market-1,pred,majority,container process termination,container read I/O load,2
+Market-1,pred,majority,container read I/O load,container read I/O load,6
+Market-1,pred,majority,node CPU load,container read I/O load,3
+Market-1,pred,majority,node CPU spike,container read I/O load,1
+Market-1,pred,majority,node disk read I/O consumption,container read I/O load,4
+Market-1,pred,majority,node disk space consumption,container read I/O load,4
+Market-1,pred,majority,node disk write I/O consumption,container read I/O load,4
+Market-1,pred,majority,node memory consumption,container read I/O load,4
+Market-1,pred,rules,container CPU load,container CPU load,5
+Market-1,pred,rules,container memory load,container CPU load,4
+Market-1,pred,rules,container memory load,node disk space consumption,1
+Market-1,pred,rules,container network latency,container CPU load,1
+Market-1,pred,rules,container network latency,container read I/O load,1
+Market-1,pred,rules,container network packet corruption,container CPU load,4
+Market-1,pred,rules,container network packet retransmission,container CPU load,3
+Market-1,pred,rules,container packet loss,container CPU load,1
+Market-1,pred,rules,container process termination,container CPU load,1
+Market-1,pred,rules,container process termination,container read I/O load,1
+Market-1,pred,rules,container read I/O load,container CPU load,6
+Market-1,pred,rules,node CPU load,container CPU load,3
+Market-1,pred,rules,node CPU spike,container CPU load,1
+Market-1,pred,rules,node disk read I/O consumption,container CPU load,4
+Market-1,pred,rules,node disk space consumption,container CPU load,4
+Market-1,pred,rules,node disk write I/O consumption,container CPU load,4
+Market-1,pred,rules,node memory consumption,container CPU load,4
+Market-1,pred,logistic,container CPU load,container CPU load,1
+Market-1,pred,logistic,container CPU load,container network latency,2
+Market-1,pred,logistic,container CPU load,node disk space consumption,1
+Market-1,pred,logistic,container CPU load,node memory consumption,1
+Market-1,pred,logistic,container memory load,container network latency,2
+Market-1,pred,logistic,container memory load,container network packet corruption,1
+Market-1,pred,logistic,container memory load,node disk space consumption,2
+Market-1,pred,logistic,container network latency,container process termination,1
+Market-1,pred,logistic,container network latency,container read I/O load,1
+Market-1,pred,logistic,container network packet corruption,container CPU load,1
+Market-1,pred,logistic,container network packet corruption,container memory load,2
+Market-1,pred,logistic,container network packet corruption,container network latency,1
+Market-1,pred,logistic,container network packet retransmission,container CPU load,1
+Market-1,pred,logistic,container network packet retransmission,container memory load,1
+Market-1,pred,logistic,container network packet retransmission,container process termination,1
+Market-1,pred,logistic,container packet loss,container write I/O load,1
+Market-1,pred,logistic,container process termination,container read I/O load,1
+Market-1,pred,logistic,container process termination,node disk space consumption,1
+Market-1,pred,logistic,container read I/O load,container memory load,3
+Market-1,pred,logistic,container read I/O load,container packet loss,1
+Market-1,pred,logistic,container read I/O load,container write I/O load,1
+Market-1,pred,logistic,container read I/O load,node disk space consumption,1
+Market-1,pred,logistic,node CPU load,container network packet corruption,1
+Market-1,pred,logistic,node CPU load,container read I/O load,1
+Market-1,pred,logistic,node CPU load,node CPU load,1
+Market-1,pred,logistic,node CPU spike,container memory load,1
+Market-1,pred,logistic,node disk read I/O consumption,container CPU load,2
+Market-1,pred,logistic,node disk read I/O consumption,container memory load,1
+Market-1,pred,logistic,node disk read I/O consumption,container process termination,1
+Market-1,pred,logistic,node disk space consumption,container CPU load,1
+Market-1,pred,logistic,node disk space consumption,container memory load,1
+Market-1,pred,logistic,node disk space consumption,container read I/O load,1
+Market-1,pred,logistic,node disk space consumption,node disk read I/O consumption,1
+Market-1,pred,logistic,node disk write I/O consumption,container memory load,1
+Market-1,pred,logistic,node disk write I/O consumption,container network packet corruption,1
+Market-1,pred,logistic,node disk write I/O consumption,container read I/O load,1
+Market-1,pred,logistic,node disk write I/O consumption,node memory consumption,1
+Market-1,pred,logistic,node memory consumption,container CPU load,1
+Market-1,pred,logistic,node memory consumption,container memory load,1
+Market-1,pred,logistic,node memory consumption,container write I/O load,2
+Market-1,pred,gbdt,container CPU load,container CPU load,5
+Market-1,pred,gbdt,container memory load,container CPU load,5
+Market-1,pred,gbdt,container network latency,container CPU load,2
+Market-1,pred,gbdt,container network packet corruption,container CPU load,4
+Market-1,pred,gbdt,container network packet retransmission,container CPU load,3
+Market-1,pred,gbdt,container packet loss,container CPU load,1
+Market-1,pred,gbdt,container process termination,container CPU load,2
+Market-1,pred,gbdt,container read I/O load,container CPU load,6
+Market-1,pred,gbdt,node CPU load,container CPU load,3
+Market-1,pred,gbdt,node CPU spike,container CPU load,1
+Market-1,pred,gbdt,node disk read I/O consumption,container CPU load,4
+Market-1,pred,gbdt,node disk space consumption,container CPU load,4
+Market-1,pred,gbdt,node disk write I/O consumption,container CPU load,4
+Market-1,pred,gbdt,node memory consumption,container CPU load,4
+Market-1,oracle,majority,container CPU load,container read I/O load,5
+Market-1,oracle,majority,container memory load,container read I/O load,5
+Market-1,oracle,majority,container network latency,container read I/O load,2
+Market-1,oracle,majority,container network packet corruption,container read I/O load,4
+Market-1,oracle,majority,container network packet retransmission,container read I/O load,3
+Market-1,oracle,majority,container packet loss,container read I/O load,1
+Market-1,oracle,majority,container process termination,container read I/O load,2
+Market-1,oracle,majority,container read I/O load,container read I/O load,6
+Market-1,oracle,majority,node CPU load,container read I/O load,3
+Market-1,oracle,majority,node CPU spike,container read I/O load,1
+Market-1,oracle,majority,node disk read I/O consumption,container read I/O load,4
+Market-1,oracle,majority,node disk space consumption,container read I/O load,4
+Market-1,oracle,majority,node disk write I/O consumption,container read I/O load,4
+Market-1,oracle,majority,node memory consumption,container read I/O load,4
+Market-1,oracle,rules,container CPU load,container CPU load,5
+Market-1,oracle,rules,container memory load,container CPU load,5
+Market-1,oracle,rules,container network latency,container CPU load,2
+Market-1,oracle,rules,container network packet corruption,container CPU load,4
+Market-1,oracle,rules,container network packet retransmission,container CPU load,3
+Market-1,oracle,rules,container packet loss,container CPU load,1
+Market-1,oracle,rules,container process termination,container CPU load,2
+Market-1,oracle,rules,container read I/O load,container CPU load,6
+Market-1,oracle,rules,node CPU load,container CPU load,3
+Market-1,oracle,rules,node CPU spike,container CPU load,1
+Market-1,oracle,rules,node disk read I/O consumption,container CPU load,4
+Market-1,oracle,rules,node disk space consumption,container CPU load,4
+Market-1,oracle,rules,node disk write I/O consumption,container CPU load,4
+Market-1,oracle,rules,node memory consumption,container CPU load,4
+Market-1,oracle,logistic,container CPU load,container memory load,1
+Market-1,oracle,logistic,container CPU load,container network packet corruption,3
+Market-1,oracle,logistic,container CPU load,container read I/O load,1
+Market-1,oracle,logistic,container memory load,container memory load,2
+Market-1,oracle,logistic,container memory load,container network latency,2
+Market-1,oracle,logistic,container memory load,container network packet retransmission,1
+Market-1,oracle,logistic,container network latency,container network packet corruption,2
+Market-1,oracle,logistic,container network packet corruption,container CPU load,1
+Market-1,oracle,logistic,container network packet corruption,container network packet retransmission,1
+Market-1,oracle,logistic,container network packet corruption,container packet loss,1
+Market-1,oracle,logistic,container network packet corruption,container process termination,1
+Market-1,oracle,logistic,container network packet retransmission,container network packet retransmission,2
+Market-1,oracle,logistic,container network packet retransmission,container process termination,1
+Market-1,oracle,logistic,container packet loss,container CPU load,1
+Market-1,oracle,logistic,container process termination,container write I/O load,2
+Market-1,oracle,logistic,container read I/O load,container memory load,4
+Market-1,oracle,logistic,container read I/O load,container network latency,1
+Market-1,oracle,logistic,container read I/O load,container write I/O load,1
+Market-1,oracle,logistic,node CPU load,container process termination,1
+Market-1,oracle,logistic,node CPU load,node memory consumption,2
+Market-1,oracle,logistic,node CPU spike,node memory consumption,1
+Market-1,oracle,logistic,node disk read I/O consumption,container CPU load,1
+Market-1,oracle,logistic,node disk read I/O consumption,container memory load,1
+Market-1,oracle,logistic,node disk read I/O consumption,node disk read I/O consumption,1
+Market-1,oracle,logistic,node disk read I/O consumption,node disk space consumption,1
+Market-1,oracle,logistic,node disk space consumption,node disk space consumption,2
+Market-1,oracle,logistic,node disk space consumption,node memory consumption,2
+Market-1,oracle,logistic,node disk write I/O consumption,container CPU load,1
+Market-1,oracle,logistic,node disk write I/O consumption,container memory load,1
+Market-1,oracle,logistic,node disk write I/O consumption,container process termination,1
+Market-1,oracle,logistic,node disk write I/O consumption,node disk space consumption,1
+Market-1,oracle,logistic,node memory consumption,node disk read I/O consumption,1
+Market-1,oracle,logistic,node memory consumption,node disk space consumption,2
+Market-1,oracle,logistic,node memory consumption,node memory consumption,1
+Market-1,oracle,gbdt,container CPU load,container CPU load,5
+Market-1,oracle,gbdt,container memory load,container CPU load,5
+Market-1,oracle,gbdt,container network latency,container CPU load,2
+Market-1,oracle,gbdt,container network packet corruption,container CPU load,4
+Market-1,oracle,gbdt,container network packet retransmission,container CPU load,3
+Market-1,oracle,gbdt,container packet loss,container CPU load,1
+Market-1,oracle,gbdt,container process termination,container CPU load,2
+Market-1,oracle,gbdt,container read I/O load,container CPU load,6
+Market-1,oracle,gbdt,node CPU load,container CPU load,3
+Market-1,oracle,gbdt,node CPU spike,container CPU load,1
+Market-1,oracle,gbdt,node disk read I/O consumption,container CPU load,4
+Market-1,oracle,gbdt,node disk space consumption,container CPU load,4
+Market-1,oracle,gbdt,node disk write I/O consumption,container CPU load,4
+Market-1,oracle,gbdt,node memory consumption,container CPU load,4
+Market-1,correct_pred,majority,container memory load,container read I/O load,1
+Market-1,correct_pred,majority,node CPU load,container read I/O load,1
+Market-1,correct_pred,majority,node disk read I/O consumption,container read I/O load,1
+Market-1,correct_pred,rules,container memory load,node disk space consumption,1
+Market-1,correct_pred,rules,node CPU load,container CPU load,1
+Market-1,correct_pred,rules,node disk read I/O consumption,container CPU load,1
+Market-1,correct_pred,logistic,container memory load,node disk space consumption,1
+Market-1,correct_pred,logistic,node CPU load,container read I/O load,1
+Market-1,correct_pred,logistic,node disk read I/O consumption,container process termination,1
+Market-1,correct_pred,gbdt,container memory load,container CPU load,1
+Market-1,correct_pred,gbdt,node CPU load,container CPU load,1
+Market-1,correct_pred,gbdt,node disk read I/O consumption,container CPU load,1
+Market-2,pred,majority,container CPU load,container read I/O load,6
+Market-2,pred,majority,container memory load,container read I/O load,6
+Market-2,pred,majority,container network latency,container read I/O load,4
+Market-2,pred,majority,container network packet corruption,container read I/O load,7
+Market-2,pred,majority,container network packet retransmission,container read I/O load,8
+Market-2,pred,majority,container packet loss,container read I/O load,6
+Market-2,pred,majority,container process termination,container read I/O load,3
+Market-2,pred,majority,container read I/O load,container read I/O load,9
+Market-2,pred,majority,container write I/O load,container read I/O load,4
+Market-2,pred,majority,node CPU load,container read I/O load,5
+Market-2,pred,majority,node CPU spike,container read I/O load,2
+Market-2,pred,majority,node disk read I/O consumption,container read I/O load,4
+Market-2,pred,majority,node disk space consumption,container read I/O load,5
+Market-2,pred,majority,node disk write I/O consumption,container read I/O load,5
+Market-2,pred,majority,node memory consumption,container read I/O load,4
+Market-2,pred,rules,container CPU load,container CPU load,3
+Market-2,pred,rules,container CPU load,container network packet retransmission,1
+Market-2,pred,rules,container CPU load,container read I/O load,2
+Market-2,pred,rules,container memory load,container network packet retransmission,2
+Market-2,pred,rules,container memory load,container read I/O load,3
+Market-2,pred,rules,container memory load,container write I/O load,1
+Market-2,pred,rules,container network latency,container network packet corruption,1
+Market-2,pred,rules,container network latency,container network packet retransmission,1
+Market-2,pred,rules,container network latency,container read I/O load,2
+Market-2,pred,rules,container network packet corruption,container network latency,1
+Market-2,pred,rules,container network packet corruption,container network packet retransmission,2
+Market-2,pred,rules,container network packet corruption,container read I/O load,4
+Market-2,pred,rules,container network packet retransmission,container network packet retransmission,1
+Market-2,pred,rules,container network packet retransmission,container read I/O load,5
+Market-2,pred,rules,container network packet retransmission,node disk space consumption,2
+Market-2,pred,rules,container packet loss,container network packet retransmission,2
+Market-2,pred,rules,container packet loss,container read I/O load,4
+Market-2,pred,rules,container process termination,container network packet retransmission,1
+Market-2,pred,rules,container process termination,container read I/O load,2
+Market-2,pred,rules,container read I/O load,container network packet retransmission,4
+Market-2,pred,rules,container read I/O load,container read I/O load,3
+Market-2,pred,rules,container read I/O load,node CPU load,1
+Market-2,pred,rules,container read I/O load,node disk space consumption,1
+Market-2,pred,rules,container write I/O load,container network packet retransmission,1
+Market-2,pred,rules,container write I/O load,container read I/O load,2
+Market-2,pred,rules,container write I/O load,node CPU load,1
+Market-2,pred,rules,node CPU load,container network packet retransmission,1
+Market-2,pred,rules,node CPU load,container read I/O load,3
+Market-2,pred,rules,node CPU load,container write I/O load,1
+Market-2,pred,rules,node CPU spike,node CPU load,1
+Market-2,pred,rules,node CPU spike,node disk space consumption,1
+Market-2,pred,rules,node disk read I/O consumption,container read I/O load,3
+Market-2,pred,rules,node disk read I/O consumption,node disk space consumption,1
+Market-2,pred,rules,node disk space consumption,container network packet retransmission,1
+Market-2,pred,rules,node disk space consumption,container read I/O load,1
+Market-2,pred,rules,node disk space consumption,node disk space consumption,2
+Market-2,pred,rules,node disk space consumption,node disk write I/O consumption,1
+Market-2,pred,rules,node disk write I/O consumption,container network packet retransmission,1
+Market-2,pred,rules,node disk write I/O consumption,container read I/O load,2
+Market-2,pred,rules,node disk write I/O consumption,node disk space consumption,1
+Market-2,pred,rules,node disk write I/O consumption,node disk write I/O consumption,1
+Market-2,pred,rules,node memory consumption,container CPU load,1
+Market-2,pred,rules,node memory consumption,container network packet retransmission,1
+Market-2,pred,rules,node memory consumption,container read I/O load,2
+Market-2,pred,logistic,container CPU load,container CPU load,2
+Market-2,pred,logistic,container CPU load,container memory load,1
+Market-2,pred,logistic,container CPU load,container network packet corruption,1
+Market-2,pred,logistic,container CPU load,container read I/O load,2
+Market-2,pred,logistic,container memory load,container memory load,4
+Market-2,pred,logistic,container memory load,container read I/O load,1
+Market-2,pred,logistic,container memory load,node disk write I/O consumption,1
+Market-2,pred,logistic,container network latency,container memory load,1
+Market-2,pred,logistic,container network latency,container network packet corruption,1
+Market-2,pred,logistic,container network latency,container network packet retransmission,2
+Market-2,pred,logistic,container network packet corruption,container network latency,1
+Market-2,pred,logistic,container network packet corruption,container network packet corruption,1
+Market-2,pred,logistic,container network packet corruption,container network packet retransmission,1
+Market-2,pred,logistic,container network packet corruption,container packet loss,3
+Market-2,pred,logistic,container network packet corruption,container read I/O load,1
+Market-2,pred,logistic,container network packet retransmission,container memory load,2
+Market-2,pred,logistic,container network packet retransmission,container network packet corruption,1
+Market-2,pred,logistic,container network packet retransmission,container network packet retransmission,1
+Market-2,pred,logistic,container network packet retransmission,container read I/O load,3
+Market-2,pred,logistic,container network packet retransmission,node disk read I/O consumption,1
+Market-2,pred,logistic,container packet loss,container network packet corruption,2
+Market-2,pred,logistic,container packet loss,container read I/O load,1
+Market-2,pred,logistic,container packet loss,node disk space consumption,1
+Market-2,pred,logistic,container packet loss,node disk write I/O consumption,2
+Market-2,pred,logistic,container process termination,container memory load,1
+Market-2,pred,logistic,container process termination,container network packet corruption,1
+Market-2,pred,logistic,container process termination,container packet loss,1
+Market-2,pred,logistic,container read I/O load,container CPU load,1
+Market-2,pred,logistic,container read I/O load,container memory load,4
+Market-2,pred,logistic,container read I/O load,container network packet retransmission,1
+Market-2,pred,logistic,container read I/O load,container read I/O load,1
+Market-2,pred,logistic,container read I/O load,node CPU load,1
+Market-2,pred,logistic,container read I/O load,node disk read I/O consumption,1
+Market-2,pred,logistic,container write I/O load,container memory load,1
+Market-2,pred,logistic,container write I/O load,container network packet corruption,1
+Market-2,pred,logistic,container write I/O load,container read I/O load,1
+Market-2,pred,logistic,container write I/O load,node disk space consumption,1
+Market-2,pred,logistic,node CPU load,container network packet corruption,1
+Market-2,pred,logistic,node CPU load,container network packet retransmission,1
+Market-2,pred,logistic,node CPU load,container read I/O load,1
+Market-2,pred,logistic,node CPU load,container write I/O load,1
+Market-2,pred,logistic,node CPU load,node CPU spike,1
+Market-2,pred,logistic,node CPU spike,node CPU load,1
+Market-2,pred,logistic,node CPU spike,node disk space consumption,1
+Market-2,pred,logistic,node disk read I/O consumption,container memory load,1
+Market-2,pred,logistic,node disk read I/O consumption,container read I/O load,2
+Market-2,pred,logistic,node disk read I/O consumption,node disk read I/O consumption,1
+Market-2,pred,logistic,node disk space consumption,container packet loss,1
+Market-2,pred,logistic,node disk space consumption,container write I/O load,1
+Market-2,pred,logistic,node disk space consumption,node disk space consumption,3
+Market-2,pred,logistic,node disk write I/O consumption,container packet loss,1
+Market-2,pred,logistic,node disk write I/O consumption,container read I/O load,2
+Market-2,pred,logistic,node disk write I/O consumption,node disk space consumption,2
+Market-2,pred,logistic,node memory consumption,container CPU load,1
+Market-2,pred,logistic,node memory consumption,container network packet corruption,2
+Market-2,pred,logistic,node memory consumption,container read I/O load,1
+Market-2,pred,gbdt,container CPU load,container memory load,1
+Market-2,pred,gbdt,container CPU load,container network packet corruption,1
+Market-2,pred,gbdt,container CPU load,container network packet retransmission,1
+Market-2,pred,gbdt,container CPU load,container read I/O load,1
+Market-2,pred,gbdt,container CPU load,node disk write I/O consumption,2
+Market-2,pred,gbdt,container memory load,container CPU load,1
+Market-2,pred,gbdt,container memory load,container memory load,2
+Market-2,pred,gbdt,container memory load,container read I/O load,2
+Market-2,pred,gbdt,container memory load,node disk write I/O consumption,1
+Market-2,pred,gbdt,container network latency,container network packet retransmission,3
+Market-2,pred,gbdt,container network latency,container read I/O load,1
+Market-2,pred,gbdt,container network packet corruption,container CPU load,1
+Market-2,pred,gbdt,container network packet corruption,container memory load,1
+Market-2,pred,gbdt,container network packet corruption,container network packet retransmission,2
+Market-2,pred,gbdt,container network packet corruption,container packet loss,2
+Market-2,pred,gbdt,container network packet corruption,container read I/O load,1
+Market-2,pred,gbdt,container network packet retransmission,container network packet retransmission,7
+Market-2,pred,gbdt,container network packet retransmission,container write I/O load,1
+Market-2,pred,gbdt,container packet loss,container network packet corruption,2
+Market-2,pred,gbdt,container packet loss,container packet loss,1
+Market-2,pred,gbdt,container packet loss,container read I/O load,3
+Market-2,pred,gbdt,container process termination,container CPU load,1
+Market-2,pred,gbdt,container process termination,container memory load,1
+Market-2,pred,gbdt,container process termination,node memory consumption,1
+Market-2,pred,gbdt,container read I/O load,container CPU load,1
+Market-2,pred,gbdt,container read I/O load,container memory load,2
+Market-2,pred,gbdt,container read I/O load,container network packet retransmission,3
+Market-2,pred,gbdt,container read I/O load,container packet loss,1
+Market-2,pred,gbdt,container read I/O load,container read I/O load,1
+Market-2,pred,gbdt,container read I/O load,container write I/O load,1
+Market-2,pred,gbdt,container write I/O load,container memory load,1
+Market-2,pred,gbdt,container write I/O load,container network packet retransmission,1
+Market-2,pred,gbdt,container write I/O load,container read I/O load,2
+Market-2,pred,gbdt,node CPU load,container memory load,1
+Market-2,pred,gbdt,node CPU load,container network packet retransmission,2
+Market-2,pred,gbdt,node CPU load,container read I/O load,1
+Market-2,pred,gbdt,node CPU load,node CPU spike,1
+Market-2,pred,gbdt,node CPU spike,node CPU load,1
+Market-2,pred,gbdt,node CPU spike,node disk read I/O consumption,1
+Market-2,pred,gbdt,node disk read I/O consumption,container network packet retransmission,2
+Market-2,pred,gbdt,node disk read I/O consumption,container write I/O load,1
+Market-2,pred,gbdt,node disk read I/O consumption,node CPU spike,1
+Market-2,pred,gbdt,node disk space consumption,container read I/O load,1
+Market-2,pred,gbdt,node disk space consumption,node disk space consumption,3
+Market-2,pred,gbdt,node disk space consumption,node disk write I/O consumption,1
+Market-2,pred,gbdt,node disk write I/O consumption,container CPU load,1
+Market-2,pred,gbdt,node disk write I/O consumption,container network packet corruption,1
+Market-2,pred,gbdt,node disk write I/O consumption,container packet loss,1
+Market-2,pred,gbdt,node disk write I/O consumption,node disk space consumption,2
+Market-2,pred,gbdt,node memory consumption,container network packet retransmission,1
+Market-2,pred,gbdt,node memory consumption,container packet loss,1
+Market-2,pred,gbdt,node memory consumption,container read I/O load,1
+Market-2,pred,gbdt,node memory consumption,node disk space consumption,1
+Market-2,oracle,majority,container CPU load,container read I/O load,6
+Market-2,oracle,majority,container memory load,container read I/O load,6
+Market-2,oracle,majority,container network latency,container read I/O load,4
+Market-2,oracle,majority,container network packet corruption,container read I/O load,7
+Market-2,oracle,majority,container network packet retransmission,container read I/O load,8
+Market-2,oracle,majority,container packet loss,container read I/O load,6
+Market-2,oracle,majority,container process termination,container read I/O load,3
+Market-2,oracle,majority,container read I/O load,container read I/O load,9
+Market-2,oracle,majority,container write I/O load,container read I/O load,4
+Market-2,oracle,majority,node CPU load,container read I/O load,5
+Market-2,oracle,majority,node CPU spike,container read I/O load,2
+Market-2,oracle,majority,node disk read I/O consumption,container read I/O load,4
+Market-2,oracle,majority,node disk space consumption,container read I/O load,5
+Market-2,oracle,majority,node disk write I/O consumption,container read I/O load,5
+Market-2,oracle,majority,node memory consumption,container read I/O load,4
+Market-2,oracle,rules,container CPU load,container CPU load,2
+Market-2,oracle,rules,container CPU load,container network packet retransmission,2
+Market-2,oracle,rules,container CPU load,container read I/O load,2
+Market-2,oracle,rules,container memory load,container network packet retransmission,3
+Market-2,oracle,rules,container memory load,container read I/O load,3
+Market-2,oracle,rules,container network latency,container CPU load,1
+Market-2,oracle,rules,container network latency,container read I/O load,3
+Market-2,oracle,rules,container network packet corruption,container network packet retransmission,3
+Market-2,oracle,rules,container network packet corruption,container read I/O load,4
+Market-2,oracle,rules,container network packet retransmission,container network packet retransmission,2
+Market-2,oracle,rules,container network packet retransmission,container read I/O load,6
+Market-2,oracle,rules,container packet loss,container network packet retransmission,3
+Market-2,oracle,rules,container packet loss,container read I/O load,3
+Market-2,oracle,rules,container process termination,container network packet retransmission,1
+Market-2,oracle,rules,container process termination,container read I/O load,2
+Market-2,oracle,rules,container read I/O load,container network packet retransmission,4
+Market-2,oracle,rules,container read I/O load,container read I/O load,5
+Market-2,oracle,rules,container write I/O load,container network packet retransmission,1
+Market-2,oracle,rules,container write I/O load,container read I/O load,3
+Market-2,oracle,rules,node CPU load,container read I/O load,1
+Market-2,oracle,rules,node CPU load,node CPU load,4
+Market-2,oracle,rules,node CPU spike,container network packet retransmission,1
+Market-2,oracle,rules,node CPU spike,node CPU load,1
+Market-2,oracle,rules,node disk read I/O consumption,container network packet retransmission,1
+Market-2,oracle,rules,node disk read I/O consumption,container read I/O load,2
+Market-2,oracle,rules,node disk read I/O consumption,node disk space consumption,1
+Market-2,oracle,rules,node disk space consumption,container network packet retransmission,1
+Market-2,oracle,rules,node disk space consumption,node CPU load,1
+Market-2,oracle,rules,node disk space consumption,node disk space consumption,2
+Market-2,oracle,rules,node disk space consumption,node disk write I/O consumption,1
+Market-2,oracle,rules,node disk write I/O consumption,node disk space consumption,1
+Market-2,oracle,rules,node disk write I/O consumption,node disk write I/O consumption,4
+Market-2,oracle,rules,node memory consumption,container network packet retransmission,1
+Market-2,oracle,rules,node memory consumption,container read I/O load,3
+Market-2,oracle,logistic,container CPU load,container CPU load,1
+Market-2,oracle,logistic,container CPU load,container network latency,2
+Market-2,oracle,logistic,container CPU load,container read I/O load,2
+Market-2,oracle,logistic,container CPU load,container write I/O load,1
+Market-2,oracle,logistic,container memory load,container network packet corruption,1
+Market-2,oracle,logistic,container memory load,container read I/O load,3
+Market-2,oracle,logistic,container memory load,container write I/O load,1
+Market-2,oracle,logistic,container memory load,node CPU load,1
+Market-2,oracle,logistic,container network latency,container CPU load,1
+Market-2,oracle,logistic,container network latency,container network packet corruption,2
+Market-2,oracle,logistic,container network latency,node CPU load,1
+Market-2,oracle,logistic,container network packet corruption,container network latency,1
+Market-2,oracle,logistic,container network packet corruption,container network packet corruption,2
+Market-2,oracle,logistic,container network packet corruption,container network packet retransmission,1
+Market-2,oracle,logistic,container network packet corruption,container packet loss,1
+Market-2,oracle,logistic,container network packet corruption,node CPU load,1
+Market-2,oracle,logistic,container network packet corruption,node disk write I/O consumption,1
+Market-2,oracle,logistic,container network packet retransmission,container network packet retransmission,3
+Market-2,oracle,logistic,container network packet retransmission,node CPU load,1
+Market-2,oracle,logistic,container network packet retransmission,node CPU spike,1
+Market-2,oracle,logistic,container network packet retransmission,node disk write I/O consumption,3
+Market-2,oracle,logistic,container packet loss,container network packet corruption,1
+Market-2,oracle,logistic,container packet loss,container packet loss,2
+Market-2,oracle,logistic,container packet loss,container read I/O load,1
+Market-2,oracle,logistic,container packet loss,node disk write I/O consumption,1
+Market-2,oracle,logistic,container packet loss,node memory consumption,1
+Market-2,oracle,logistic,container process termination,container network latency,2
+Market-2,oracle,logistic,container process termination,node CPU spike,1
+Market-2,oracle,logistic,container read I/O load,container CPU load,1
+Market-2,oracle,logistic,container read I/O load,container memory load,1
+Market-2,oracle,logistic,container read I/O load,container network latency,2
+Market-2,oracle,logistic,container read I/O load,container network packet corruption,3
+Market-2,oracle,logistic,container read I/O load,container read I/O load,2
+Market-2,oracle,logistic,container write I/O load,container network latency,1
+Market-2,oracle,logistic,container write I/O load,container read I/O load,3
+Market-2,oracle,logistic,node CPU load,container read I/O load,2
+Market-2,oracle,logistic,node CPU load,node CPU load,1
+Market-2,oracle,logistic,node CPU load,node disk space consumption,1
+Market-2,oracle,logistic,node CPU load,node memory consumption,1
+Market-2,oracle,logistic,node CPU spike,container memory load,1
+Market-2,oracle,logistic,node CPU spike,node disk write I/O consumption,1
+Market-2,oracle,logistic,node disk read I/O consumption,container read I/O load,3
+Market-2,oracle,logistic,node disk read I/O consumption,node disk space consumption,1
+Market-2,oracle,logistic,node disk space consumption,node CPU load,1
+Market-2,oracle,logistic,node disk space consumption,node disk space consumption,3
+Market-2,oracle,logistic,node disk space consumption,node disk write I/O consumption,1
+Market-2,oracle,logistic,node disk write I/O consumption,node disk space consumption,3
+Market-2,oracle,logistic,node disk write I/O consumption,node disk write I/O consumption,1
+Market-2,oracle,logistic,node disk write I/O consumption,node memory consumption,1
+Market-2,oracle,logistic,node memory consumption,container write I/O load,1
+Market-2,oracle,logistic,node memory consumption,node disk read I/O consumption,1
+Market-2,oracle,logistic,node memory consumption,node disk space consumption,1
+Market-2,oracle,logistic,node memory consumption,node memory consumption,1
+Market-2,oracle,gbdt,container CPU load,container memory load,1
+Market-2,oracle,gbdt,container CPU load,container network latency,1
+Market-2,oracle,gbdt,container CPU load,container network packet corruption,1
+Market-2,oracle,gbdt,container CPU load,container packet loss,1
+Market-2,oracle,gbdt,container CPU load,container read I/O load,2
+Market-2,oracle,gbdt,container memory load,container memory load,2
+Market-2,oracle,gbdt,container memory load,container network packet retransmission,1
+Market-2,oracle,gbdt,container memory load,container packet loss,2
+Market-2,oracle,gbdt,container memory load,node CPU load,1
+Market-2,oracle,gbdt,container network latency,container CPU load,1
+Market-2,oracle,gbdt,container network latency,container network packet corruption,1
+Market-2,oracle,gbdt,container network latency,container packet loss,1
+Market-2,oracle,gbdt,container network latency,node memory consumption,1
+Market-2,oracle,gbdt,container network packet corruption,container CPU load,1
+Market-2,oracle,gbdt,container network packet corruption,container memory load,2
+Market-2,oracle,gbdt,container network packet corruption,container network latency,1
+Market-2,oracle,gbdt,container network packet corruption,container network packet retransmission,1
+Market-2,oracle,gbdt,container network packet corruption,container packet loss,1
+Market-2,oracle,gbdt,container network packet corruption,node CPU spike,1
+Market-2,oracle,gbdt,container network packet retransmission,container network packet retransmission,8
+Market-2,oracle,gbdt,container packet loss,container memory load,2
+Market-2,oracle,gbdt,container packet loss,container network latency,1
+Market-2,oracle,gbdt,container packet loss,container network packet retransmission,1
+Market-2,oracle,gbdt,container packet loss,container packet loss,2
+Market-2,oracle,gbdt,container process termination,container network packet retransmission,1
+Market-2,oracle,gbdt,container process termination,container read I/O load,1
+Market-2,oracle,gbdt,container process termination,node CPU spike,1
+Market-2,oracle,gbdt,container read I/O load,container network packet corruption,2
+Market-2,oracle,gbdt,container read I/O load,container network packet retransmission,3
+Market-2,oracle,gbdt,container read I/O load,container packet loss,1
+Market-2,oracle,gbdt,container read I/O load,container read I/O load,1
+Market-2,oracle,gbdt,container read I/O load,node CPU load,1
+Market-2,oracle,gbdt,container read I/O load,node disk space consumption,1
+Market-2,oracle,gbdt,container write I/O load,container memory load,2
+Market-2,oracle,gbdt,container write I/O load,container packet loss,1
+Market-2,oracle,gbdt,container write I/O load,container read I/O load,1
+Market-2,oracle,gbdt,node CPU load,container read I/O load,1
+Market-2,oracle,gbdt,node CPU load,node CPU spike,1
+Market-2,oracle,gbdt,node CPU load,node disk space consumption,1
+Market-2,oracle,gbdt,node CPU load,node disk write I/O consumption,1
+Market-2,oracle,gbdt,node CPU load,node memory consumption,1
+Market-2,oracle,gbdt,node CPU spike,node CPU load,1
+Market-2,oracle,gbdt,node CPU spike,node memory consumption,1
+Market-2,oracle,gbdt,node disk read I/O consumption,container packet loss,1
+Market-2,oracle,gbdt,node disk read I/O consumption,node disk read I/O consumption,1
+Market-2,oracle,gbdt,node disk read I/O consumption,node memory consumption,2
+Market-2,oracle,gbdt,node disk space consumption,container memory load,2
+Market-2,oracle,gbdt,node disk space consumption,node disk space consumption,3
+Market-2,oracle,gbdt,node disk write I/O consumption,node disk write I/O consumption,4
+Market-2,oracle,gbdt,node disk write I/O consumption,node memory consumption,1
+Market-2,oracle,gbdt,node memory consumption,container read I/O load,1
+Market-2,oracle,gbdt,node memory consumption,node CPU spike,1
+Market-2,oracle,gbdt,node memory consumption,node disk read I/O consumption,2
+Market-2,correct_pred,majority,container CPU load,container read I/O load,2
+Market-2,correct_pred,majority,container memory load,container read I/O load,3
+Market-2,correct_pred,majority,container network packet corruption,container read I/O load,1
+Market-2,correct_pred,majority,container packet loss,container read I/O load,1
+Market-2,correct_pred,majority,container process termination,container read I/O load,2
+Market-2,correct_pred,majority,node CPU load,container read I/O load,1
+Market-2,correct_pred,majority,node disk read I/O consumption,container read I/O load,1
+Market-2,correct_pred,majority,node disk space consumption,container read I/O load,4
+Market-2,correct_pred,majority,node disk write I/O consumption,container read I/O load,2
+Market-2,correct_pred,rules,container CPU load,container CPU load,2
+Market-2,correct_pred,rules,container memory load,container read I/O load,3
+Market-2,correct_pred,rules,container network packet corruption,container network packet retransmission,1
+Market-2,correct_pred,rules,container packet loss,container read I/O load,1
+Market-2,correct_pred,rules,container process termination,container network packet retransmission,1
+Market-2,correct_pred,rules,container process termination,container read I/O load,1
+Market-2,correct_pred,rules,node CPU load,container write I/O load,1
+Market-2,correct_pred,rules,node disk read I/O consumption,node disk space consumption,1
+Market-2,correct_pred,rules,node disk space consumption,container read I/O load,1
+Market-2,correct_pred,rules,node disk space consumption,node disk space consumption,2
+Market-2,correct_pred,rules,node disk space consumption,node disk write I/O consumption,1
+Market-2,correct_pred,rules,node disk write I/O consumption,node disk space consumption,1
+Market-2,correct_pred,rules,node disk write I/O consumption,node disk write I/O consumption,1
+Market-2,correct_pred,logistic,container CPU load,container CPU load,1
+Market-2,correct_pred,logistic,container CPU load,container read I/O load,1
+Market-2,correct_pred,logistic,container memory load,container memory load,3
+Market-2,correct_pred,logistic,container network packet corruption,container packet loss,1
+Market-2,correct_pred,logistic,container packet loss,container network packet corruption,1
+Market-2,correct_pred,logistic,container process termination,container network packet corruption,1
+Market-2,correct_pred,logistic,container process termination,container packet loss,1
+Market-2,correct_pred,logistic,node CPU load,container write I/O load,1
+Market-2,correct_pred,logistic,node disk read I/O consumption,container memory load,1
+Market-2,correct_pred,logistic,node disk space consumption,container packet loss,1
+Market-2,correct_pred,logistic,node disk space consumption,node disk space consumption,3
+Market-2,correct_pred,logistic,node disk write I/O consumption,node disk space consumption,2
+Market-2,correct_pred,gbdt,container CPU load,container memory load,1
+Market-2,correct_pred,gbdt,container CPU load,node disk write I/O consumption,1
+Market-2,correct_pred,gbdt,container memory load,container memory load,1
+Market-2,correct_pred,gbdt,container memory load,container read I/O load,2
+Market-2,correct_pred,gbdt,container network packet corruption,container memory load,1
+Market-2,correct_pred,gbdt,container packet loss,container read I/O load,1
+Market-2,correct_pred,gbdt,container process termination,container CPU load,1
+Market-2,correct_pred,gbdt,container process termination,node memory consumption,1
+Market-2,correct_pred,gbdt,node CPU load,container read I/O load,1
+Market-2,correct_pred,gbdt,node disk read I/O consumption,container write I/O load,1
+Market-2,correct_pred,gbdt,node disk space consumption,container read I/O load,1
+Market-2,correct_pred,gbdt,node disk space consumption,node disk space consumption,3
+Market-2,correct_pred,gbdt,node disk write I/O consumption,container CPU load,1
+Market-2,correct_pred,gbdt,node disk write I/O consumption,node disk space consumption,1

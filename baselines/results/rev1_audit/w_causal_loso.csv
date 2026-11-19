@@ -1,0 +1,9 @@
+scheme,held_out,W_star,train_macro_hit1,train_macro_hit3,held_hit1,held_hit3,held_hit1_at_W1.0,held_hit3_at_W1.0,n
+loso_ungrouped,Bank,1.0,0.1407,0.2529,0.2721,0.4559,0.2721,0.4559,136
+loso_ungrouped,Telecom,1.0,0.153,0.2415,0.2353,0.4902,0.2353,0.4902,51
+loso_ungrouped,Market-1,1.0,0.2217,0.3855,0.029,0.058,0.029,0.058,69
+loso_ungrouped,Market-2,1.0,0.1788,0.3347,0.1579,0.2105,0.1579,0.2105,76
+loso_grouped,Bank,1.0,0.1407,0.2529,0.2721,0.4559,0.2721,0.4559,136
+loso_grouped,Telecom,1.0,0.153,0.2415,0.2353,0.4902,0.2353,0.4902,51
+loso_grouped,Market-1,1.0,0.2537,0.473,0.029,0.058,0.029,0.058,69
+loso_grouped,Market-2,1.0,0.2537,0.473,0.1579,0.2105,0.1579,0.2105,76

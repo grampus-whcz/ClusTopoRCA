@@ -1,0 +1,5 @@
+dataset,n_queries,mean_n_cand,mean_var_in,mean_var_out,mean_var_reach,mean_frac_in_eq_out,mean_frac_sum_eq_1,mean_corr_in_out,frac_queries_corr_ge_0.99
+Bank,136,8.99,3.0,1.568,4.424,0.4437,0.4069,0.7072,0.0074
+Market-1,69,3.41,15.624,17.573,1.334,0.8353,0.83,0.9958,0.8406
+Market-2,76,3.58,17.452,19.45,1.448,0.841,0.8408,0.9976,0.8289
+Telecom,51,10.78,8.626,8.626,68.959,1.0,1.0,1.0,1.0

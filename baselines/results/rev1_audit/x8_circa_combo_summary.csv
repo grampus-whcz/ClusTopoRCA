@@ -1,0 +1,5 @@
+dataset,n,reuse,llm_calls,circa_comp_hit,full_comp_hit,circa_C,full_C,mcnemar_b,mcnemar_c,elapsed_s
+Bank,136,86,50,33,37,18,19,3,2,1329.2
+Telecom,51,21,30,8,11,6,11,5,0,621.6
+Market-1,70,4,66,8,2,0,0,0,0,1078.1
+Market-2,78,12,66,14,10,4,1,1,4,1103.1

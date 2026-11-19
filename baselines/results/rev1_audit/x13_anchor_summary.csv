@@ -1,0 +1,5 @@
+estimator,n,median_abs_err_s,hit30,hit60,hit120,n_comp_correct,median_abs_err_comp_correct,hit60_comp_correct
+first,78,659,5,9,11,22,300,8
+sli,78,390,11,15,19,22,210,6
+cp,78,360,2,11,15,22,240,6
+llm_sel,78,510,9,11,15,22,300,6

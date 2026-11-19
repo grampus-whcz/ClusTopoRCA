@@ -1,0 +1,1315 @@
+@inproceedings{ahmed2023recommending,
+    author = {Ahmed, Toufique and GHOSH, Supriyo and Bansal, Chetan and Zimmermann, Tom and Zhang, Xuchao and Rajmohan, Saravan},
+    title = {Recommending Root-Cause and Mitigation Steps for Cloud Incidents using Large Language Models},
+    booktitle = {ICSE 2023},
+    year = {2023},
+    month = {May},
+    url = {https://www.microsoft.com/en-us/research/publication/recommending-root-cause-and-mitigation-steps-for-cloud-incidents-using-large-language-models/},
+}
+
+@inproceedings{10.1145/3663529.3663846,
+    author = {Zhang, Xuchao and Ghosh, Supriyo and Bansal, Chetan and Wang, Rujia and Ma, Minghua and Kang, Yu and Rajmohan, Saravan},
+    title = {Automated Root Causing of Cloud Incidents using In-Context Learning with GPT-4},
+    year = {2024},
+    isbn = {9798400706585},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3663529.3663846},
+    doi = {10.1145/3663529.3663846},
+    booktitle = {Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering},
+    pages = {266–277},
+    numpages = {12},
+    location = {Porto de Galinhas, Brazil},
+    series = {FSE 2024}
+}
+
+@ARTICLE{8580420,
+    author={Zhou, Xiang and Peng, Xin and Xie, Tao and Sun, Jun and Ji, Chao and Li, Wenhai and Ding, Dan},
+    journal={IEEE Transactions on Software Engineering}, 
+    title={Fault Analysis and Debugging of Microservice Systems: Industrial Survey, Benchmark System, and Empirical Study}, 
+    year={2021},
+    volume={47},
+    number={2},
+    pages={243-260},
+    doi={10.1109/TSE.2018.2887384}
+}
+
+@article{10.1145/3560815,
+    author = {Liu, Pengfei and Yuan, Weizhe and Fu, Jinlan and Jiang, Zhengbao and Hayashi, Hiroaki and Neubig, Graham},
+    title = {Pre-train, Prompt, and Predict: A Systematic Survey of Prompting Methods in Natural Language Processing},
+    year = {2023},
+    issue_date = {September 2023},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    volume = {55},
+    number = {9},
+    issn = {0360-0300},
+    url = {https://doi.org/10.1145/3560815},
+    doi = {10.1145/3560815},
+    journal = {ACM Comput. Surv.},
+    month = jan,
+    articleno = {195},
+    numpages = {35}
+}
+
+@InProceedings{10.1007/978-981-99-7962-2_30,
+    author="Marvin, Ggaliwango and Hellen, Nakayiza and Jjingo, Daudi and Nakatumba-Nabende, Joyce",
+    editor="Jacob, I. Jeena and Piramuthu, Selwyn and Falkowski-Gilski, Przemyslaw",
+    title="Prompt Engineering in Large Language Models",
+    booktitle="Data Intelligence and Cognitive Informatics",
+    year="2024",
+    publisher="Springer Nature Singapore",
+    address="Singapore",
+    pages="387--402",
+    isbn="978-981-99-7962-2"
+}
+
+@misc{sahoo2025systematicsurveypromptengineering,
+    title={A Systematic Survey of Prompt Engineering in Large Language Models: Techniques and Applications}, 
+    author={Pranab Sahoo and Ayush Kumar Singh and Sriparna Saha and Vinija Jain and Samrat Mondal and Aman Chadha},
+    year={2025},
+    eprint={2402.07927},
+    archivePrefix={arXiv},
+    primaryClass={cs.AI},
+    url={https://arxiv.org/abs/2402.07927}, 
+}
+
+@INPROCEEDINGS{10911672,
+    author={Beri, Gaurav and Srivastava, Vaishnavi},
+    booktitle={2024 IEEE 4th International Conference on ICT in Business Industry \& Government (ICTBIG)}, 
+    title={Advanced Techniques in Prompt Engineering for Large Language Models: A Comprehensive Study}, 
+    year={2024},
+    volume={},
+    number={},
+    pages={1-4},
+    doi={10.1109/ICTBIG64922.2024.10911672}
+}
+  
+@inproceedings{10.5555/3495724.3495883,
+    author = {Brown, Tom B. and Mann, Benjamin and Ryder, Nick and Subbiah, Melanie and Kaplan, Jared and Dhariwal, Prafulla and Neelakantan, Arvind and Shyam, Pranav and Sastry, Girish and Askell, Amanda and Agarwal, Sandhini and Herbert-Voss, Ariel and Krueger, Gretchen and Henighan, Tom and Child, Rewon and Ramesh, Aditya and Ziegler, Daniel M. and Wu, Jeffrey and Winter, Clemens and Hesse, Christopher and Chen, Mark and Sigler, Eric and Litwin, Mateusz and Gray, Scott and Chess, Benjamin and Clark, Jack and Berner, Christopher and McCandlish, Sam and Radford, Alec and Sutskever, Ilya and Amodei, Dario},
+    title = {Language models are few-shot learners},
+    year = {2020},
+    isbn = {9781713829546},
+    publisher = {Curran Associates Inc.},
+    address = {Red Hook, NY, USA},
+    booktitle = {Proceedings of the 34th International Conference on Neural Information Processing Systems},
+    articleno = {159},
+    numpages = {25},
+    location = {Vancouver, BC, Canada},
+    series = {NIPS '20}
+}
+
+@inproceedings{dong-etal-2024-survey,
+    title = "A Survey on In-context Learning",
+    author = "Dong, Qingxiu and Li, Lei and Dai, Damai and Zheng, Ce and Ma, Jingyuan and Li, Rui and Xia, Heming and Xu, Jingjing and Wu, Zhiyong and Chang, Baobao and Sun, Xu and Li, Lei and Sui, Zhifang",
+    editor = "Al-Onaizan, Yaser and Bansal, Mohit and Chen, Yun-Nung",
+    booktitle = "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing",
+    month = nov,
+    year = "2024",
+    address = "Miami, Florida, USA",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2024.emnlp-main.64/",
+    doi = "10.18653/v1/2024.emnlp-main.64",
+    pages = "1107--1128"
+}
+
+@inproceedings{min-etal-2022-rethinking,
+    title = "Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?",
+    author = "Min, Sewon  and Lyu, Xinxi and Holtzman, Ari and Artetxe, Mikel and Lewis, Mike and Hajishirzi, Hannaneh and Zettlemoyer, Luke",
+    editor = "Goldberg, Yoav and Kozareva, Zornitsa and Zhang, Yue",
+    booktitle = "Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing",
+    month = dec,
+    year = "2022",
+    address = "Abu Dhabi, United Arab Emirates",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2022.emnlp-main.759/",
+    doi = "10.18653/v1/2022.emnlp-main.759",
+    pages = "11048--11064"
+}
+
+@misc{olsson2022incontext,
+    author = {Catherine Olsson and Nelson Elhage and Neel Nanda and Nicholas Joseph and Nova DasSarma and Tom Henighan and Ben Mann and Amanda Askell and Yuntao Bai and Anna Chen and Tom Conerly and Dawn Drain and Deep Ganguli and Zac Hatfield-Dodds and Danny Hernandez and Scott Johnston and Andy Jones and Jackson Kernion and Liane Lovitt and Kamal Ndousse and Dario Amodei and Tom Brown and Jack Clark and Jared Kaplan and Sam McCandlish and Chris Olah},
+    title = {In-context Learning and Induction Heads},
+    year = {2022},
+    howpublished = {Transformer Circuits Thread},
+    url = {https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html}
+}
+
+@misc{dou2026clbenchbenchmarkcontextlearning,
+    title={CL-bench: A Benchmark for Context Learning}, 
+    author={Shihan Dou and Ming Zhang and Zhangyue Yin and Chenhao Huang and Yujiong Shen and Junzhe Wang and Jiayi Chen and Yuchen Ni and Junjie Ye and Cheng Zhang and Huaibing Xie and Jianglu Hu and Shaolei Wang and Weichao Wang and Yanling Xiao and Yiting Liu and Zenan Xu and Zhen Guo and Pluto Zhou and Tao Gui and Zuxuan Wu and Xipeng Qiu and Qi Zhang and Xuanjing Huang and Yu-Gang Jiang and Di Wang and Shunyu Yao},
+    year={2026},
+    eprint={2602.03587},
+    archivePrefix={arXiv},
+    primaryClass={cs.CL},
+    url={https://arxiv.org/abs/2602.03587}, 
+}
+
+@INPROCEEDINGS{LiICSE25COCA,
+    author={Li, Yichen and Wu, Yulun and Liu, Jinyang and Jiang, Zhihan and Chen, Zhuangbin and Yu, Guangba and Lyu, Michael R.},
+    booktitle={2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)}, 
+    title={COCA: Generative Root Cause Analysis for Distributed Systems with Code Knowledge}, 
+    year={2025},
+    volume={},
+    number={},
+    pages={1346-1358},
+    doi={10.1109/ICSE55347.2025.00234}
+}
+
+@inproceedings{10.5555/1899254.1899261,
+    author = {Laprie, Jean-Claude},
+    title = {Dependable computing: concepts, limits, challenges},
+    year = {1995},
+    isbn = {0818671467},
+    publisher = {IEEE Computer Society},
+    address = {USA},
+    booktitle = {Proceedings of the Twenty-Fifth International Conference on Fault-Tolerant Computing},
+    pages = {42–54},
+    numpages = {13},
+    location = {Pasadena, California},
+    series = {FTCS'95}
+}
+
+@article{10.14778/3514061.3514067,
+    author = {Tuli, Shreshth and Casale, Giuliano and Jennings, Nicholas R.},
+    title = {TranAD: deep transformer networks for anomaly detection in multivariate time series data},
+    year = {2022},
+    issue_date = {February 2022},
+    publisher = {VLDB Endowment},
+    volume = {15},
+    number = {6},
+    issn = {2150-8097},
+    url = {https://doi.org/10.14778/3514061.3514067},
+    doi = {10.14778/3514061.3514067},
+    journal = {Proc. VLDB Endow.},
+    month = feb,
+    pages = {1201–1214},
+    numpages = {14}
+}
+
+@article{10.1145/3702984,
+    author = {Sun, Yongqian and Liang, Minghan and Zhang, Shenglin and Che, Zeyu and Luo, Zhiyao and Li, Dongwen and Zhang, Yuzhi and Pei, Dan and Pan, Lemeng and Hou, Liping},
+    title = {Efficient Multivariate Time Series Anomaly Detection through Transfer Learning for Large-Scale Software Systems},
+    year = {2025},
+    issue_date = {May 2025},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    volume = {34},
+    number = {4},
+    issn = {1049-331X},
+    url = {https://doi.org/10.1145/3702984},
+    doi = {10.1145/3702984},
+    journal = {ACM Trans. Softw. Eng. Methodol.},
+    month = apr,
+    articleno = {89},
+    numpages = {25}
+}
+
+@inproceedings{xu2025openrca,
+    title={Open{RCA}: Can Large Language Models Locate the Root Cause of Software Failures?},
+    author={Junjielong Xu and Qinan Zhang and Zhiqing Zhong and Shilin He and Chaoyun Zhang and Qingwei Lin and Dan Pei and Pinjia He and Dongmei Zhang and Qi Zhang},
+    booktitle={The Thirteenth International Conference on Learning Representations},
+    year={2025},
+    url={https://openreview.net/forum?id=M4qNIzQYpd}
+}
+
+@inproceedings{10.5555/3001460.3001507,
+    author = {Ester, Martin and Kriegel, Hans-Peter and Sander, J\"{o}rg and Xu, Xiaowei},
+    title = {A density-based algorithm for discovering clusters in large spatial databases with noise},
+    year = {1996},
+    publisher = {AAAI Press},
+    booktitle = {Proceedings of the Second International Conference on Knowledge Discovery and Data Mining},
+    pages = {226–231},
+    numpages = {6},
+    location = {Portland, Oregon},
+    series = {KDD'96}
+}
+
+@article{10.1145/3746635,
+    author = {Zhang, Lingzhe and Jia, Tong and Jia, Mengxi and Wu, Yifan and Liu, Aiwei and Yang, Yong and Wu, Zhonghai and Hu, Xuming and Yu, Philip and Li, Ying},
+    title = {A Survey of AIOps in the Era of Large Language Models},
+    year = {2025},
+    issue_date = {January 2026},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    volume = {58},
+    number = {2},
+    issn = {0360-0300},
+    url = {https://doi.org/10.1145/3746635},
+    doi = {10.1145/3746635},
+    journal = {ACM Comput. Surv.},
+    month = sep,
+    articleno = {44},
+    numpages = {35}
+}
+
+@inproceedings{10.1145/3663529.3663858,
+    author = {Zhang, Dylan and Zhang, Xuchao and Bansal, Chetan and Las-Casas, Pedro and Fonseca, Rodrigo and Rajmohan, Saravan},
+    title = {LM-PACE: Confidence Estimation by Large Language Models for Effective Root Causing of Cloud Incidents},
+    year = {2024},
+    isbn = {9798400706585},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3663529.3663858},
+    doi = {10.1145/3663529.3663858},
+    booktitle = {Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering},
+    pages = {388–398},
+    numpages = {11},
+    location = {Porto de Galinhas, Brazil},
+    series = {FSE 2024}
+}
+
+@INPROCEEDINGS{10548240,
+    author={Jiang, Yuxuan and Zhang, Chaoyun and He, Shilin and Yang, Zhihao and Ma, Minghua and Qin, Si and Kang, Yu and Dang, Yingnong and Rajmohan, Saravan and Lin, Qingwei and Zhang, Dongmei},
+    booktitle={2024 IEEE/ACM 46th International Conference on Software Engineering (ICSE)}, 
+    title={XPERT: Empowering Incident Management with Query Recommendations via Large Language Models}, 
+    year={2024},
+    volume={},
+    number={},
+    pages={1121-1133},
+    doi={10.1145/3597503.3639081}
+}
+
+@inproceedings{10.1145/3611643.3613891,
+    author = {Jin, Pengxiang and Zhang, Shenglin and Ma, Minghua and Li, Haozhe and Kang, Yu and Li, Liqun and Liu, Yudong and Qiao, Bo and Zhang, Chaoyun and Zhao, Pu and He, Shilin and Sarro, Federica and Dang, Yingnong and Rajmohan, Saravan and Lin, Qingwei and Zhang, Dongmei},
+    title = {Assess and Summarize: Improve Outage Understanding with Large Language Models},
+    year = {2023},
+    isbn = {9798400703270},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3611643.3613891},
+    doi = {10.1145/3611643.3613891},
+    booktitle = {Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering},
+    pages = {1657–1668},
+    numpages = {12},
+    location = {San Francisco, CA, USA},
+    series = {ESEC/FSE 2023}
+}
+
+@inproceedings{10.1145/3627673.3680016,
+    author = {Wang, Zefan and Liu, Zichuan and Zhang, Yingying and Zhong, Aoxiao and Wang, Jihong and Yin, Fengbin and Fan, Lunting and Wu, Lingfei and Wen, Qingsong},
+    title = {RCAgent: Cloud Root Cause Analysis by Autonomous Agents with Tool-Augmented Large Language Models},
+    year = {2024},
+    isbn = {9798400704369},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3627673.3680016},
+    doi = {10.1145/3627673.3680016},
+    booktitle = {Proceedings of the 33rd ACM International Conference on Information and Knowledge Management},
+    pages = {4966–4974},
+    numpages = {9},
+    location = {Boise, ID, USA},
+    series = {CIKM '24}
+}
+
+@inproceedings{10.1145/3627703.3629553,
+    author = {Chen, Yinfang and Xie, Huaibing and Ma, Minghua and Kang, Yu and Gao, Xin and Shi, Liu and Cao, Yunjie and Gao, Xuedong and Fan, Hao and Wen, Ming and Zeng, Jun and Ghosh, Supriyo and Zhang, Xuchao and Zhang, Chaoyun and Lin, Qingwei and Rajmohan, Saravan and Zhang, Dongmei and Xu, Tianyin},
+    title = {Automatic Root Cause Analysis via Large Language Models for Cloud Incidents},
+    year = {2024},
+    isbn = {9798400704376},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3627703.3629553},
+    doi = {10.1145/3627703.3629553},
+    booktitle = {Proceedings of the Nineteenth European Conference on Computer Systems},
+    pages = {674–688},
+    numpages = {15},
+    location = {Athens, Greece},
+    series = {EuroSys '24}
+}
+
+@article{10.1145/3689051.3689056,
+    author = {Las-Casas, Pedro and Kumbhare, Alok Gautum and Fonseca, Rodrigo and Agarwal, Sharad},
+    title = {LLexus: an AI agent system for incident management},
+    year = {2024},
+    issue_date = {June 2024},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    volume = {58},
+    number = {1},
+    issn = {0163-5980},
+    url = {https://doi.org/10.1145/3689051.3689056},
+    doi = {10.1145/3689051.3689056},
+    journal = {SIGOPS Oper. Syst. Rev.},
+    month = aug,
+    pages = {23–36},
+    numpages = {14}
+}
+
+@inproceedings{10.1145/3698038.3698525,
+author = {Shetty, Manish and Chen, Yinfang and Somashekar, Gagan and Ma, Minghua and Simmhan, Yogesh and Zhang, Xuchao and Mace, Jonathan and Vandevoorde, Dax and Las-Casas, Pedro and Gupta, Shachee Mishra and Nath, Suman and Bansal, Chetan and Rajmohan, Saravan},
+title = {Building AI Agents for Autonomous Clouds: Challenges and Design Principles},
+year = {2024},
+isbn = {9798400712869},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3698038.3698525},
+doi = {10.1145/3698038.3698525},
+pages = {99–110},
+numpages = {12},
+location = {Redmond, WA, USA},
+series = {SoCC '24}
+}
+
+@inproceedings{10.1145/3701716.3715225,
+    author = {Pei, Changhua and Wang, Zexin and Liu, Fengrui and Li, Zeyan and Liu, Yang and He, Xiao and Kang, Rong and Zhang, Tieying and Chen, Jianjun and Li, Jianhui and Xie, Gaogang and Pei, Dan},
+    title = {Flow-of-Action: SOP Enhanced LLM-Based Multi-Agent System for Root Cause Analysis},
+    year = {2025},
+    isbn = {9798400713316},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3701716.3715225},
+    doi = {10.1145/3701716.3715225},
+    pages = {422–431},
+    numpages = {10},
+    location = {Sydney NSW, Australia},
+    series = {WWW '25}
+}
+
+@unpublished{zhang2024flash,
+    author = {Zhang, Xuchao and Mittal, Tanish and Bansal, Chetan and Wang, Rujia and Ma, Minghua and Ren, Zhixin and Huang, Hao and Rajmohan, Saravan},
+    title = {FLASH: A Workflow Automation Agent for Diagnosing Recurring Incidents},
+    year = {2024},
+    month = {October},
+    url = {https://www.microsoft.com/en-us/research/publication/flash-a-workflow-automation-agent-for-diagnosing-recurring-incidents/},
+    note = {Microsoft Research Technical Report, Unpublished manuscript}
+}
+
+@inproceedings{li2023camel,
+    title={CAMEL: Communicative Agents for "Mind" Exploration of Large Language Model Society},
+    author={Li, Guohao and Hammoud, Hasan Abed Al Kader and Itani, Hani and Khizbullin, Dmitrii and Ghanem, Bernard},
+    booktitle={Thirty-seventh Conference on Neural Information Processing Systems},
+    year={2023}
+}
+
+@article{10.1007/s10845-022-01914-3,
+    author = {Eduardo e Oliveira and Vera L. Migu\'{e}is and Jos\'{e} L. Borges},
+    title = {Automatic root cause analysis in manufacturing: an overview \& conceptualization},
+    year = {2022},
+    issue_date = {Jun 2023},
+    publisher = {Springer-Verlag},
+    address = {Berlin, Heidelberg},
+    volume = {34},
+    number = {5},
+    issn = {0956-5515},
+    url = {https://doi.org/10.1007/s10845-022-01914-3},
+    doi = {10.1007/s10845-022-01914-3},
+    journal = {J. Intell. Manuf.},
+    month = feb,
+    pages = {2061–2078},
+    numpages = {18}
+}
+
+@article{ong2015manufacturing,
+    title={A manufacturing failure root cause analysis in imbalance data set using PCA weighted association rule mining},
+    author={Ong, Phaik-Ling and Choo, Yun-Huoy and Muda, Azah Kamilah},
+    journal={Jurnal Teknologi},
+    volume={77},
+    number={18},
+    pages={103--111},
+    year={2015},
+    publisher={Universiti Teknikal Malaysia Melaka (UTeM)},
+    doi={10.11113/jt.v77.6496},
+    url={https://doi.org/10.11113/jt.v77.6496},
+    note={Section: Science and Engineering; Issue: Vol. 77 No. 18: Intelligence and Interactivity for Future Computing Vol. 1},
+    authoraffiliations={Faculty of Information and Communication Technology, Universiti Teknikal Malaysia Melaka (UTeM), Melaka, Malaysia}
+}
+
+@article{Heuvel2004RootCA,
+    title={Root cause analysis for beginners},
+    author={Lee N. Vanden Heuvel and James J. Rooney},
+    journal={Quality Progress},
+    year={2004},
+    volume={37},
+    pages={45-53},
+    url={https://api.semanticscholar.org/CorpusID:221260780}
+}
+
+@book{10.5555/3006357_3,
+    title = {Embracing Risk},
+    author = {Murphy, Niall Richard and Beyer, Betsy and Jones, Chris and Petoff, Jennifer},
+    year = {2016},
+    month = {aug},
+    booktitle = {Site Reliability Engineering: How Google Runs Production Systems},
+    publisher = {O'Reilly Media, Inc.},
+    chapter = {3},
+    address = {Sebastopol, CA},
+    pages = {25-36},
+    isbn = {9781491929117}
+}
+
+@inproceedings{10.1145/3534678.3539041,
+    author = {Li, Mingjie and Li, Zeyan and Yin, Kanglin and Nie, Xiaohui and Zhang, Wenchi and Sui, Kaixin and Pei, Dan},
+    title = {Causal Inference-Based Root Cause Analysis for Online Service Systems with Intervention Recognition},
+    year = {2022},
+    isbn = {9781450393850},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3534678.3539041},
+    doi = {10.1145/3534678.3539041},
+    booktitle = {Proceedings of the 28th ACM SIGKDD Conference on Knowledge Discovery and Data Mining},
+    pages = {3230–3240},
+    numpages = {11},
+    location = {Washington DC, USA},
+    series = {KDD '22}
+}
+
+@inproceedings{10.1145/3308558.3313653,
+    author = {Shan, Huasong and Chen, Yuan and Liu, Haifeng and Zhang, Yunpeng and Xiao, Xiao and He, Xiaofeng and Li, Min and Ding, Wei},
+    title = {{$\epsilon$}-Diagnosis: Unsupervised and Real-time Diagnosis of Small- window Long-tail Latency in Large-scale Microservice Platforms},
+    year = {2019},
+    isbn = {9781450366748},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3308558.3313653},
+    doi = {10.1145/3308558.3313653},
+    booktitle = {The World Wide Web Conference},
+    pages = {3215–3222},
+    numpages = {8},
+    location = {San Francisco, CA, USA},
+    series = {WWW '19}
+}
+
+@article{10.1145/3734868,
+    author = {Xie, Shuaiyu and Wang, Jian and He, Hanbin and Wang, Zhihao and Zhao, Yuqi and Zhang, Neng and Li, Bing},
+    title = {TVDiag: A Task-oriented and View-invariant Failure Diagnosis Framework for Microservice-based Systems with Multimodal Data},
+    year = {2025},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    issn = {1049-331X},
+    url = {https://doi.org/10.1145/3734868},
+    doi = {10.1145/3734868},
+    note = {Just Accepted},
+    journal = {ACM Trans. Softw. Eng. Methodol.},
+    month = may
+}
+
+@INPROCEEDINGS{10172617,
+    author={Lee, Cheryl and Yang, Tianyi and Chen, Zhuangbin and Su, Yuxin and Lyu, Michael R.},
+    booktitle={2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE)}, 
+    title={Eadro: An End-to-End Troubleshooting Framework for Microservices on Multi-source Data}, 
+    year={2023},
+    volume={},
+    number={},
+    pages={1750-1762},
+    doi={10.1109/ICSE48619.2023.00150}
+}
+
+@inproceedings{10.1145/3589334.3645442,
+    author = {Zheng, Lecheng and Chen, Zhengzhang and He, Jingrui and Chen, Haifeng},
+    title = {MULAN: Multi-modal Causal Structure Learning and Root Cause Analysis for Microservice Systems},
+    year = {2024},
+    isbn = {9798400701719},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3589334.3645442},
+    doi = {10.1145/3589334.3645442},
+    booktitle = {Proceedings of the ACM Web Conference 2024},
+    pages = {4107–4116},
+    numpages = {10},
+    location = {Singapore, Singapore},
+    series = {WWW '24}
+}
+
+@article{10.1145/3695999,
+    author = {Sun, Yongqian and Lin, Zihan and Shi, Binpeng and Zhang, Shenglin and Ma, Shiyu and Jin, Pengxiang and Zhong, Zhenyu and Pan, Lemeng and Guo, Yicheng and Pei, Dan},
+    title = {Interpretable Failure Localization for Microservice Systems Based on Graph Autoencoder},
+    year = {2025},
+    issue_date = {February 2025},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    volume = {34},
+    number = {2},
+    issn = {1049-331X},
+    url = {https://doi.org/10.1145/3695999},
+    doi = {10.1145/3695999},
+    journal = {ACM Trans. Softw. Eng. Methodol.},
+    month = jan,
+    articleno = {52},
+    numpages = {28}
+}
+
+@ARTICLE{10713920,
+    author={Han, Yongqi and Du, Qingfeng and Huang, Ying and Li, Pengsheng and Shi, Xiaonan and Wu, Jiaqi and Fang, Pei and Tian, Fulong and He, Cheng},
+    journal={IEEE Transactions on Services Computing}, 
+    title={Holistic Root Cause Analysis for Failures in Cloud-Native Systems Through Observability Data}, 
+    year={2024},
+    volume={17},
+    number={6},
+    pages={3789-3802},
+    keywords={Observability;Measurement;Cloud computing;Microservice architectures;Fault diagnosis;Root cause analysis;Vectors;Scalability;Reviews;Resilience;Cloud-native systems;heterogeneous systems;multimodal data;root cause analysis},
+    doi={10.1109/TSC.2024.3478759}
+}
+
+@inproceedings{10.1145/2889160.2889232,
+    author = {Lin, Qingwei and Zhang, Hongyu and Lou, Jian-Guang and Zhang, Yu and Chen, Xuewei},
+    title = {Log clustering based problem identification for online service systems},
+    year = {2016},
+    isbn = {9781450342056},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/2889160.2889232},
+    doi = {10.1145/2889160.2889232},
+    booktitle = {Proceedings of the 38th International Conference on Software Engineering Companion},
+    pages = {102–111},
+    numpages = {10},
+    location = {Austin, Texas},
+    series = {ICSE '16}
+}
+
+@ARTICLE{10179162,
+    author={Sui, Yicheng and Zhang, Yuzhe and Sun, Jianjun and Xu, Ting and Zhang, Shenglin and Li, Zhengdan and Sun, Yongqian and Guo, Fangrui and Shen, Junyu and Zhang, Yuzhi and Pei, Dan and Yang, Xiao and Yu, Li},
+    journal={IEEE Transactions on Services Computing}, 
+    title={LogKG: Log Failure Diagnosis Through Knowledge Graph}, 
+    year={2023},
+    volume={16},
+    number={5},
+    pages={3493-3507},
+    doi={10.1109/TSC.2023.3293890}
+}
+
+@INPROCEEDINGS{8814553,
+    author={Yuan, Yue and Shi, Wenchang and Liang, Bin and Qin, Bo},
+    booktitle={2019 IEEE 12th International Conference on Cloud Computing (CLOUD)}, 
+    title={An Approach to Cloud Execution Failure Diagnosis Based on Exception Logs in OpenStack}, 
+    year={2019},
+    volume={},
+    number={},
+    pages={124-131},
+    doi={10.1109/CLOUD.2019.00031}
+}
+
+@inproceedings{10.5555/3600270.3602529,
+    author = {Ikram, Azam and Chakraborty, Sarthak and Mitra, Subrata and Saini, Shiv Kumar and Bagchi, Saurabh and Kocaoglu, Murat},
+    title = {Root cause analysis of failures in microservices through causal discovery},
+    year = {2022},
+    isbn = {9781713871088},
+    publisher = {Curran Associates Inc.},
+    address = {Red Hook, NY, USA},
+    booktitle = {Proceedings of the 36th International Conference on Neural Information Processing Systems},
+    articleno = {2259},
+    numpages = {13},
+    location = {New Orleans, LA, USA},
+    series = {NIPS '22}
+}
+
+@inproceedings{10.5555/3666122.3666860,
+    author = {Misiakos, Panagiotis and Wendler, Chris and P\"{u}schel, Markus},
+    title = {Learning DAGs from data with few root causes},
+    year = {2023},
+    publisher = {Curran Associates Inc.},
+    address = {Red Hook, NY, USA},
+    booktitle = {Proceedings of the 37th International Conference on Neural Information Processing Systems},
+    articleno = {738},
+    numpages = {24},
+    location = {New Orleans, LA, USA},
+    series = {NIPS '23}
+}
+
+@inproceedings{10.1145/3580305.3599934,
+    author = {Wang, Lu and Zhang, Chaoyun and Ding, Ruomeng and Xu, Yong and Chen, Qihang and Zou, Wentao and Chen, Qingjun and Zhang, Meng and Gao, Xuedong and Fan, Hao and Rajmohan, Saravan and Lin, Qingwei and Zhang, Dongmei},
+    title = {Root Cause Analysis for Microservice Systems via Hierarchical Reinforcement Learning from Human Feedback},
+    year = {2023},
+    isbn = {9798400701030},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3580305.3599934},
+    doi = {10.1145/3580305.3599934},
+    booktitle = {Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining},
+    pages = {5116–5125},
+    numpages = {10},
+    location = {Long Beach, CA, USA},
+    series = {KDD '23}
+}
+
+@misc{2025_International_AIOPS_Challenge,
+    author =    {OpenAIOps Community},
+    title =  {2025 International AIOPS Challenge},
+    year = 2025,
+    url =    {https://challenge.aiops.cn/home/competition/1920410697896845344},
+    note = {December 30, 2025}
+}
+
+@Article{10.13328/j.cnki.jos.007594,
+    title = {Survey on the Application of Large Language Model-Based Agents in Root Cause Analysis of Software Systems},
+    author = {Junchi Kang and Bo Ding and Dawei Feng and Yuanzhao Zhai and Xunhui Zhang and Huaimin Wang},
+    journal = {Journal of Software},
+    volume = {37},
+    number = {8},
+    pages = {},
+    numpages = {26.0000},
+    year = {2026},
+    month = {},
+    doi = {10.13328/j.cnki.jos.007594},
+    publisher = {Science Press}
+}
+
+@Article{10.13328/j.cnki.jos.007473,
+    title = {Diffusion-model-guided Root Cause Analysis},
+    author = {Haotian Wang and XueGuang Zhou and Shangwen Wang and Ruochun Jin and Wanrong Huang and Wenjing Yang and Ji Wang},
+    journal = {Journal of Software},
+    volume = {37},
+    number = {2},
+    pages = {621},
+    numpages = {20.0000},
+    year = {2026},
+    month = {},
+    doi = {10.13328/j.cnki.jos.007473},
+    publisher = {Science Press}
+}
+
+@ARTICLE{9744513,
+    author={Li, Xiaoyun and Chen, Pengfei and Jing, Linxiao and He, Zilong and Yu, Guangba},
+    journal={IEEE Transactions on Dependable and Secure Computing}, 
+    title={SwissLog: Robust Anomaly Detection and Localization for Interleaved Unstructured Logs}, 
+    year={2023},
+    volume={20},
+    number={4},
+    pages={2762-2780},
+    doi={10.1109/TDSC.2022.3162857}
+}
+
+@INPROCEEDINGS{9826016,
+    author={Lu, Xianglin and Xie, Zhe and Li, Zeyan and Li, Mingjie and Nie, Xiaohui and Zhao, Nengwen and Yu, Qingyang and Zhang, Shenglin and Sui, Kaixin and Zhu, Lin and Pei, Dan},
+    booktitle={2022 22nd IEEE International Symposium on Cluster, Cloud and Internet Computing (CCGrid)}, 
+    title={Generic and Robust Performance Diagnosis via Causal Inference for OLTP Database Systems}, 
+    year={2022},
+    volume={},
+    number={},
+    pages={655-664},
+    doi={10.1109/CCGrid54584.2022.00075}
+}
+
+@inproceedings{10.1145/3445814.3446700,
+    author = {Gan, Yu and Liang, Mingyu and Dev, Sundar and Lo, David and Delimitrou, Christina},
+    title = {Sage: practical and scalable ML-driven performance debugging in microservices},
+    year = {2021},
+    isbn = {9781450383172},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3445814.3446700},
+    doi = {10.1145/3445814.3446700},
+    booktitle = {Proceedings of the 26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems},
+    pages = {135–151},
+    numpages = {17},
+    location = {Virtual, USA},
+    series = {ASPLOS '21}
+}
+
+@inproceedings{10.1145/3623278.3624758,
+    author = {Gan, Yu and Liu, Guiyang and Zhang, Xin and Zhou, Qi and Wu, Jiesheng and Jiang, Jiangwei},
+    title = {Sleuth: A Trace-Based Root Cause Analysis System for Large-Scale Microservices with Graph Neural Networks},
+    year = {2024},
+    isbn = {9798400703942},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3623278.3624758},
+    doi = {10.1145/3623278.3624758},
+    booktitle = {Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 4},
+    pages = {324–337},
+    numpages = {14},
+    location = {Vancouver, BC, Canada},
+    series = {ASPLOS '23}
+}
+
+@INPROCEEDINGS{9521340,
+    author={Li, Zeyan and Chen, Junjie and Jiao, Rui and Zhao, Nengwen and Wang, Zhijun and Zhang, Shuwei and Wu, Yanjun and Jiang, Long and Yan, Leiqin and Wang, Zikai and Chen, Zhekang and Zhang, Wenchi and Nie, Xiaohui and Sui, Kaixin and Pei, Dan},
+    booktitle={2021 IEEE/ACM 29th International Symposium on Quality of Service (IWQOS)}, 
+    title={Practical Root Cause Localization for Microservice Systems via Trace Analysis}, 
+    year={2021},
+    volume={},
+    number={},
+    pages={1-10},
+    doi={10.1109/IWQOS52092.2021.9521340}
+}
+
+@INPROCEEDINGS{9251058,
+    author={Liu, Ping and Xu, Haowen and Ouyang, Qianyu and Jiao, Rui and Chen, Zhekang and Zhang, Shenglin and Yang, Jiahai and Mo, Linlin and Zeng, Jice and Xue, Wenman and Pei, Dan},
+    booktitle={2020 IEEE 31st International Symposium on Software Reliability Engineering (ISSRE)}, 
+    title={Unsupervised Detection of Microservice Trace Anomalies through Service-Level Deep Bayesian Networks}, 
+    year={2020},
+    volume={},
+    number={},
+    pages={48-58},
+    doi={10.1109/ISSRE5003.2020.00014}
+}
+
+@inproceedings{10.1145/3442381.3449905,
+    author = {Yu, Guangba and Chen, Pengfei and Chen, Hongyang and Guan, Zijie and Huang, Zicheng and Jing, Linxiao and Weng, Tianjun and Sun, Xinmeng and Li, Xiaoyun},
+    title = {MicroRank: End-to-End Latency Issue Localization with Extended Spectrum Analysis in Microservice Environments},
+    year = {2021},
+    isbn = {9781450383127},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3442381.3449905},
+    doi = {10.1145/3442381.3449905},
+    booktitle = {Proceedings of the Web Conference 2021},
+    pages = {3087–3098},
+    numpages = {12},
+    location = {Ljubljana, Slovenia},
+    series = {WWW '21}
+}
+
+@article{10.1002/smr.2413,
+    author = {Yu, Guangba and Huang, Zicheng and Chen, Pengfei},
+    title = {TraceRank: Abnormal service localization with dis‐aggregated end‐to‐end tracing data in cloud native systems},
+    year = {2023},
+    issue_date = {October 2023},
+    publisher = {John Wiley \& Sons, Inc.},
+    address = {USA},
+    volume = {35},
+    number = {10},
+    issn = {2047-7473},
+    url = {https://doi.org/10.1002/smr.2413},
+    doi = {10.1002/smr.2413},
+    journal = {J. Softw. Evol. Process},
+    month = oct,
+    numpages = {21}
+}
+
+@ARTICLE{10165686,
+    author={Zhang, Shenglin and Jin, Pengxiang and Lin, Zihan and Sun, Yongqian and Zhang, Bicheng and Xia, Sibo and Li, Zhengdan and Zhong, Zhenyu and Ma, Minghua and Jin, Wa and Zhang, Dai and Zhu, Zhenyu and Pei, Dan},
+    journal={IEEE Transactions on Services Computing}, 
+    title={Robust Failure Diagnosis of Microservice System Through Multimodal Data}, 
+    year={2023},
+    volume={16},
+    number={6},
+    pages={3851-3864},
+    doi={10.1109/TSC.2023.3290018}
+}
+  
+  
+@inproceedings{10.1145/3459637.3481903,
+    author = {Zhang, Yingying and Guan, Zhengxiong and Qian, Huajie and Xu, Leili and Liu, Hengbo and Wen, Qingsong and Sun, Liang and Jiang, Junwei and Fan, Lunting and Ke, Min},
+    title = {CloudRCA: A Root Cause Analysis Framework for Cloud Computing Platforms},
+    year = {2021},
+    isbn = {9781450384469},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3459637.3481903},
+    doi = {10.1145/3459637.3481903},
+    booktitle = {Proceedings of the 30th ACM International Conference on Information \& Knowledge Management},
+    pages = {4373–4382},
+    numpages = {10},
+    location = {Virtual Event, Queensland, Australia},
+    series = {CIKM '21}
+}
+
+@inproceedings{10.1145/3611643.3616249,
+    author = {Yu, Guangba and Chen, Pengfei and Li, Yufeng and Chen, Hongyang and Li, Xiaoyun and Zheng, Zibin},
+    title = {Nezha: Interpretable Fine-Grained Root Causes Analysis for Microservices on Multi-modal Observability Data},
+    year = {2023},
+    isbn = {9798400703270},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3611643.3616249},
+    doi = {10.1145/3611643.3616249},
+    booktitle = {Proceedings of the 31st ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering},
+    pages = {553–565},
+    numpages = {13},
+    location = {San Francisco, CA, USA},
+    series = {ESEC/FSE 2023}
+}
+
+@INPROCEEDINGS{9644910,
+    author={Hou, Chuanjia and Jia, Tong and Wu, Yifan and Li, Ying and Han, Jing},
+    booktitle={2021 IEEE Intl Conf on Parallel \& Distributed Processing with Applications, Big Data \& Cloud Computing, Sustainable Computing \& Communications, Social Computing \& Networking (ISPA/BDCloud/SocialCom/SustainCom)}, 
+    title={Diagnosing Performance Issues in Microservices with Heterogeneous Data Source}, 
+    year={2021},
+    volume={},
+    number={},
+    pages={493-500},
+    doi={10.1109/ISPA-BDCloud-SocialCom-SustainCom52081.2021.00074}
+}
+
+@ARTICLE{10034937,
+    author={Gu, Shenghui and Rong, Guoping and Ren, Tian and Zhang, He and Shen, Haifeng and Yu, Yongda and Li, Xian and Ouyang, Jian and Chen, Chunan},
+    journal={IEEE Transactions on Software Engineering}, 
+    title={TrinityRCL: Multi-Granular and Code-Level Root Cause Localization Using Multiple Types of Telemetry Data in Microservice Systems}, 
+    year={2023},
+    volume={49},
+    number={5},
+    pages={3071-3088},
+    doi={10.1109/TSE.2023.3241299}
+}
+
+@inproceedings{10.1145/3540250.3549092,
+    author = {Li, Zeyan and Zhao, Nengwen and Li, Mingjie and Lu, Xianglin and Wang, Lixin and Chang, Dongdong and Nie, Xiaohui and Cao, Li and Zhang, Wenchi and Sui, Kaixin and Wang, Yanhua and Du, Xu and Duan, Guoqiang and Pei, Dan},
+    title = {Actionable and interpretable fault localization for recurring failures in online service systems},
+    year = {2022},
+    isbn = {9781450394130},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3540250.3549092},
+    doi = {10.1145/3540250.3549092},
+    booktitle = {Proceedings of the 30th ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering},
+    pages = {996–1008},
+    numpages = {13},
+    location = {Singapore, Singapore},
+    series = {ESEC/FSE 2022}
+}
+
+@inproceedings{10.1007/978-3-030-03596-9_1,
+    author = {Lin, Jinjin and Chen, Pengfei and Zheng, Zibin},
+    title = {Microscope: Pinpoint Performance Issues with Causal Graphs in Micro-service Environments},
+    year = {2018},
+    isbn = {978-3-030-03595-2},
+    publisher = {Springer-Verlag},
+    address = {Berlin, Heidelberg},
+    url = {https://doi.org/10.1007/978-3-030-03596-9\_1},
+    doi = {10.1007/978-3-030-03596-9\_1},
+    booktitle = {Service-Oriented Computing: 16th International Conference, ICSOC 2018, Hangzhou, China, November 12-15, 2018, Proceedings},
+    pages = {3–20},
+    numpages = {18},
+    location = {Hangzhou, China}
+}
+
+@inproceedings{10.1145/3292500.3330672,
+    author = {Su, Ya and Zhao, Youjian and Niu, Chenhao and Liu, Rong and Sun, Wei and Pei, Dan},
+    title = {Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network},
+    year = {2019},
+    isbn = {9781450362016},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3292500.3330672},
+    doi = {10.1145/3292500.3330672},
+    booktitle = {Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining},
+    pages = {2828–2837},
+    numpages = {10},
+    location = {Anchorage, AK, USA},
+    series = {KDD '19}
+}
+
+@inproceedings{10.1145/3447548.3467075,
+    author = {Li, Zhihan and Zhao, Youjian and Han, Jiaqi and Su, Ya and Jiao, Rui and Wen, Xidao and Pei, Dan},
+    title = {Multivariate Time Series Anomaly Detection and Interpretation using Hierarchical Inter-Metric and Temporal Embedding},
+    year = {2021},
+    isbn = {9781450383325},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3447548.3467075},
+    doi = {10.1145/3447548.3467075},
+    pages = {3220–3230},
+    numpages = {11},
+    location = {Virtual Event, Singapore},
+    series = {KDD '21}
+}
+
+@inproceedings{10.1145/3442381.3450013,
+    author = {Dai, Liang and Lin, Tao and Liu, Chang and Jiang, Bo and Liu, Yanwei and Xu, Zhen and Zhang, Zhi-Li},
+    title = {SDFVAE: Static and Dynamic Factorized VAE for Anomaly Detection of Multivariate CDN KPIs},
+    year = {2021},
+    isbn = {9781450383127},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3442381.3450013},
+    doi = {10.1145/3442381.3450013},
+    booktitle = {Proceedings of the Web Conference 2021},
+    pages = {3076–3086},
+    numpages = {11},
+    location = {Ljubljana, Slovenia},
+    series = {WWW '21}
+}
+
+@inproceedings{10.1145/3394486.3403392,
+    author = {Audibert, Julien and Michiardi, Pietro and Guyard, Fr\'{e}d\'{e}ric and Marti, S\'{e}bastien and Zuluaga, Maria A.},
+    title = {USAD: UnSupervised Anomaly Detection on Multivariate Time Series},
+    year = {2020},
+    isbn = {9781450379984},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3394486.3403392},
+    doi = {10.1145/3394486.3403392},
+    booktitle = {Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining},
+    pages = {3395–3404},
+    numpages = {10},
+    location = {Virtual Event, CA, USA},
+    series = {KDD '20}
+}
+
+@article{Deng_Hooi_2021, 
+    title={Graph Neural Network-Based Anomaly Detection in Multivariate Time Series}, 
+    volume={35}, 
+    url={https://ojs.aaai.org/index.php/AAAI/article/view/16523}, 
+    DOI={10.1609/aaai.v35i5.16523},
+    number={5}, 
+    journal={Proceedings of the AAAI Conference on Artificial Intelligence}, 
+    author={Deng, Ailin and Hooi, Bryan}, 
+    year={2021}, 
+    month={May}, 
+    pages={4027-4035}
+}
+
+@INPROCEEDINGS{7820614,
+    author={Nie, Xiaohui and Zhao, Youjian and Sui, Kaixin and Pei, Dan and Chen, Yu and Qu, Xianping},
+    booktitle={2016 IEEE 35th International Performance Computing and Communications Conference (IPCCC)}, 
+    title={Mining causality graph for automatic web-based service diagnosis}, 
+    year={2016},
+    volume={},
+    number={},
+    pages={1-8},
+    doi={10.1109/PCCC.2016.7820614}
+}
+ 
+@ARTICLE{7563819,
+    author={Chen, Pengfei and Qi, Yong and Hou, Di},
+    journal={IEEE Transactions on Services Computing}, 
+    title={CauseInfer: Automated End-to-End Performance Diagnosis with Hierarchical Causality Graph in Cloud Environment}, 
+    year={2019},
+    volume={12},
+    number={2},
+    pages={214-230},
+    doi={10.1109/TSC.2016.2607739}
+}
+  
+@INPROCEEDINGS{9678708,
+    author={Wang, Hanzhang and Wu, Zhengkai and Jiang, Huai and Huang, Yichao and Wang, Jiamu and Kopru, Selcuk and Xie, Tao},
+    booktitle={2021 36th IEEE/ACM International Conference on Automated Software Engineering (ASE)}, 
+    title={Groot: An Event-graph-based Approach for Root Cause Analysis in Industrial Settings}, 
+    year={2021},
+    volume={},
+    number={},
+    pages={419-429},
+    doi={10.1109/ASE51524.2021.9678708}
+}
+  
+@Article{app10062166,
+    AUTHOR = {Qiu, Juan and Du, Qingfeng and Yin, Kanglin and Zhang, Shuang-Li and Qian, Chongshu},
+    TITLE = {A Causality Mining and Knowledge Graph Based Method of Root Cause Diagnosis for Performance Anomaly in Cloud Applications},
+    JOURNAL = {Applied Sciences},
+    VOLUME = {10},
+    YEAR = {2020},
+    NUMBER = {6},
+    ARTICLE-NUMBER = {2166},
+    URL = {https://www.mdpi.com/2076-3417/10/6/2166},
+    ISSN = {2076-3417},
+    DOI = {10.3390/app10062166}
+}
+
+@ARTICLE{10740010,
+    author={Zhang, Shenglin and Zhao, Yongxin and Xia, Sibo and Wei, Shirui and Sun, Yongqian and Zhao, Chenyu and Ma, Shiyu and Kuang, Junhua and Zhu, Bolin and Pan, Lemeng and Guo, Yicheng and Pei, Dan},
+    journal={IEEE Transactions on Services Computing}, 
+    title={No More Data Silos: Unified Microservice Failure Diagnosis With Temporal Knowledge Graph}, 
+    year={2024},
+    volume={17},
+    number={6},
+    pages={4013-4026},
+    doi={10.1109/TSC.2024.3489444}
+}
+
+@InProceedings{10.1007/978-3-031-14923-8_15,
+    author="Liu, Fengrui
+    and Wang, Yang
+    and Li, Zhenyu
+    and Ren, Rui
+    and Guan, Hongtao
+    and Yu, Xian
+    and Chen, Xiaofan
+    and Xie, Gaogang",
+    editor="Keane, Mark T.
+    and Wiratunga, Nirmalie",
+    title="MicroCBR: Case-Based Reasoning on Spatio-temporal Fault Knowledge Graph for Microservices Troubleshooting",
+    booktitle="Case-Based Reasoning Research and Development",
+    year="2022",
+    publisher="Springer International Publishing",
+    address="Cham",
+    pages="224--239",
+    isbn="978-3-031-14923-8"
+}
+
+@article{10.1145/3715005,
+    author = {Zhang, Shenglin and Xia, Sibo and Fan, Wenzhao and Shi, Binpeng and Xiong, Xiao and Zhong, Zhenyu and Ma, Minghua and Sun, Yongqian and Pei, Dan},
+    title = {Failure Diagnosis in Microservice Systems: A Comprehensive Survey and Analysis},
+    year = {2025},
+    issue_date = {January 2026},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    volume = {35},
+    number = {1},
+    issn = {1049-331X},
+    url = {https://doi.org/10.1145/3715005},
+    doi = {10.1145/3715005},
+    journal = {ACM Trans. Softw. Eng. Methodol.},
+    month = dec,
+    articleno = {2},
+    numpages = {55}
+}
+
+@inproceedings{10.1145/3691620.3695065,
+    author = {Pham, Luan and Ha, Huong and Zhang, Hongyu},
+    title = {Root Cause Analysis for Microservice System based on Causal Inference: How Far Are We?},
+    year = {2024},
+    isbn = {9798400712487},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3691620.3695065},
+    doi = {10.1145/3691620.3695065},
+    booktitle = {Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering},
+    pages = {706–715},
+    numpages = {10},
+    location = {Sacramento, CA, USA},
+    series = {ASE '24}
+}
+
+@misc{wang2024comprehensivesurveyrootcause,
+    title={A Comprehensive Survey on Root Cause Analysis in (Micro) Services: Methodologies, Challenges, and Trends}, 
+    author={Tingting Wang and Guilin Qi},
+    year={2024},
+    eprint={2408.00803},
+    archivePrefix={arXiv},
+    primaryClass={cs.SE},
+    url={https://arxiv.org/abs/2408.00803}, 
+}
+
+@misc{zhao2026surveylargelanguagemodels,
+    title={A Survey of Large Language Models}, 
+    author={Wayne Xin Zhao and Kun Zhou and Junyi Li and Tianyi Tang and Xiaolei Wang and Yupeng Hou and Yingqian Min and Beichen Zhang and Junjie Zhang and Zican Dong and Yifan Du and Chen Yang and Yushuo Chen and Zhipeng Chen and Jinhao Jiang and Ruiyang Ren and Yifan Li and Xinyu Tang and Zikang Liu and Peiyu Liu and Jian-Yun Nie and Ji-Rong Wen},
+    year={2026},
+    eprint={2303.18223},
+    archivePrefix={arXiv},
+    primaryClass={cs.CL},
+    url={https://arxiv.org/abs/2303.18223}, 
+}
+
+@inproceedings{10.5555/2228298.2228334,
+    author = {Nagaraj, Karthik and Killian, Charles and Neville, Jennifer},
+    title = {Structured comparative analysis of systems logs to diagnose performance problems},
+    year = {2012},
+    publisher = {USENIX Association},
+    address = {USA},
+    booktitle = {Proceedings of the 9th USENIX Conference on Networked Systems Design and Implementation},
+    pages = {26},
+    numpages = {1},
+    location = {San Jose, CA},
+    series = {NSDI'12}
+}
+
+@inproceedings{10.1145/3135974.3135977,
+    author = {Thalheim, J\"{o}rg and Rodrigues, Antonio and Akkus, Istemi Ekin and Bhatotia, Pramod and Chen, Ruichuan and Viswanath, Bimal and Jiao, Lei and Fetzer, Christof},
+    title = {Sieve: actionable insights from monitored metrics in distributed systems},
+    year = {2017},
+    isbn = {9781450347204},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3135974.3135977},
+    doi = {10.1145/3135974.3135977},
+    booktitle = {Proceedings of the 18th ACM/IFIP/USENIX Middleware Conference},
+    pages = {14–27},
+    numpages = {14},
+    location = {Las Vegas, Nevada},
+    series = {Middleware '17}
+}
+
+@inproceedings{10.1145/3368089.3417066,
+    author = {Guo, Xiaofeng and Peng, Xin and Wang, Hanzhang and Li, Wanxue and Jiang, Huai and Ding, Dan and Xie, Tao and Su, Liangfei},
+    title = {Graph-based trace analysis for microservice architecture understanding and problem diagnosis},
+    year = {2020},
+    isbn = {9781450370431},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3368089.3417066},
+    doi = {10.1145/3368089.3417066},
+    booktitle = {Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering},
+    pages = {1387–1397},
+    numpages = {11},
+    location = {Virtual Event, USA},
+    series = {ESEC/FSE 2020}
+}
+
+@INPROCEEDINGS{8411065,
+    author={Wang, Ping and Xu, Jingmin and Ma, Meng and Lin, Weilan and Pan, Disheng and Wang, Yuan and Chen, Pengfei},
+    booktitle={2018 18th IEEE/ACM International Symposium on Cluster, Cloud and Grid Computing (CCGRID)}, 
+    title={CloudRanger: Root Cause Identification for Cloud Native Systems}, 
+    year={2018},
+    volume={},
+    number={},
+    pages={492-502},
+    doi={10.1109/CCGRID.2018.00076}
+}
+
+@inproceedings{10.1145/3580305.3599392,
+    author = {Wang, Dongjie and Chen, Zhengzhang and Fu, Yanjie and Liu, Yanchi and Chen, Haifeng},
+    title = {Incremental Causal Graph Learning for Online Root Cause Analysis},
+    year = {2023},
+    isbn = {9798400701030},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3580305.3599392},
+    doi = {10.1145/3580305.3599392},
+    booktitle = {Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining},
+    pages = {2269–2278},
+    numpages = {10},
+    location = {Long Beach, CA, USA},
+    series = {KDD '23}
+}
+
+@misc{liu2023lostmiddlelanguagemodels,
+    title={Lost in the Middle: How Language Models Use Long Contexts}, 
+    author={Nelson F. Liu and Kevin Lin and John Hewitt and Ashwin Paranjape and Michele Bevilacqua and Fabio Petroni and Percy Liang},
+    year={2023},
+    eprint={2307.03172},
+    archivePrefix={arXiv},
+    primaryClass={cs.CL},
+    url={https://arxiv.org/abs/2307.03172}, 
+}
+
+@inproceedings{xiao2024efficient,
+    title={Efficient Streaming Language Models with Attention Sinks},
+    author={Guangxuan Xiao and Yuandong Tian and Beidi Chen and Song Han and Mike Lewis},
+    booktitle={The Twelfth International Conference on Learning Representations},
+    year={2024},
+    url={https://openreview.net/forum?id=NG7sS51zVF}
+}
+
+@inproceedings{10.5555/3295222.3295349,
+    author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, \L{}ukasz and Polosukhin, Illia},
+    title = {Attention is all you need},
+    year = {2017},
+    isbn = {9781510860964},
+    publisher = {Curran Associates Inc.},
+    address = {Red Hook, NY, USA},
+    booktitle = {Proceedings of the 31st International Conference on Neural Information Processing Systems},
+    pages = {6000–6010},
+    numpages = {11},
+    location = {Long Beach, California, USA},
+    series = {NIPS'17}
+}
+
+@inproceedings{10.1609/aaai.v38i1.27772,
+    author = {Lin, Cheng-Ming and Chang, Ching and Wang, Wei-Yao and Wang, Kuang-Da and Peng, Wen-Chih},
+    title = {Root cause analysis in microservice using neural granger causal discovery},
+    year = {2024},
+    isbn = {978-1-57735-887-9},
+    publisher = {AAAI Press},
+    url = {https://doi.org/10.1609/aaai.v38i1.27772},
+    doi = {10.1609/aaai.v38i1.27772},
+    booktitle = {Proceedings of the Thirty-Eighth AAAI Conference on Artificial Intelligence and Thirty-Sixth Conference on Innovative Applications of Artificial Intelligence and Fourteenth Symposium on Educational Advances in Artificial Intelligence},
+    articleno = {24},
+    numpages = {8},
+    pages = {206–213},
+    address = {Vancouver, Canada},
+    series = {AAAI'24/IAAI'24/EAAI'24}
+}
+
+@article{10.1145/3649506,
+    author = {Yang, Jingfeng and Jin, Hongye and Tang, Ruixiang and Han, Xiaotian and Feng, Qizhang and Jiang, Haoming and Zhong, Shaochen and Yin, Bing and Hu, Xia},
+    title = {Harnessing the Power of LLMs in Practice: A Survey on ChatGPT and Beyond},
+    year = {2024},
+    issue_date = {July 2024},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    volume = {18},
+    number = {6},
+    issn = {1556-4681},
+    url = {https://doi.org/10.1145/3649506},
+    doi = {10.1145/3649506},
+    journal = {ACM Trans. Knowl. Discov. Data},
+    month = apr,
+    articleno = {160},
+    numpages = {32}
+}
+
+@inproceedings{10.5555/3600270.3602070,
+    author = {Wei, Jason and Wang, Xuezhi and Schuurmans, Dale and Bosma, Maarten and Ichter, Brian and Xia, Fei and Chi, Ed H. and Le, Quoc V. and Zhou, Denny},
+    title = {Chain-of-thought prompting elicits reasoning in large language models},
+    year = {2022},
+    isbn = {9781713871088},
+    publisher = {Curran Associates Inc.},
+    address = {Red Hook, NY, USA},
+    booktitle = {Proceedings of the 36th International Conference on Neural Information Processing Systems},
+    articleno = {1800},
+    numpages = {14},
+    location = {New Orleans, LA, USA},
+    series = {NIPS '22}
+}
+
+@article{10.1016/j.jss.2019.110432,
+    author = {Brand\'{o}n, \'{A}lvaro and Sol\'{e}, Marc and Hu\'{e}lamo, Alberto and Solans, David and P\'{e}rez, Mar\'{\i}a S. and Munt\'{e}s-Mulero, Victor},
+    title = {Graph-based root cause analysis for service-oriented and microservice architectures},
+    year = {2020},
+    issue_date = {Jan 2020},
+    publisher = {Elsevier Science Inc.},
+    address = {USA},
+    volume = {159},
+    number = {C},
+    issn = {0164-1212},
+    url = {https://doi.org/10.1016/j.jss.2019.110432},
+    doi = {10.1016/j.jss.2019.110432},
+    journal = {J. Syst. Softw.},
+    month = jan,
+    numpages = {17}
+}
+
+@INPROCEEDINGS{9110353,
+    author={Wu, Li and Tordsson, Johan and Elmroth, Erik and Kao, Odej},
+    booktitle={NOMS 2020 - 2020 IEEE/IFIP Network Operations and Management Symposium}, 
+    title={MicroRCA: Root Cause Localization of Performance Issues in Microservices}, 
+    year={2020},
+    volume={},
+    number={},
+    pages={1-9},
+    doi={10.1109/NOMS47738.2020.9110353}
+}
+
+@article{LIU2021106527,
+    title = {Root-cause analysis for time-series anomalies via spatiotemporal graphical modeling in distributed complex systems},
+    journal = {Knowledge-Based Systems},
+    volume = {211},
+    pages = {106527},
+    year = {2021},
+    issn = {0950-7051},
+    doi = {https://doi.org/10.1016/j.knosys.2020.106527},
+    url = {https://www.sciencedirect.com/science/article/pii/S0950705120306560},
+    author = {Chao Liu and Kin Gwn Lore and Zhanhong Jiang and Soumik Sarkar}
+}
+
+@article{ZHU2024112145,
+    title = {MicroIRC: Instance-level Root Cause Localization for Microservice Systems},
+    journal = {Journal of Systems and Software},
+    volume = {216},
+    pages = {112145},
+    year = {2024},
+    issn = {0164-1212},
+    doi = {https://doi.org/10.1016/j.jss.2024.112145},
+    url = {https://www.sciencedirect.com/science/article/pii/S0164121224001900},
+    author = {Yuhan Zhu and Jian Wang and Bing Li and Yuqi Zhao and Zekun Zhang and Yiming Xiong and Shiping Chen}
+}
+
+@article{CHEN2023107083,
+    title = {FRL-MFPG: Propagation-aware fault root cause location for microservice intelligent operation and maintenance},
+    journal = {Information and Software Technology},
+    volume = {153},
+    pages = {107083},
+    year = {2023},
+    issn = {0950-5849},
+    doi = {https://doi.org/10.1016/j.infsof.2022.107083},
+    url = {https://www.sciencedirect.com/science/article/pii/S0950584922001926},
+    author = {Yuhua Chen and Dongqi Xu and Ningjiang Chen and Xu Wu}
+}
+
+@INPROCEEDINGS{10137078,
+    author={Xie, Ru and Yang, Jing and Li, Jingying and Wang, Liming},
+    booktitle={2023 Design, Automation \& Test in Europe Conference \& Exhibition (DATE)}, 
+    title={ImpactTracer: Root Cause Localization in Microservices Based on Fault Propagation Modeling}, 
+    year={2023},
+    volume={},
+    number={},
+    pages={1-6},
+    doi={10.23919/DATE56975.2023.10137078}
+}
+
+@inproceedings{10.1145/3510003.3510085,
+    author = {Chen, Zhuangbin and Liu, Jinyang and Su, Yuxin and Zhang, Hongyu and Ling, Xiao and Yang, Yongqiang and Lyu, Michael R.},
+    title = {Adaptive performance anomaly detection for online service systems via pattern sketching},
+    year = {2022},
+    isbn = {9781450392211},
+    publisher = {Association for Computing Machinery},
+    address = {New York, NY, USA},
+    url = {https://doi.org/10.1145/3510003.3510085},
+    doi = {10.1145/3510003.3510085},
+    booktitle = {Proceedings of the 44th International Conference on Software Engineering},
+    pages = {61–72},
+    numpages = {12},
+    location = {Pittsburgh, Pennsylvania},
+    series = {ICSE '22}
+}

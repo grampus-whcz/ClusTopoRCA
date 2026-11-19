@@ -1,0 +1,21 @@
+dataset,comparison,b_full_only,c_variant_only,mcnemar_p
+Bank,full vs wo_topo,2,0,0.25
+Bank,full vs wo_causal,30,6,0.0
+Bank,full vs causal_only,3,0,0.125
+Bank,full vs wo_count,2,0,0.25
+Bank,full vs wo_time,1,0,0.5
+Telecom,full vs wo_topo,0,0,1.0
+Telecom,full vs wo_causal,6,7,0.5
+Telecom,full vs causal_only,0,0,1.0
+Telecom,full vs wo_count,1,0,0.5
+Telecom,full vs wo_time,0,0,1.0
+Market-1,full vs wo_topo,0,0,1.0
+Market-1,full vs wo_causal,2,0,0.25
+Market-1,full vs causal_only,0,0,1.0
+Market-1,full vs wo_count,0,0,1.0
+Market-1,full vs wo_time,0,0,1.0
+Market-2,full vs wo_topo,1,0,0.5
+Market-2,full vs wo_causal,9,2,0.0327
+Market-2,full vs causal_only,1,0,0.5
+Market-2,full vs wo_count,0,0,1.0
+Market-2,full vs wo_time,1,0,0.5

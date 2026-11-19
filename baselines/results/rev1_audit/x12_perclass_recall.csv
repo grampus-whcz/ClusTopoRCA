@@ -1,0 +1,517 @@
+dataset,condition,model,class,recall
+Bank,pred,majority,JVM Out of Memory (OOM) Heap,0.0
+Bank,pred,majority,high CPU usage,1.0
+Bank,pred,majority,high JVM CPU load,0.0
+Bank,pred,majority,high disk I/O read usage,0.0
+Bank,pred,majority,high disk space usage,0.0
+Bank,pred,majority,high memory usage,0.0
+Bank,pred,majority,network latency,0.0
+Bank,pred,majority,network packet loss,0.0
+Bank,pred,rules,JVM Out of Memory (OOM) Heap,0.0
+Bank,pred,rules,high CPU usage,0.852
+Bank,pred,rules,high JVM CPU load,0.0
+Bank,pred,rules,high disk I/O read usage,0.2
+Bank,pred,rules,high disk space usage,0.0
+Bank,pred,rules,high memory usage,0.333
+Bank,pred,rules,network latency,0.043
+Bank,pred,rules,network packet loss,0.143
+Bank,pred,logistic,JVM Out of Memory (OOM) Heap,0.0
+Bank,pred,logistic,high CPU usage,0.444
+Bank,pred,logistic,high JVM CPU load,0.0
+Bank,pred,logistic,high disk I/O read usage,0.533
+Bank,pred,logistic,high disk space usage,0.5
+Bank,pred,logistic,high memory usage,0.167
+Bank,pred,logistic,network latency,0.261
+Bank,pred,logistic,network packet loss,0.393
+Bank,pred,gbdt,JVM Out of Memory (OOM) Heap,0.0
+Bank,pred,gbdt,high CPU usage,1.0
+Bank,pred,gbdt,high JVM CPU load,0.0
+Bank,pred,gbdt,high disk I/O read usage,0.0
+Bank,pred,gbdt,high disk space usage,0.0
+Bank,pred,gbdt,high memory usage,0.0
+Bank,pred,gbdt,network latency,0.0
+Bank,pred,gbdt,network packet loss,0.0
+Bank,oracle,majority,JVM Out of Memory (OOM) Heap,0.0
+Bank,oracle,majority,high CPU usage,1.0
+Bank,oracle,majority,high JVM CPU load,0.0
+Bank,oracle,majority,high disk I/O read usage,0.0
+Bank,oracle,majority,high disk space usage,0.0
+Bank,oracle,majority,high memory usage,0.0
+Bank,oracle,majority,network latency,0.0
+Bank,oracle,majority,network packet loss,0.0
+Bank,oracle,rules,JVM Out of Memory (OOM) Heap,0.0
+Bank,oracle,rules,high CPU usage,1.0
+Bank,oracle,rules,high JVM CPU load,0.0
+Bank,oracle,rules,high disk I/O read usage,0.6
+Bank,oracle,rules,high disk space usage,0.5
+Bank,oracle,rules,high memory usage,0.333
+Bank,oracle,rules,network latency,0.0
+Bank,oracle,rules,network packet loss,0.607
+Bank,oracle,logistic,JVM Out of Memory (OOM) Heap,0.5
+Bank,oracle,logistic,high CPU usage,0.63
+Bank,oracle,logistic,high JVM CPU load,0.0
+Bank,oracle,logistic,high disk I/O read usage,0.733
+Bank,oracle,logistic,high disk space usage,0.0
+Bank,oracle,logistic,high memory usage,0.667
+Bank,oracle,logistic,network latency,0.174
+Bank,oracle,logistic,network packet loss,0.643
+Bank,oracle,gbdt,JVM Out of Memory (OOM) Heap,0.0
+Bank,oracle,gbdt,high CPU usage,1.0
+Bank,oracle,gbdt,high JVM CPU load,0.0
+Bank,oracle,gbdt,high disk I/O read usage,0.0
+Bank,oracle,gbdt,high disk space usage,0.0
+Bank,oracle,gbdt,high memory usage,0.0
+Bank,oracle,gbdt,network latency,0.0
+Bank,oracle,gbdt,network packet loss,0.0
+Bank,correct_pred,majority,JVM Out of Memory (OOM) Heap,0.0
+Bank,correct_pred,majority,high CPU usage,1.0
+Bank,correct_pred,majority,high JVM CPU load,0.0
+Bank,correct_pred,majority,high disk I/O read usage,0.0
+Bank,correct_pred,majority,high disk space usage,0.0
+Bank,correct_pred,majority,high memory usage,0.0
+Bank,correct_pred,majority,network latency,0.0
+Bank,correct_pred,majority,network packet loss,0.0
+Bank,correct_pred,rules,JVM Out of Memory (OOM) Heap,0.0
+Bank,correct_pred,rules,high CPU usage,0.95
+Bank,correct_pred,rules,high JVM CPU load,0.0
+Bank,correct_pred,rules,high disk I/O read usage,0.3
+Bank,correct_pred,rules,high disk space usage,0.0
+Bank,correct_pred,rules,high memory usage,0.5
+Bank,correct_pred,rules,network latency,0.0
+Bank,correct_pred,rules,network packet loss,0.0
+Bank,correct_pred,logistic,JVM Out of Memory (OOM) Heap,0.0
+Bank,correct_pred,logistic,high CPU usage,0.6
+Bank,correct_pred,logistic,high JVM CPU load,0.0
+Bank,correct_pred,logistic,high disk I/O read usage,0.7
+Bank,correct_pred,logistic,high disk space usage,0.0
+Bank,correct_pred,logistic,high memory usage,0.5
+Bank,correct_pred,logistic,network latency,0.0
+Bank,correct_pred,logistic,network packet loss,0.6
+Bank,correct_pred,gbdt,JVM Out of Memory (OOM) Heap,0.0
+Bank,correct_pred,gbdt,high CPU usage,1.0
+Bank,correct_pred,gbdt,high JVM CPU load,0.0
+Bank,correct_pred,gbdt,high disk I/O read usage,0.0
+Bank,correct_pred,gbdt,high disk space usage,0.0
+Bank,correct_pred,gbdt,high memory usage,0.0
+Bank,correct_pred,gbdt,network latency,0.0
+Bank,correct_pred,gbdt,network packet loss,0.0
+Telecom,pred,majority,CPU fault,0.0
+Telecom,pred,majority,db close,0.0
+Telecom,pred,majority,db connection limit,1.0
+Telecom,pred,majority,network delay,0.0
+Telecom,pred,majority,network loss,0.0
+Telecom,pred,rules,CPU fault,0.944
+Telecom,pred,rules,db close,0.25
+Telecom,pred,rules,db connection limit,0.167
+Telecom,pred,rules,network delay,0.0
+Telecom,pred,rules,network loss,0.0
+Telecom,pred,logistic,CPU fault,0.444
+Telecom,pred,logistic,db close,0.0
+Telecom,pred,logistic,db connection limit,0.167
+Telecom,pred,logistic,network delay,0.167
+Telecom,pred,logistic,network loss,0.167
+Telecom,pred,gbdt,CPU fault,1.0
+Telecom,pred,gbdt,db close,0.0
+Telecom,pred,gbdt,db connection limit,0.0
+Telecom,pred,gbdt,network delay,0.0
+Telecom,pred,gbdt,network loss,0.0
+Telecom,oracle,majority,CPU fault,0.0
+Telecom,oracle,majority,db close,0.0
+Telecom,oracle,majority,db connection limit,1.0
+Telecom,oracle,majority,network delay,0.0
+Telecom,oracle,majority,network loss,0.0
+Telecom,oracle,rules,CPU fault,0.944
+Telecom,oracle,rules,db close,0.25
+Telecom,oracle,rules,db connection limit,0.0
+Telecom,oracle,rules,network delay,0.0
+Telecom,oracle,rules,network loss,0.0
+Telecom,oracle,logistic,CPU fault,0.667
+Telecom,oracle,logistic,db close,0.75
+Telecom,oracle,logistic,db connection limit,0.167
+Telecom,oracle,logistic,network delay,0.333
+Telecom,oracle,logistic,network loss,0.167
+Telecom,oracle,gbdt,CPU fault,1.0
+Telecom,oracle,gbdt,db close,0.0
+Telecom,oracle,gbdt,db connection limit,0.0
+Telecom,oracle,gbdt,network delay,0.0
+Telecom,oracle,gbdt,network loss,0.0
+Telecom,correct_pred,majority,CPU fault,0.0
+Telecom,correct_pred,majority,db close,0.0
+Telecom,correct_pred,majority,db connection limit,1.0
+Telecom,correct_pred,majority,network delay,0.0
+Telecom,correct_pred,majority,network loss,0.0
+Telecom,correct_pred,rules,CPU fault,1.0
+Telecom,correct_pred,rules,db close,0.5
+Telecom,correct_pred,rules,db connection limit,0.333
+Telecom,correct_pred,rules,network delay,0.0
+Telecom,correct_pred,rules,network loss,0.0
+Telecom,correct_pred,logistic,CPU fault,0.833
+Telecom,correct_pred,logistic,db close,0.0
+Telecom,correct_pred,logistic,db connection limit,0.333
+Telecom,correct_pred,logistic,network delay,0.0
+Telecom,correct_pred,logistic,network loss,0.0
+Telecom,correct_pred,gbdt,CPU fault,1.0
+Telecom,correct_pred,gbdt,db close,0.0
+Telecom,correct_pred,gbdt,db connection limit,0.0
+Telecom,correct_pred,gbdt,network delay,0.0
+Telecom,correct_pred,gbdt,network loss,0.0
+Market-1,pred,majority,container CPU load,0.0
+Market-1,pred,majority,container memory load,0.0
+Market-1,pred,majority,container network latency,0.0
+Market-1,pred,majority,container network packet corruption,0.0
+Market-1,pred,majority,container network packet retransmission,0.0
+Market-1,pred,majority,container packet loss,0.0
+Market-1,pred,majority,container process termination,0.0
+Market-1,pred,majority,container read I/O load,1.0
+Market-1,pred,majority,container write I/O load,0.0
+Market-1,pred,majority,node CPU load,0.0
+Market-1,pred,majority,node CPU spike,0.0
+Market-1,pred,majority,node disk read I/O consumption,0.0
+Market-1,pred,majority,node disk space consumption,0.0
+Market-1,pred,majority,node disk write I/O consumption,0.0
+Market-1,pred,majority,node memory consumption,0.0
+Market-1,pred,rules,container CPU load,1.0
+Market-1,pred,rules,container memory load,0.0
+Market-1,pred,rules,container network latency,0.0
+Market-1,pred,rules,container network packet corruption,0.0
+Market-1,pred,rules,container network packet retransmission,0.0
+Market-1,pred,rules,container packet loss,0.0
+Market-1,pred,rules,container process termination,0.0
+Market-1,pred,rules,container read I/O load,0.0
+Market-1,pred,rules,container write I/O load,0.0
+Market-1,pred,rules,node CPU load,0.0
+Market-1,pred,rules,node CPU spike,0.0
+Market-1,pred,rules,node disk read I/O consumption,0.0
+Market-1,pred,rules,node disk space consumption,0.0
+Market-1,pred,rules,node disk write I/O consumption,0.0
+Market-1,pred,rules,node memory consumption,0.0
+Market-1,pred,logistic,container CPU load,0.2
+Market-1,pred,logistic,container memory load,0.0
+Market-1,pred,logistic,container network latency,0.0
+Market-1,pred,logistic,container network packet corruption,0.0
+Market-1,pred,logistic,container network packet retransmission,0.0
+Market-1,pred,logistic,container packet loss,0.0
+Market-1,pred,logistic,container process termination,0.0
+Market-1,pred,logistic,container read I/O load,0.0
+Market-1,pred,logistic,container write I/O load,0.0
+Market-1,pred,logistic,node CPU load,0.333
+Market-1,pred,logistic,node CPU spike,0.0
+Market-1,pred,logistic,node disk read I/O consumption,0.0
+Market-1,pred,logistic,node disk space consumption,0.0
+Market-1,pred,logistic,node disk write I/O consumption,0.0
+Market-1,pred,logistic,node memory consumption,0.0
+Market-1,pred,gbdt,container CPU load,1.0
+Market-1,pred,gbdt,container memory load,0.0
+Market-1,pred,gbdt,container network latency,0.0
+Market-1,pred,gbdt,container network packet corruption,0.0
+Market-1,pred,gbdt,container network packet retransmission,0.0
+Market-1,pred,gbdt,container packet loss,0.0
+Market-1,pred,gbdt,container process termination,0.0
+Market-1,pred,gbdt,container read I/O load,0.0
+Market-1,pred,gbdt,container write I/O load,0.0
+Market-1,pred,gbdt,node CPU load,0.0
+Market-1,pred,gbdt,node CPU spike,0.0
+Market-1,pred,gbdt,node disk read I/O consumption,0.0
+Market-1,pred,gbdt,node disk space consumption,0.0
+Market-1,pred,gbdt,node disk write I/O consumption,0.0
+Market-1,pred,gbdt,node memory consumption,0.0
+Market-1,oracle,majority,container CPU load,0.0
+Market-1,oracle,majority,container memory load,0.0
+Market-1,oracle,majority,container network latency,0.0
+Market-1,oracle,majority,container network packet corruption,0.0
+Market-1,oracle,majority,container network packet retransmission,0.0
+Market-1,oracle,majority,container packet loss,0.0
+Market-1,oracle,majority,container process termination,0.0
+Market-1,oracle,majority,container read I/O load,1.0
+Market-1,oracle,majority,container write I/O load,0.0
+Market-1,oracle,majority,node CPU load,0.0
+Market-1,oracle,majority,node CPU spike,0.0
+Market-1,oracle,majority,node disk read I/O consumption,0.0
+Market-1,oracle,majority,node disk space consumption,0.0
+Market-1,oracle,majority,node disk write I/O consumption,0.0
+Market-1,oracle,majority,node memory consumption,0.0
+Market-1,oracle,rules,container CPU load,1.0
+Market-1,oracle,rules,container memory load,0.0
+Market-1,oracle,rules,container network latency,0.0
+Market-1,oracle,rules,container network packet corruption,0.0
+Market-1,oracle,rules,container network packet retransmission,0.0
+Market-1,oracle,rules,container packet loss,0.0
+Market-1,oracle,rules,container process termination,0.0
+Market-1,oracle,rules,container read I/O load,0.0
+Market-1,oracle,rules,container write I/O load,0.0
+Market-1,oracle,rules,node CPU load,0.0
+Market-1,oracle,rules,node CPU spike,0.0
+Market-1,oracle,rules,node disk read I/O consumption,0.0
+Market-1,oracle,rules,node disk space consumption,0.0
+Market-1,oracle,rules,node disk write I/O consumption,0.0
+Market-1,oracle,rules,node memory consumption,0.0
+Market-1,oracle,logistic,container CPU load,0.0
+Market-1,oracle,logistic,container memory load,0.4
+Market-1,oracle,logistic,container network latency,0.0
+Market-1,oracle,logistic,container network packet corruption,0.0
+Market-1,oracle,logistic,container network packet retransmission,0.667
+Market-1,oracle,logistic,container packet loss,0.0
+Market-1,oracle,logistic,container process termination,0.0
+Market-1,oracle,logistic,container read I/O load,0.0
+Market-1,oracle,logistic,container write I/O load,0.0
+Market-1,oracle,logistic,node CPU load,0.0
+Market-1,oracle,logistic,node CPU spike,0.0
+Market-1,oracle,logistic,node disk read I/O consumption,0.25
+Market-1,oracle,logistic,node disk space consumption,0.5
+Market-1,oracle,logistic,node disk write I/O consumption,0.0
+Market-1,oracle,logistic,node memory consumption,0.25
+Market-1,oracle,gbdt,container CPU load,1.0
+Market-1,oracle,gbdt,container memory load,0.0
+Market-1,oracle,gbdt,container network latency,0.0
+Market-1,oracle,gbdt,container network packet corruption,0.0
+Market-1,oracle,gbdt,container network packet retransmission,0.0
+Market-1,oracle,gbdt,container packet loss,0.0
+Market-1,oracle,gbdt,container process termination,0.0
+Market-1,oracle,gbdt,container read I/O load,0.0
+Market-1,oracle,gbdt,container write I/O load,0.0
+Market-1,oracle,gbdt,node CPU load,0.0
+Market-1,oracle,gbdt,node CPU spike,0.0
+Market-1,oracle,gbdt,node disk read I/O consumption,0.0
+Market-1,oracle,gbdt,node disk space consumption,0.0
+Market-1,oracle,gbdt,node disk write I/O consumption,0.0
+Market-1,oracle,gbdt,node memory consumption,0.0
+Market-1,correct_pred,majority,container CPU load,0.0
+Market-1,correct_pred,majority,container memory load,0.0
+Market-1,correct_pred,majority,container network latency,0.0
+Market-1,correct_pred,majority,container network packet corruption,0.0
+Market-1,correct_pred,majority,container network packet retransmission,0.0
+Market-1,correct_pred,majority,container packet loss,0.0
+Market-1,correct_pred,majority,container process termination,0.0
+Market-1,correct_pred,majority,container read I/O load,0.0
+Market-1,correct_pred,majority,container write I/O load,0.0
+Market-1,correct_pred,majority,node CPU load,0.0
+Market-1,correct_pred,majority,node CPU spike,0.0
+Market-1,correct_pred,majority,node disk read I/O consumption,0.0
+Market-1,correct_pred,majority,node disk space consumption,0.0
+Market-1,correct_pred,majority,node disk write I/O consumption,0.0
+Market-1,correct_pred,majority,node memory consumption,0.0
+Market-1,correct_pred,rules,container CPU load,0.0
+Market-1,correct_pred,rules,container memory load,0.0
+Market-1,correct_pred,rules,container network latency,0.0
+Market-1,correct_pred,rules,container network packet corruption,0.0
+Market-1,correct_pred,rules,container network packet retransmission,0.0
+Market-1,correct_pred,rules,container packet loss,0.0
+Market-1,correct_pred,rules,container process termination,0.0
+Market-1,correct_pred,rules,container read I/O load,0.0
+Market-1,correct_pred,rules,container write I/O load,0.0
+Market-1,correct_pred,rules,node CPU load,0.0
+Market-1,correct_pred,rules,node CPU spike,0.0
+Market-1,correct_pred,rules,node disk read I/O consumption,0.0
+Market-1,correct_pred,rules,node disk space consumption,0.0
+Market-1,correct_pred,rules,node disk write I/O consumption,0.0
+Market-1,correct_pred,rules,node memory consumption,0.0
+Market-1,correct_pred,logistic,container CPU load,0.0
+Market-1,correct_pred,logistic,container memory load,0.0
+Market-1,correct_pred,logistic,container network latency,0.0
+Market-1,correct_pred,logistic,container network packet corruption,0.0
+Market-1,correct_pred,logistic,container network packet retransmission,0.0
+Market-1,correct_pred,logistic,container packet loss,0.0
+Market-1,correct_pred,logistic,container process termination,0.0
+Market-1,correct_pred,logistic,container read I/O load,0.0
+Market-1,correct_pred,logistic,container write I/O load,0.0
+Market-1,correct_pred,logistic,node CPU load,0.0
+Market-1,correct_pred,logistic,node CPU spike,0.0
+Market-1,correct_pred,logistic,node disk read I/O consumption,0.0
+Market-1,correct_pred,logistic,node disk space consumption,0.0
+Market-1,correct_pred,logistic,node disk write I/O consumption,0.0
+Market-1,correct_pred,logistic,node memory consumption,0.0
+Market-1,correct_pred,gbdt,container CPU load,0.0
+Market-1,correct_pred,gbdt,container memory load,0.0
+Market-1,correct_pred,gbdt,container network latency,0.0
+Market-1,correct_pred,gbdt,container network packet corruption,0.0
+Market-1,correct_pred,gbdt,container network packet retransmission,0.0
+Market-1,correct_pred,gbdt,container packet loss,0.0
+Market-1,correct_pred,gbdt,container process termination,0.0
+Market-1,correct_pred,gbdt,container read I/O load,0.0
+Market-1,correct_pred,gbdt,container write I/O load,0.0
+Market-1,correct_pred,gbdt,node CPU load,0.0
+Market-1,correct_pred,gbdt,node CPU spike,0.0
+Market-1,correct_pred,gbdt,node disk read I/O consumption,0.0
+Market-1,correct_pred,gbdt,node disk space consumption,0.0
+Market-1,correct_pred,gbdt,node disk write I/O consumption,0.0
+Market-1,correct_pred,gbdt,node memory consumption,0.0
+Market-2,pred,majority,container CPU load,0.0
+Market-2,pred,majority,container memory load,0.0
+Market-2,pred,majority,container network latency,0.0
+Market-2,pred,majority,container network packet corruption,0.0
+Market-2,pred,majority,container network packet retransmission,0.0
+Market-2,pred,majority,container packet loss,0.0
+Market-2,pred,majority,container process termination,0.0
+Market-2,pred,majority,container read I/O load,1.0
+Market-2,pred,majority,container write I/O load,0.0
+Market-2,pred,majority,node CPU load,0.0
+Market-2,pred,majority,node CPU spike,0.0
+Market-2,pred,majority,node disk read I/O consumption,0.0
+Market-2,pred,majority,node disk space consumption,0.0
+Market-2,pred,majority,node disk write I/O consumption,0.0
+Market-2,pred,majority,node memory consumption,0.0
+Market-2,pred,rules,container CPU load,0.5
+Market-2,pred,rules,container memory load,0.0
+Market-2,pred,rules,container network latency,0.0
+Market-2,pred,rules,container network packet corruption,0.0
+Market-2,pred,rules,container network packet retransmission,0.125
+Market-2,pred,rules,container packet loss,0.0
+Market-2,pred,rules,container process termination,0.0
+Market-2,pred,rules,container read I/O load,0.333
+Market-2,pred,rules,container write I/O load,0.0
+Market-2,pred,rules,node CPU load,0.0
+Market-2,pred,rules,node CPU spike,0.0
+Market-2,pred,rules,node disk read I/O consumption,0.0
+Market-2,pred,rules,node disk space consumption,0.4
+Market-2,pred,rules,node disk write I/O consumption,0.2
+Market-2,pred,rules,node memory consumption,0.0
+Market-2,pred,logistic,container CPU load,0.333
+Market-2,pred,logistic,container memory load,0.667
+Market-2,pred,logistic,container network latency,0.0
+Market-2,pred,logistic,container network packet corruption,0.143
+Market-2,pred,logistic,container network packet retransmission,0.125
+Market-2,pred,logistic,container packet loss,0.0
+Market-2,pred,logistic,container process termination,0.0
+Market-2,pred,logistic,container read I/O load,0.111
+Market-2,pred,logistic,container write I/O load,0.0
+Market-2,pred,logistic,node CPU load,0.0
+Market-2,pred,logistic,node CPU spike,0.0
+Market-2,pred,logistic,node disk read I/O consumption,0.25
+Market-2,pred,logistic,node disk space consumption,0.6
+Market-2,pred,logistic,node disk write I/O consumption,0.0
+Market-2,pred,logistic,node memory consumption,0.0
+Market-2,pred,gbdt,container CPU load,0.0
+Market-2,pred,gbdt,container memory load,0.333
+Market-2,pred,gbdt,container network latency,0.0
+Market-2,pred,gbdt,container network packet corruption,0.0
+Market-2,pred,gbdt,container network packet retransmission,0.875
+Market-2,pred,gbdt,container packet loss,0.167
+Market-2,pred,gbdt,container process termination,0.0
+Market-2,pred,gbdt,container read I/O load,0.111
+Market-2,pred,gbdt,container write I/O load,0.0
+Market-2,pred,gbdt,node CPU load,0.0
+Market-2,pred,gbdt,node CPU spike,0.0
+Market-2,pred,gbdt,node disk read I/O consumption,0.0
+Market-2,pred,gbdt,node disk space consumption,0.6
+Market-2,pred,gbdt,node disk write I/O consumption,0.0
+Market-2,pred,gbdt,node memory consumption,0.0
+Market-2,oracle,majority,container CPU load,0.0
+Market-2,oracle,majority,container memory load,0.0
+Market-2,oracle,majority,container network latency,0.0
+Market-2,oracle,majority,container network packet corruption,0.0
+Market-2,oracle,majority,container network packet retransmission,0.0
+Market-2,oracle,majority,container packet loss,0.0
+Market-2,oracle,majority,container process termination,0.0
+Market-2,oracle,majority,container read I/O load,1.0
+Market-2,oracle,majority,container write I/O load,0.0
+Market-2,oracle,majority,node CPU load,0.0
+Market-2,oracle,majority,node CPU spike,0.0
+Market-2,oracle,majority,node disk read I/O consumption,0.0
+Market-2,oracle,majority,node disk space consumption,0.0
+Market-2,oracle,majority,node disk write I/O consumption,0.0
+Market-2,oracle,majority,node memory consumption,0.0
+Market-2,oracle,rules,container CPU load,0.333
+Market-2,oracle,rules,container memory load,0.0
+Market-2,oracle,rules,container network latency,0.0
+Market-2,oracle,rules,container network packet corruption,0.0
+Market-2,oracle,rules,container network packet retransmission,0.25
+Market-2,oracle,rules,container packet loss,0.0
+Market-2,oracle,rules,container process termination,0.0
+Market-2,oracle,rules,container read I/O load,0.556
+Market-2,oracle,rules,container write I/O load,0.0
+Market-2,oracle,rules,node CPU load,0.8
+Market-2,oracle,rules,node CPU spike,0.0
+Market-2,oracle,rules,node disk read I/O consumption,0.0
+Market-2,oracle,rules,node disk space consumption,0.4
+Market-2,oracle,rules,node disk write I/O consumption,0.8
+Market-2,oracle,rules,node memory consumption,0.0
+Market-2,oracle,logistic,container CPU load,0.167
+Market-2,oracle,logistic,container memory load,0.0
+Market-2,oracle,logistic,container network latency,0.0
+Market-2,oracle,logistic,container network packet corruption,0.286
+Market-2,oracle,logistic,container network packet retransmission,0.375
+Market-2,oracle,logistic,container packet loss,0.333
+Market-2,oracle,logistic,container process termination,0.0
+Market-2,oracle,logistic,container read I/O load,0.222
+Market-2,oracle,logistic,container write I/O load,0.0
+Market-2,oracle,logistic,node CPU load,0.2
+Market-2,oracle,logistic,node CPU spike,0.0
+Market-2,oracle,logistic,node disk read I/O consumption,0.0
+Market-2,oracle,logistic,node disk space consumption,0.6
+Market-2,oracle,logistic,node disk write I/O consumption,0.2
+Market-2,oracle,logistic,node memory consumption,0.25
+Market-2,oracle,gbdt,container CPU load,0.0
+Market-2,oracle,gbdt,container memory load,0.333
+Market-2,oracle,gbdt,container network latency,0.0
+Market-2,oracle,gbdt,container network packet corruption,0.0
+Market-2,oracle,gbdt,container network packet retransmission,1.0
+Market-2,oracle,gbdt,container packet loss,0.333
+Market-2,oracle,gbdt,container process termination,0.0
+Market-2,oracle,gbdt,container read I/O load,0.111
+Market-2,oracle,gbdt,container write I/O load,0.0
+Market-2,oracle,gbdt,node CPU load,0.0
+Market-2,oracle,gbdt,node CPU spike,0.0
+Market-2,oracle,gbdt,node disk read I/O consumption,0.25
+Market-2,oracle,gbdt,node disk space consumption,0.6
+Market-2,oracle,gbdt,node disk write I/O consumption,0.8
+Market-2,oracle,gbdt,node memory consumption,0.0
+Market-2,correct_pred,majority,container CPU load,0.0
+Market-2,correct_pred,majority,container memory load,0.0
+Market-2,correct_pred,majority,container network latency,0.0
+Market-2,correct_pred,majority,container network packet corruption,0.0
+Market-2,correct_pred,majority,container network packet retransmission,0.0
+Market-2,correct_pred,majority,container packet loss,0.0
+Market-2,correct_pred,majority,container process termination,0.0
+Market-2,correct_pred,majority,container read I/O load,0.0
+Market-2,correct_pred,majority,container write I/O load,0.0
+Market-2,correct_pred,majority,node CPU load,0.0
+Market-2,correct_pred,majority,node CPU spike,0.0
+Market-2,correct_pred,majority,node disk read I/O consumption,0.0
+Market-2,correct_pred,majority,node disk space consumption,0.0
+Market-2,correct_pred,majority,node disk write I/O consumption,0.0
+Market-2,correct_pred,majority,node memory consumption,0.0
+Market-2,correct_pred,rules,container CPU load,1.0
+Market-2,correct_pred,rules,container memory load,0.0
+Market-2,correct_pred,rules,container network latency,0.0
+Market-2,correct_pred,rules,container network packet corruption,0.0
+Market-2,correct_pred,rules,container network packet retransmission,0.0
+Market-2,correct_pred,rules,container packet loss,0.0
+Market-2,correct_pred,rules,container process termination,0.0
+Market-2,correct_pred,rules,container read I/O load,0.0
+Market-2,correct_pred,rules,container write I/O load,0.0
+Market-2,correct_pred,rules,node CPU load,0.0
+Market-2,correct_pred,rules,node CPU spike,0.0
+Market-2,correct_pred,rules,node disk read I/O consumption,0.0
+Market-2,correct_pred,rules,node disk space consumption,0.5
+Market-2,correct_pred,rules,node disk write I/O consumption,0.5
+Market-2,correct_pred,rules,node memory consumption,0.0
+Market-2,correct_pred,logistic,container CPU load,0.5
+Market-2,correct_pred,logistic,container memory load,1.0
+Market-2,correct_pred,logistic,container network latency,0.0
+Market-2,correct_pred,logistic,container network packet corruption,0.0
+Market-2,correct_pred,logistic,container network packet retransmission,0.0
+Market-2,correct_pred,logistic,container packet loss,0.0
+Market-2,correct_pred,logistic,container process termination,0.0
+Market-2,correct_pred,logistic,container read I/O load,0.0
+Market-2,correct_pred,logistic,container write I/O load,0.0
+Market-2,correct_pred,logistic,node CPU load,0.0
+Market-2,correct_pred,logistic,node CPU spike,0.0
+Market-2,correct_pred,logistic,node disk read I/O consumption,0.0
+Market-2,correct_pred,logistic,node disk space consumption,0.75
+Market-2,correct_pred,logistic,node disk write I/O consumption,0.0
+Market-2,correct_pred,logistic,node memory consumption,0.0
+Market-2,correct_pred,gbdt,container CPU load,0.0
+Market-2,correct_pred,gbdt,container memory load,0.333
+Market-2,correct_pred,gbdt,container network latency,0.0
+Market-2,correct_pred,gbdt,container network packet corruption,0.0
+Market-2,correct_pred,gbdt,container network packet retransmission,0.0
+Market-2,correct_pred,gbdt,container packet loss,0.0
+Market-2,correct_pred,gbdt,container process termination,0.0
+Market-2,correct_pred,gbdt,container read I/O load,0.0
+Market-2,correct_pred,gbdt,container write I/O load,0.0
+Market-2,correct_pred,gbdt,node CPU load,0.0
+Market-2,correct_pred,gbdt,node CPU spike,0.0
+Market-2,correct_pred,gbdt,node disk read I/O consumption,0.0
+Market-2,correct_pred,gbdt,node disk space consumption,0.75
+Market-2,correct_pred,gbdt,node disk write I/O consumption,0.0
+Market-2,correct_pred,gbdt,node memory consumption,0.0

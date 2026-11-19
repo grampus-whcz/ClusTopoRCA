@@ -1,0 +1,155 @@
+{
+  "created_by": "freeze_results_rev1.py (X1/E0 audit)",
+  "scoring_rule": "score=hits_on_needed/|needed|; C: score>=0.999; P: 0<score<0.999; time hit: |pred-gt|<=60s; component/reason: exact match",
+  "expected_query_counts": {
+    "Bank": 136,
+    "Telecom": 51,
+    "Market-1": 70,
+    "Market-2": 78
+  },
+  "files": {
+    "e2e_Bank_pcsd_gpt.jsonl": {
+      "rows": 136
+    },
+    "e2e_Bank_pcsd_qwen3.jsonl": {
+      "rows": 136
+    },
+    "e2e_Bank_pcsd_qwen3_8b.jsonl": {
+      "rows": 136
+    },
+    "e2e_Bank_pcsd_w10.jsonl": {
+      "rows": 136
+    },
+    "e2e_Market-1_pcsd_gpt.jsonl": {
+      "rows": 70
+    },
+    "e2e_Market-1_pcsd_qwen3.jsonl": {
+      "rows": 70
+    },
+    "e2e_Market-1_pcsd_qwen3_8b.jsonl": {
+      "rows": 70
+    },
+    "e2e_Market-1_pcsd_w10.jsonl": {
+      "rows": 70
+    },
+    "e2e_Market-1_rule_14b.jsonl": {
+      "rows": 70
+    },
+    "e2e_Market-1_rule_20b.jsonl": {
+      "rows": 70
+    },
+    "e2e_Market-1_rule_8b.jsonl": {
+      "rows": 70
+    },
+    "e2e_Market-1_rule_glm.jsonl": {
+      "rows": 70
+    },
+    "e2e_Market-2_pcsd_gpt.jsonl": {
+      "rows": 78
+    },
+    "e2e_Market-2_pcsd_qwen3.jsonl": {
+      "rows": 78
+    },
+    "e2e_Market-2_pcsd_qwen3_8b.jsonl": {
+      "rows": 78
+    },
+    "e2e_Market-2_pcsd_w10.jsonl": {
+      "rows": 78
+    },
+    "e2e_Market-2_rule_14b.jsonl": {
+      "rows": 78
+    },
+    "e2e_Market-2_rule_20b.jsonl": {
+      "rows": 78
+    },
+    "e2e_Market-2_rule_8b.jsonl": {
+      "rows": 78
+    },
+    "e2e_Market-2_rule_glm.jsonl": {
+      "rows": 78
+    },
+    "e2e_Telecom_pcsd_glm53_w10.jsonl": {
+      "rows": 51
+    },
+    "e2e_Telecom_pcsd_gpt.jsonl": {
+      "rows": 51
+    },
+    "e2e_Telecom_pcsd_qwen3.jsonl": {
+      "rows": 51
+    },
+    "e2e_Telecom_pcsd_qwen3_8b.jsonl": {
+      "rows": 51
+    },
+    "rq3v2_Bank_glm53.jsonl": {
+      "rows": 135
+    },
+    "rq3v2_Bank_oss.jsonl": {
+      "rows": 133
+    },
+    "rq3v2_Bank_qwen.jsonl": {
+      "rows": 130
+    },
+    "rq3v2_Bank_qwen8b.jsonl": {
+      "rows": 135
+    },
+    "rq3v2_Bank_topo_glm53.jsonl": {
+      "rows": 136
+    },
+    "rq3v2_Bank_topo_oss.jsonl": {
+      "rows": 136
+    },
+    "rq3v2_Bank_topo_qwen.jsonl": {
+      "rows": 136
+    },
+    "rq3v2_Bank_topo_qwen8b.jsonl": {
+      "rows": 136
+    }
+  },
+  "paper_configs": {
+    "main": {
+      "Bank|Qwen3-8B": "e2e_Bank_pcsd_qwen3_8b.jsonl",
+      "Bank|Qwen3-14B": "e2e_Bank_pcsd_qwen3.jsonl",
+      "Bank|GPT-OSS-20B": "e2e_Bank_pcsd_gpt.jsonl",
+      "Bank|GLM-5.3-Flash": "e2e_Bank_pcsd_w10.jsonl",
+      "Telecom|Qwen3-8B": "e2e_Telecom_pcsd_qwen3_8b.jsonl",
+      "Telecom|Qwen3-14B": "e2e_Telecom_pcsd_qwen3.jsonl",
+      "Telecom|GPT-OSS-20B": "e2e_Telecom_pcsd_gpt.jsonl",
+      "Telecom|GLM-5.3-Flash": "e2e_Telecom_pcsd_glm53_w10.jsonl",
+      "Market-1|Qwen3-8B": "e2e_Market-1_pcsd_qwen3_8b.jsonl",
+      "Market-1|Qwen3-14B": "e2e_Market-1_pcsd_qwen3.jsonl",
+      "Market-1|GPT-OSS-20B": "e2e_Market-1_pcsd_gpt.jsonl",
+      "Market-1|GLM-5.3-Flash": "e2e_Market-1_pcsd_w10.jsonl",
+      "Market-2|Qwen3-8B": "e2e_Market-2_pcsd_qwen3_8b.jsonl",
+      "Market-2|Qwen3-14B": "e2e_Market-2_pcsd_qwen3.jsonl",
+      "Market-2|GPT-OSS-20B": "e2e_Market-2_pcsd_gpt.jsonl",
+      "Market-2|GLM-5.3-Flash": "e2e_Market-2_pcsd_w10.jsonl"
+    },
+    "rq3": {
+      "Qwen3-8B": "rq3v2_Bank_qwen8b.jsonl",
+      "Qwen3-14B": "rq3v2_Bank_qwen.jsonl",
+      "GPT-OSS-20B": "rq3v2_Bank_oss.jsonl",
+      "GLM-5.3-Flash": "rq3v2_Bank_glm53.jsonl"
+    },
+    "rq3_topo": {
+      "Qwen3-8B": "rq3v2_Bank_topo_qwen8b.jsonl",
+      "Qwen3-14B": "rq3v2_Bank_topo_qwen.jsonl",
+      "GPT-OSS-20B": "rq3v2_Bank_topo_oss.jsonl",
+      "GLM-5.3-Flash": "rq3v2_Bank_topo_glm53.jsonl"
+    },
+    "rule": {
+      "Market-1|Qwen3-8B": "e2e_Market-1_rule_8b.jsonl",
+      "Market-1|Qwen3-14B": "e2e_Market-1_rule_14b.jsonl",
+      "Market-1|GPT-OSS-20B": "e2e_Market-1_rule_20b.jsonl",
+      "Market-1|GLM-5.3-Flash": "e2e_Market-1_rule_glm.jsonl",
+      "Market-2|Qwen3-8B": "e2e_Market-2_rule_8b.jsonl",
+      "Market-2|Qwen3-14B": "e2e_Market-2_rule_14b.jsonl",
+      "Market-2|GPT-OSS-20B": "e2e_Market-2_rule_20b.jsonl",
+      "Market-2|GLM-5.3-Flash": "e2e_Market-2_rule_glm.jsonl"
+    }
+  },
+  "notes": [
+    "e2e_pipeline_test.py / rq3_ablation.py: 'if not ans: continue' — LLM 调用失败的查询不进入分母（见 table_data.csv n_rows vs n_expected）",
+    "RCA-agent 行来源: experiments_original/*_global_summary.csv",
+    "top1_vs_top1.py 使用 test/result/ 与 2026-08-11 旧缓存 CSV，与论文主表口径不同，不作为论文依据"
+  ]
+}

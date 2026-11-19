@@ -22,7 +22,7 @@ def main(args, uid, dataset):
     # from rca.baseline.rag_agent.postmortem_agent import RCA_Agent
     # from rca.baseline.tool_agent.rca_agent import RCA_Agent
     # from rca.baseline.rag_tool_agent.rca_agent import RCA_Agent
-    from rca.baseline.rag_tool_multicandidate_agent.rca_agent import RCA_Agent
+    from rca.baseline.rca_agent.rca_agent import RCA_Agent
     # import rca.baseline.rca_agent.prompt.agent_prompt as ap
     import rca.baseline.rag_tool_multicandidate_agent.prompt.agent_prompt as ap
     if dataset == "Telecom":

@@ -1,0 +1,5 @@
+Bank: deterministic 136/136
+Telecom: deterministic 51/51
+Market-1: deterministic 70/70
+Market-2: deterministic 78/78
+toys: {"multi_cluster": ["Bank", 0], "off_graph": ["Bank", 1], "near_tie": ["Bank", 8]}

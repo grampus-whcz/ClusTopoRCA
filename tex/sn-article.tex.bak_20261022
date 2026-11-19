@@ -1,0 +1,1039 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+ 
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+% 基础数学包 (先加载)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[normalem]{ulem}
+\usepackage{cancel}
+\usepackage[most]{tcolorbox}
+\usepackage{cleveref}
+\usepackage[numbers]{natbib}
+\usepackage{algorithm}
+\usepackage{cleveref}
+\usepackage{soul}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm} % 定理环境
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{threeparttable}
+\usepackage{caption}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{seqsplit}
+\usepackage{tabto}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage[title]{appendix}
+\usepackage{xcolor} % 统一在这里加载，移除后面的重复
+\usepackage{tcolorbox} % 统一在这里加载
+\tcbuselibrary{skins}
+\usepackage[table]{xcolor}
+
+% 语言和字体
+\usepackage[english]{babel}
+\usepackage[normalem]{ulem}
+\usepackage{lipsum}
+% \usepackage{orcidlink}
+% \usepackage{orcidid}
+\usepackage{ragged2e}
+
+% ========== 核心修复：将以下宏包移到最后 ==========
+
+% 注意：cleveref 官方建议放在 hyperref 之后，但放在所有其他包之后通常最安全
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\captionsetup[figure]{justification=justified, singlelinecheck=false}
+
+\usepackage{tikz}
+\usetikzlibrary{
+    shapes.geometric, % 用于菱形 (diamond)
+    arrows.meta,      % 用于箭头样式 (stealth)
+    positioning,      % 用于更精准的节点定位 (below left of 等)
+    calc              % 用于坐标计算
+}
+
+% 定义你的自定义命令和环境（放在宏包之后）
+\newtcolorbox{promptbox}[1][]{%
+    title=Prompt Template,
+    colframe=gray!50!black,
+    colback=gray!10,
+    fonttitle=\bfseries,
+    boxsep=4pt,
+    left=8pt, right=8pt,
+    top=6pt, bottom=6pt,
+    arc=2pt,
+    fontupper=\small,
+    boxrule=0.6pt,
+    #1
+}
+
+\definecolor{mybgcolor}{HTML}{F4F4F4}
+
+\tcbset{
+    myshadowbox/.style={
+        enhanced,
+        skin=enhanced jigsaw, % 可选：更干净的渲染
+        colback=mybgcolor,
+        colframe=black,
+        boxrule=0.5pt,
+        arc=4pt,
+        left=6pt, right=6pt, top=6pt, bottom=6pt,
+        drop shadow=black!20 % 简洁、安全、有效
+    }
+}
+
+\definecolor{mybgcolor}{HTML}{F4F4F4}
+\tcbset{
+    myshadowbox/.style={
+        enhanced,
+        skin=enhanced jigsaw,
+        colback=mybgcolor,
+        colframe=black,
+        boxrule=0.5pt,
+        arc=4pt,
+        left=6pt, right=6pt, top=6pt, bottom=6pt,
+        drop shadow=black!20
+    }
+}
+
+\newcommand{\colorcell}[1]{
+  \ifdim#1pt=0pt
+    \cellcolor{orange!2}#1
+  \else\ifdim#1pt<10pt
+    \cellcolor{orange!10}#1
+  \else\ifdim#1pt<20pt
+    \cellcolor{orange!20}#1
+  \else\ifdim#1pt<26pt
+    \cellcolor{orange!26}#1
+  \else\ifdim#1pt<29pt
+    \cellcolor{orange!29}#1
+  \else\ifdim#1pt<40pt
+    \cellcolor{orange!40}#1
+  \else\ifdim#1pt<50pt
+    \cellcolor{orange!50}#1
+  \else\ifdim#1pt<55pt
+    \cellcolor{orange!55}#1
+  \else\ifdim#1pt<60pt
+    \cellcolor{orange!60}#1
+  \else
+    \cellcolor{orange!70}#1
+  \fi\fi\fi\fi\fi\fi\fi\fi\fi
+}
+
+\newcommand{\orcidid}[1]{\href{https://orcid.org/#1}{\includegraphics[height=0.8em]{0.ORCID-iD_icon_vector.pdf}}}
+
+
+%%%%
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[ClusTopoRCA]{ClusTopoRCA: A Clustering-Enhanced Topological Framework for LLM-Augmented Root Cause Analysis in Microservice Systems}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+\author*[1,2]{\fnm{Dianlin} \sur{Wang}\orcidid{0009-0008-3099-6204}}\email{wangdianlin@nudt.edu.cn}
+\author[1,2]{\fnm{Tun} \sur{Li}\orcidid{0000-0001-7498-3909}}\email{tunli@nudt.edu.cn}
+% \equalcont{These authors contributed equally to this work.}
+\author[1,2]{\fnm{Shangwen} \sur{Wang}\orcidid{0000-0003-1469-2063}}\email{wangshangwen13@nudt.edu.cn}
+\author[3]{\fnm{Zhuo} \sur{Zhang}\orcidid{0000-0003-3243-1019}}\email{zz8477@163.com}
+\author[1,2]{\fnm{Bo} \sur{Lin}\orcidid{0000-0001-5905-4677}}\email{linbo19@nudt.edu.cn}
+\author[4]{\fnm{Yan} \sur{Lei}\orcidid{0000-0003-4504-6806}}\email{yanlei@cqu.edu.cn}
+\author[1,2]{\fnm{Xiaoguang} \sur{Mao}\orcidid{0000-0003-4204-7424}}\email{xgmao@nudt.edu.cn}
+
+\affil*[1]{\orgdiv{College of Computer Science and Technology}, \orgname{National University of Defense Technology}, \orgaddress{\street{Deya Road}, \city{Changsha}, \postcode{410073}, \state{Hunan}, \country{China}}}
+
+\affil[2]{\orgdiv{Laboratory of Complex \& Critical Software Environment}, \orgname{National University of Defense Technology}, \orgaddress{\street{Deya Road}, \city{Changsha}, \postcode{410073}, \state{Hunan}, \country{China}}}
+
+\affil[3]{\orgdiv{Department of Special Technologies}, \orgname{Army Special Operations College}, \orgaddress{\street{Chongxin Road}, \city{Guilin}, \postcode{541000}, \state{Guangxi}, \country{China}}}
+
+\affil[4]{\orgdiv{School of Big Data \& Software Engineering}, \orgname{Chongqing University}, \orgaddress{\street{Shazheng Street}, \city{Chongqing}, \postcode{400030}, \state{Chongqing Shi}, \country{China}}}
+
+\abstract{With the widespread adoption of microservice architectures in large-scale distributed software systems, the demand for high availability and reliability has become increasingly stringent. However, the large-scale and complex operational logic of such systems makes them prone to various failures, and root cause analysis (RCA) remains a key challenge. Existing automatic RCA methods rely heavily on complex feature extraction and suffer from poor interpretability. Large Language Model (LLM)-enhanced approaches alleviate some of these issues, but they still face bottlenecks such as excessive input tokens, catastrophic forgetting, and interference from irrelevant data when applied to real-world RCA tasks. To address these issues, we propose ClusTopoRCA, a clustering-enhanced topological framework for LLM-augmented RCA. Our framework introduces a time-domain clustering mechanism to isolate critical fault windows from multimodal data (logs, metrics, and traces), followed by a topological RCA module. The topological RCA module prunes the search space via a global topology graph augmented with runtime anomaly awareness and identifies root causes through a multidimensional scoring mechanism that fuses temporal, topological, and anomaly-frequency evidence with causal-consistency evidence learned by regression-based hypothesis testing. By integrating a structured domain knowledge prompt with LLM reasoning, ClusTopoRCA reduces the context length and focuses inference on high-probability fault paths. Under a fair single-answer (top-1) protocol against the RCA-agent baseline and three LLM backbones, the revised ClusTopoRCA, in which the root-cause component is decided by the scorer, the occurrence time is anchored deterministically to the component's first anomaly, and the LLM grounds the fault reason, surpasses the baseline by 12.26 points on the Bank dataset and 22.22 points on the Telecom dataset on average, while using about 15\% of the baseline's tokens per query. Further comparison with two classical graph-based methods (MicroCause, CIRCA) and two LLM-based multi-agent systems (mABC, Flow-of-Action) shows that ClusTopoRCA is the only framework that jointly localizes the component, infers the fault time, and types the fault reason at this cost. This division of labor is assigned by measurement rather than by convention, and a dedicated ablation verifies it: the topological stage provides component localization, a deterministic anchor provides the occurrence time, and the LLM stage exclusively contributes the fault reason and the interpretable report.}
+
+\keywords{Root cause analysis, Clustering, Topological RCA, LLMs}
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+
+\section{Introduction}
+
+The ongoing growth of business operations in information-intensive enterprises has driven the widespread adoption of microservice architecture, which is now considered the \textit{de facto} standard for large enterprise software systems, owing to its scalability, heterogeneous integration support, and load-balancing advantages \citep{wang2024comprehensivesurveyrootcause}. Consequently, large-scale distributed software systems are required to provide non-stop 24/7 services, meeting stringent demands for high availability and reliability \citep{10.1145/3510003.3510085, 10.1145/3746635}. Yet given their large scale and complex operational logic, such systems are prone to various failures \citep{10.13328/j.cnki.jos.007594}, which are difficult to detect, locate, and diagnose accurately. At the heart of the debugging process is root cause analysis (RCA), which aims to identify the underlying cause of a failure \citep{10.13328/j.cnki.jos.007473}. However, in large-scale and dynamic microservice environments, manual RCA struggles to keep pace with the volume, velocity, and heterogeneity of operational data \citep{8580420}.
+
+Researchers have conducted extensive work on developing automatic RCA methods. Most of these methods rely on comprehensive runtime monitoring data (e.g., logs, metrics, traces) to identify the root causes of failures \citep{9678708, 10.1145/3459637.3481903, 10.1145/3589334.3645442}. Some traditional methods compare the monitoring data collected when the system is in a faulty state with the data obtained during normal system operation, and use the comparison results to find the root causes \citep{10.5555/2228298.2228334, 10.1145/3135974.3135977, 10.1145/3459637.3481903}. Recent methods leverage graph-based machine learning to analyze large volumes of data from different operational tools and devices. These methods can automatically detect system issues based on the service calling graph (RPC dependency graph) \citep{10.1145/3368089.3417066, 10.1145/3623278.3624758, 8411065}, the service causality graph \citep{10.1007/978-3-030-03596-9_1, 7820614, 7563819, 10.1145/3580305.3599392}, or the topology graph (knowledge graph or event graph) \citep{9678708, app10062166, 10740010, 10179162, 10.1007/978-3-031-14923-8_15}, and respond to such issues in real time. However, existing methods still have two major limitations: (1) Labor-intensive feature engineering \citep{10.1145/3746635}. These AIOps \cite{10.1145/3715005} methods typically require extensive manual effort and domain knowledge to perform preprocessing and feature engineering to extract valid information from raw data. Their data processing capabilities are limited, especially regarding unstructured data like logs. (2) Lack of interpretability \citep{10.1145/3695999}. For failure mitigation, operators require interpretable outcomes from RCA to formulate and implement targeted countermeasures. Nevertheless, most deep learning-based methods for RCA typically suffer from poor interpretability, which not only impairs operators’ ability to make informed decisions but also erodes their trust in the RCA results.
+
+Large Language Models (LLMs) \citep{zhao2026surveylargelanguagemodels} offer a promising solution  \citep{ahmed2023recommending,10.1145/3627703.3629553,10.1145/3663529.3663846} to these limitations. As foundation models trained on extensive corpora, LLMs possess sophisticated natural language understanding and task adaptation capabilities. Specifically, they can: (1) directly process unstructured textual data, thereby mitigating the need for labor-intensive manual feature engineering \citep{10.1145/3649506}; and (2) leverage substantial reasoning capabilities via prompting to generalize across complex diagnostic tasks \citep{10.5555/3600270.3602070}. However, applying LLMs to microservice RCA introduces significant new challenges. While failures are often detected via metric fluctuations, the inherent propagation delay in distributed systems means the root cause frequently precedes observable symptoms \citep{10.1609/aaai.v38i1.27772}. Consequently, an effective RCA must analyze a temporal window rather than a single time point. Yet, even within a narrow window, the volume of Operation and Maintenance (O\&M) data is prohibitively large. For instance, a single 21-minute fault query from the 2025 CCF AIOps Challenge \citep{2025_International_AIOPS_Challenge} can encompass over 24.7 million tokens across logs, metrics, and traces. Such scale far exceeds the context windows of current LLMs\footnote{https://www.elvex.com/blog/context-length-comparison-ai-models-2026. \textit{Gemini 3 Pro} and \textit{Llama 4 Scout} hold the crown for the largest advertised context window, at 10 million tokens each.}. Consequently, processing these vast datasets in fragmented batches often leads to information loss and reasoning bottlenecks. Compounding the challenge, the diversity of RCA objectives (ranging from identifying specific failure types \citep{10.1145/2889160.2889232} to locating affected software components \citep{10.5555/3600270.3602529}) means diagnostic signals are often buried within irrelevant data. This contextual overload often degrades prediction accuracy, as extraneous data impairs the reasoning performance of an LLM in specialized RCA tasks \citep{10.1145/3627703.3629553}.
+
+To address these issues, this study proposes a strategy of temporal partitioning: splitting the extensive fault-data window into multiple granular sub-windows, each containing the attribute values of abnormal microservice entities. We then perform RCA on each sub-window using a heuristic approach. Narrowing the scope of investigation through temporal division is both logical and intuitive, particularly given the demonstrated performance of graph-based heuristic RCA. By leveraging the natural language understanding of LLMs, our approach utilizes the outcomes of preliminary topological RCA to provide a focused context, enabling the LLM to perform high-level reasoning for microservice failures.
+
+However, effectively partitioning these windows and enhancing LLM diagnostic reasoning is a non-trivial task. We have identified three primary challenges: (1) \textbf{Temporal Uncertainty:} The exact onset of a microservice failure is often ambiguous, making precise window splitting difficult. Consequently, most existing studies default to analyzing the original, unwieldy monitoring window. (2) \textbf{Contextual Constraints:} Due to the finite context windows of transformer-based architectures, LLMs struggle to effectively utilize long-context information \citep{10.5555/3295222.3295349, liu2023lostmiddlelanguagemodels}. The limitation remains a significant bottleneck when processing the massive data typical of distributed systems. (3) \textbf{Attention Bias and Signal Noise:} Simply feeding O\&M abnormal data to an LLM can yield erroneous results. Because of the nature of the attention mechanism, LLMs often exhibit biased utilization of long-context information, over-emphasizing salient or frequently mentioned attributes \citep{xiao2024efficient}. The actual root cause is often a subtle, infrequent anomaly rather than these dominant symptoms.
+
+\label{approach}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.9\linewidth]{0.framework.pdf}
+    \caption{The architecture of ClusTopoRCA. ClusTopoRCA follows a four-stage workflow for RCA in microservice systems. It first preprocesses multimodal anomaly data to ensure temporal and structural consistency across metrics, logs, and traces. ClusTopoRCA then applies temporal clustering to separate valid fault events from spurious noise. Next, a topology-aware scoring model ranks candidate entities according to their root-cause likelihood. Finally, an LLM-based synthesis stage converts the quantitative RCA results into structured and actionable diagnostic reports.}
+    \label{fig:framework}
+\end{figure}
+
+To solve these challenges, we propose \textbf{ClusTopoRCA}, a \textbf{\underline{Clus}}tering-Enhanced \textbf{\underline{Topo}}logical approach to LLM-Augmented microservice failure \textbf{\underline{R}}oot \textbf{\underline{C}}ause \textbf{\underline{A}}nalysis (as shown in Fig.~\ref{fig:framework}). In the data preprocessing stage, we use a multivariate time series anomaly detection algorithm to analyze the multimodal data within the fault window and generate temporal distribution reports of abnormal attributes. In the clustering stage, we cluster these reports to partition the original time window into discrete clusters of abnormal entity attributes, addressing the uncertainty of failure onset. In the topological RCA stage, we narrow the investigative scope by constructing a global topology graph for each cluster that encodes architectural dependencies with runtime anomaly awareness. The most likely root causes are then identified via a multidimensional scoring model that integrates temporal, topological, anomaly-frequency, and causal-consistency evidence. Finally, we construct a structured prompt comprising the scorer-selected component, its deterministically anchored occurrence time, and the evidence emitted by the topological stage. The prompt reserves the LLM for what it measurably does best: inferring the fault type within the system's fault-type vocabulary and generating a comprehensive, interpretable root cause report.
+
+We evaluated ClusTopoRCA using three benchmark datasets from OpenRCA, comparing its performance against RCA-agent, a script-generation and LLM-inference baseline, as well as two classical graph-based methods (MicroCause, CIRCA) and two recent LLM-based multi-agent systems (mABC, Flow-of-Action). Under a fair single-answer protocol against RCA-agent and three LLM backbones, the revised ClusTopoRCA surpasses the baseline by 12.26 points on \textit{Bank} and 22.22 points on \textit{Telecom} on average, while using about 15\% of the baseline's tokens per query. We also analyze the contribution of each stage, including an ablation that measures what the LLM stage does and does not contribute.
+
+\textbf{Differences from prior LLM-based RCA.} Recent LLM-based RCA systems, such as RCA-agent, mABC~\citep{zhang-etal-2024-mabc}, and Flow-of-Action~\citep{10.1145/3701716.3715225}, share a common strategy: they let the LLM navigate the telemetry space step by step, with light-weight preprocessing (script generation, endpoint statistics, or SOP-guided tool calls) in the loop. ClusTopoRCA departs from this strategy in three ways. (1) \emph{Explicit fault-event isolation}: temporal clustering partitions the raw window into candidate fault events before any reasoning, rather than letting the agent sift through the whole window. (2) \emph{Localization before generation}: a quantitative scorer fusing a static topology graph with runtime anomaly awareness and causal-consistency evidence ranks candidate entities first, so the LLM never searches the full entity space. (3) \emph{A measured division of labor}: each root-cause element is assigned to the stage that provably masters it: the scorer localizes the component, a deterministic rule dates the fault, and the LLM is used only where it is measurably effective, namely semantic fault typing and report synthesis (Section~\ref{sec:rq_llm_contribution}). As our experiments show, this difference in where intelligence is exercised translates into higher accuracy on the full RCA task. It also brings the token cost down to about 15\% of the script-generation baseline RCA-agent, comparable to or lower than that of the navigation agents mABC and Flow-of-Action.
+
+The main contributions of this work are summarized as follows:
+\begin{itemize}
+    \item \textbf{Time-Domain Clustering for Multimodal Anomaly Isolation.} We introduce a temporal partitioning mechanism that identifies critical fault windows within high-volume multimodal data. The approach effectively isolates transient failure states in microservice systems, reducing the noise typically associated with long-duration monitoring.
+    
+    \item \textbf{Topology-Aware RCA with Causal-Consistency Scoring.} We propose a topological RCA module that constructs a global dependency graph by fusing static architectural knowledge with dynamic runtime anomalies, and ranks candidate entities with a multidimensional suspicious score that combines temporal, topological, and anomaly-frequency evidence with a \emph{causal-consistency} dimension learned by regression-based hypothesis testing. A weight-sensitivity study shows the learned causal evidence is the dominant localization signal, while the structural prior contributes independently to database-type failures.
+    
+    \item \textbf{Context-Aware Pruning for Efficient LLM Reasoning with a Verified Role.} We bridge topological pruning with LLM-based inference by using preliminary RCA outcomes to construct context-aware prompts. The strategy reduces the input token length, mitigating the ``information overload'' effect. Through a dedicated ablation, we show that the LLM stage does not alter component localization but exclusively produces the semantic fault typing and the interpretable report, while the occurrence time is better anchored deterministically. This is a measured division of labor that classical methods cannot replicate.
+    
+    \item \textbf{Comprehensive Empirical Validation.} We evaluate ClusTopoRCA on three benchmark datasets against the script-generation baseline RCA-agent, two classical graph-based methods (MicroCause, CIRCA, each with given and detected alert times), and two recent LLM-based multi-agent systems (mABC, Flow-of-Action). Under the fair single-answer protocol, ClusTopoRCA surpasses RCA-agent by 12.26 and 22.22 points on average on \textit{Bank} and \textit{Telecom}, respectively, and it is the only method that absolutely solves any three-element hard task (11.76\%--17.65\%). All this is achieved at about 15\% of RCA-agent's token consumption, which is also lower than that of the agentic baselines on average.
+\end{itemize}
+
+The remainder of the paper is structured as follows: Section~\ref{background} introduces background, motivation, and challenges; Section~\ref{sec:methodology} provides the framework of ClusTopoRCA; Section~\ref{experiment} presents the experimental study; Section~\ref{evaluation} shows the results of the experiments and a case study; Section~\ref{Discussion} discusses the key points of the work; Section~\ref{related_work} reviews the related work; and Section~\ref{Conclusion} concludes the paper.
+
+\section{Background, Motivation, and Challenges}
+\label{background}
+
+\subsection{RCA and RCA in Microservice Systems}
+
+RCA is a systematic method for identifying and classifying the underlying causes of incidents affecting safety, health, environment, quality, reliability, and production \citep{Heuvel2004RootCA}. RCA is critical because it systematically uncovers underlying causes, converts incidents into actionable insights, and supports proactive measures to improve system resilience and long-term reliability. In the process of identifying the true cause of a problem, RCA employs multiple analyses to understand the causal mechanism that drives a transition from a desirable state to an undesirable one. Understanding this mechanism helps prevent recurrence \citep{ong2015manufacturing}. Automated RCA originated in manufacturing for continuous improvement, enabling operations to remain competitive. The corresponding hierarchical levels of root cause characterization can be classified into three categories \citep{10.1007/s10845-022-01914-3}. First, \textbf{location-time data} records the processing machines and timestamps of products at each step in the manufacturing process. It can identify the occurrence location of root causes and represents the most basic level of characterization. Second, \textbf{physical data} includes physical factors that affect product quality, such as temperature and current. It can specify the concrete physical attributes of root causes, corresponding to a deeper level of characterization. Third, \textbf{log-action data} contains operational information such as equipment maintenance records. It can further explain the causes of abnormalities in physical factors, enabling the most comprehensive characterization of root causes. 
+
+Due to the inherent characteristics of microservice systems, including large scale, high complexity, and frequent changes, incidents and outages are inevitable \citep{10.5555/3006357_3}. Accordingly, the target \citep{10.1145/3715005} of RCA for a failure in microservice systems might be a \textbf{microservice entity} (e.g., server node, service, service instance, pod, database, Redis cache, etc.) with a failure occurrence timestamp, \textbf{observational statistical data} (e.g., trace span duration or frequency, abnormal log attribute occurrence rate, metric attributes, etc.), or a \textbf{fault type} (e.g., network latency, high CPU usage, pod outage, etc.). These three data categories characterize a root cause at increasing depth along the dimensions of location, physical essence, and causation. They also provide the foundation for data analysis at different depths in microservice RCA. In RCA, practitioners typically rely on observational statistical data collected from microservice systems to infer the underlying causes of failures \citep{10.1145/3691620.3695065}. Microservice failures often cause anomalies in heterogeneous monitoring data, and their underlying mechanisms differ across failure types. Unimodal-based RCA \citep{10.1145/3534678.3539041, 10.1145/3308558.3313653, 9744513, 10179162, 9826016, 10.1145/3445814.3446700, 10.1145/3623278.3624758, 9521340, 9251058, 10.1145/3442381.3449905, 10.1002/smr.2413} methods perform RCA using one type of data among traces, logs, and metrics. Since unimodal-based RCA methods may be ineffective for certain failures, multimodal-based RCA \citep{10.1145/3540250.3549092, 10034937, 9644910, 10.1145/3611643.3616249, 10.1145/3459637.3481903, 10165686, 10.1145/3734868, 10172617, 10.1145/3589334.3645442, 10.1145/3695999, 10713920} that integrates multiple types of modal data has gained increasing attention. With the continuous advancement of LLMs, researchers have recently focused on optimizing the RCA workflow using agents and leveraging LLMs \citep{10.1145/3746635, 10.1145/3663529.3663858, 10548240, 10.1145/3611643.3613891, 10.1145/3627673.3680016, 10.1145/3627703.3629553, 10.1145/3689051.3689056, 10.1145/3698038.3698525, xu2025openrca, 10.1145/3627673.3680016, 10.1145/3701716.3715225, zhang2024flash} for root cause reasoning and RCA.
+
+Unlike previous works, our work first segments the abnormal monitoring data along the time domain in which the failure occurs. Our approach employs a graph-based heuristic method to rank abnormal entities and their attributes by their suspiciousness scores, filtering out entities with low suspiciousness values. It then provides the LLM with the entity attributes and timestamps of the anomalies that are most likely related to the failure, which greatly reduces the number of input tokens. At the same time, it lets the LLM focus on the abnormal data that actually reflects the failure, while irrelevant information is filtered out. The result is a failure context that supports correct reasoning and thereby improves LLM-based RCA.
+
+\subsection{Motivation}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.7\textwidth]{0.bank_fault_anomaly_analysis.pdf}
+    \caption{Statistical analysis of fault anomalies in \textit{Bank} system (18:30-19:00, March 6, 2021). Subplots are detailed as follows: \textcircled{\fontsize{7}{8}\selectfont 1} \texttt{Anomaly type distribution of top 10 entities} details the breakdown of anomaly categories for the top 10 affected entities, revealing how the network packet loss propagated across related services and components. \textcircled{\fontsize{7}{8}\selectfont 2} \texttt{Anomaly type distribution} illustrates the proportion of each anomaly category in the total dataset, reflecting the impact of the fault across different monitoring dimensions. \textcircled{\fontsize{7}{8}\selectfont 3} \texttt{Anomaly time distribution (per minute)} shows the temporal evolution of anomalies, with a potential concentration around 18:52:00 corresponding to the network packet loss event.}
+    \label{fig: Statistical_Analysis}
+\end{figure*}
+
+Most existing RCA solutions pay insufficient attention to the selection of the failure occurrence time and the corresponding analysis window \citep{10.1007/s10845-022-01914-3}. Few works mention the detection of failure-related time periods in their research. Since identifying such problematic periods directly affects the performance of RCA solutions, it is essential to incorporate the selection of failure-related time periods into the development of automatic RCA approaches. In practical software operation scenarios, when performing RCA, Site Reliability Engineers (SREs) generally collect relevant telemetry data and other pertinent information within a time range to understand the occurrence mechanism of system failures. The exact time of failure occurrence is often difficult to determine, and it even serves as one of the core objectives of RCA itself. In practice, the RCA task is usually posed as a natural-language query, following a format such as: \textit{Within the specified time range of April 11, 2020, from 05:30 to 06:00, a failure was detected in the system. Please determine the exact root cause...}. Given only a time window of a fixed width, SREs do not have access to the precise timestamp of the actual failure. Meanwhile, microservice systems generate a large volume of data within such a window, and the resulting anomalous metrics can be numerous and spread across the entire window, which interferes with accurate RCA.
+
+Fig.~\ref{fig: Statistical_Analysis} presents a comprehensive statistical analysis of multi-dimensional anomalies (trace, metric-container, metric-application, and log) observed by a multivariate time series anomaly detection algorithm in the \textit{Bank} microservice system \citep{xu2025openrca} during the 30-minute window. These anomalies are correlated with a real-world fault scenario where the pod \texttt{apache02} experienced network packet loss starting at 18:52:00 on March 6, 2021. The analysis provides data-driven insights into the scope and impact of the fault, supporting rapid fault localization. Although \texttt{apache02} is the ground truth root cause, its anomalous attributes are not markedly more severe than those of other entities, and it ranks only within the top 10 candidates. The observation shows a key challenge in RCA: the true root cause may not stand out prominently in multivariate anomaly rankings. Consequently, interpreting time-windowed detection results requires presenting a shortlist of plausible candidates to assist SREs.
+
+However, existing RCA solutions face a critical limitation: they indiscriminately process all anomalous data across the entire coarse-grained time window. Processing all of this data in one shot induces severe information overload due to irrelevant anomalies scattered throughout the window. As a result, the true root cause (already obscured by non-prominent signals) cannot be easily distinguished from noisy anomalies, leaving SREs with the significant burden of sifting through a long list of suspicious entities without clear guidance.
+
+To address the limitation, we propose a time-aware automated RCA approach. The approach first segments the coarse-grained time window into fine-grained sub-windows. Then, for each sub-window, an agent uses tools to analyze the abnormal multimodal data, generating summary information. Finally, the LLM performs RCA based on these summaries and integrated prompts.
+
+\subsection{Challenges}
+
+While splitting the problem window during the RCA procedure and leveraging observation data for LLM-based root cause inference may seem intuitive, this approach presents three challenges:
+
+\textbf{Challenge 1: Time Window Splitting Difficulty.} The first challenge involves dividing the time window for analysis. The difficulty arises because it is rarely clear exactly when a failure begins within a microservice system. In distributed microservice systems, failures rarely happen at a precise moment that can be clearly identified. Instead, the failure usually occurs within a certain time range, and it is hard to determine the specific start and end time points of the failure. This uncertainty complicates time window splitting considerably, as an unreasonable split may either include a large amount of irrelevant normal data or miss key fault-related information. Most existing research works do not effectively solve the problem; they directly perform data analysis and RCA on the original, unsplit time window of monitoring data, which often leads to low analysis efficiency and inaccurate RCA.
+
+\textbf{Challenge 2: LLM Context Window Limitation.} The second challenge is related to the context window limitations of LLMs. LLMs have a fixed upper limit on the number of tokens they can process at one time, which means these models cannot effectively process and understand data with a massive number of tokens. In RCA tasks for distributed systems, the monitoring data (including logs, metrics, and traces) within a single fault time window usually contains a huge number of tokens, far exceeding the context window capacity of most LLMs. This limitation makes it challenging to directly apply LLMs to analyze the abnormal data of distributed systems during RCA. Even splitting the data into smaller batches raises the problem of catastrophic forgetting: the model may forget the information processed in earlier batches, which degrades the overall reasoning.
+
+\textbf{Challenge 3: LLM Attention Mechanism Mismatch.} The third challenge involves potential inaccuracies in RCA results caused by naively feeding processed time-domain anomalies (extracted from raw heterogeneous data) directly to LLMs for reasoning. LLMs rely heavily on their attention mechanism when processing data and conducting reasoning. When faced with a large volume of abnormal data, LLMs tend to attend more to the attributes of entities that appear repeatedly, since these frequent attributes are more prominent in the data. However, the actual root cause is sometimes a rare or occasional anomaly that the attention mechanism easily overlooks. The mismatch between the model’s focus and the actual root cause will ultimately lead to incorrect RCA results, reducing the reliability of LLM-based RCA methods. This observation motivates a design principle we follow throughout the paper: the LLM should be reserved for the reasoning elements it measurably masters, while the elements it handles poorly should be settled deterministically before it is ever invoked (Sections~\ref{sec:synthesis} and~\ref{sec:rq_llm_contribution}).
+
+\section{METHODOLOGY}
+\label{sec:methodology}
+
+To address the three challenges described above, we propose ClusTopoRCA, an RCA framework for microservice failures that integrates temporal clustering, topology-aware scoring, and LLM-based reasoning. ClusTopoRCA consists of four stages: \textbf{data preprocessing}, \textbf{temporal clustering}, \textbf{topological RCA}, and \textbf{LLM-enhanced RCA synthesis}. The data preprocessing stage standardizes raw anomaly observations from metrics, logs, and traces after anomaly detection. The temporal clustering stage groups temporally correlated anomalies into candidate fault events while suppressing isolated noise. The topological RCA stage ranks entities according to their root-cause likelihood by combining temporal evidence, topological influence, anomaly intensity, and causal-consistency evidence learned by regression-based hypothesis testing. The LLM-enhanced RCA synthesis stage uses an LLM to synthesize these quantitative results into a structured RCA report with fault semantics, confidence, and propagation context. We first formalize the problem (Section~\ref{sec:formulation}) and then describe each stage in detail.
+
+\subsection{Problem Formulation}
+\label{sec:formulation}
+
+We consider a microservice system composed of an entity set $\mathcal{V}$ (e.g., server nodes, virtual machines, operating systems, services, pods, and databases). Dependencies among entities are encoded as a directed graph $\mathcal{G}=(\mathcal{V},\mathcal{E})$, where an edge $(u,v)\in\mathcal{E}$ indicates that entity $u$ depends on $v$; the in-degree of an entity therefore counts how many other entities depend on it, a structural quantity that the scoring model of Section~\ref{sec:topo_rca} exploits. The system is continuously monitored through three telemetry modalities: metrics, logs, and traces.
+
+Anomaly detection over the raw telemetry produces a stream of anomaly records, which the preprocessing stage (Section~\ref{sec:preprocessing}) unifies into a single temporally ordered sequence $\mathcal{N}$. Each anomaly record $a=(e_a, \alpha_a, \mathrm{ts}(a), m_a) \in \mathcal{N}$ is characterized by the entity $e_a \in \mathcal{V}$ it refers to, the anomalous attribute $\alpha_a$ (a metric KPI, a log pattern, or a trace-derived indicator), its occurrence timestamp $\mathrm{ts}(a)$, and its modality $m_a \in \{\mathrm{metric}, \mathrm{log}, \mathrm{trace}\}$.
+
+\textbf{Problem statement.} An RCA query $q=[t_s, t_e]$ specifies a coarse time window (30 minutes in our benchmark) during which an unknown failure has occurred. Given the anomaly subsequence within the window,
+\begin{equation}
+\mathcal{N}_q = \{a \in \mathcal{N} \mid t_s \leq \mathrm{ts}(a) < t_e\},
+\label{eq:window}
+\end{equation}
+and the dependency graph $\mathcal{G}$, the goal of RCA is to recover a root-cause triple $\mathcal{Y}=(e^{*}, t^{*}, r^{*})$, where $e^{*} \in \mathcal{V}$ is the root-cause \emph{component}, $t^{*}$ is the fault \emph{occurrence time}, and $r^{*} \in \mathcal{R}$ is the fault \emph{reason} drawn from the system's fault-type vocabulary $\mathcal{R}$. Depending on the task category, a query may require only a subset of the three elements, yielding the seven task types described in the experiment setup.
+
+ClusTopoRCA solves this problem as a composition of four mappings,
+\begin{equation}
+\mathcal{Y} \;=\; f_{\mathrm{syn}} \,\circ\, f_{\mathrm{topo}} \,\circ\, f_{\mathrm{clus}} \,\circ\, f_{\mathrm{pre}} \, (\mathcal{N}_q, \mathcal{G}),
+\label{eq:pipeline}
+\end{equation}
+where $f_{\mathrm{pre}}$ unifies raw anomaly records into the sequence $\mathcal{N}$ (Section~\ref{sec:preprocessing}); $f_{\mathrm{clus}}$ partitions $\mathcal{N}_q$ into candidate fault events $\{\mathcal{C}_1, \dots, \mathcal{C}_K\}$ plus discarded noise (Section~\ref{sec:clustering}); $f_{\mathrm{topo}}$ scores and ranks the entities implicated by each event to decide the component $e^{*}$ and the anchored occurrence time $t^{*}$ (Section~\ref{sec:topo_rca}); and $f_{\mathrm{syn}}$ grounds the fault reason $r^{*}$ and emits the interpretable report (Section~\ref{sec:synthesis}), as formalized in Eqs.~\ref{eq:answer}--\ref{eq:anchor}.
+
+\subsection{Data Preprocessing}
+\label{sec:preprocessing}
+
+Data preprocessing prepares the inputs for the subsequent stages of ClusTopoRCA. As anomaly records are generated by applying anomaly detection methods to raw statistical data, they frequently suffer from format inconsistencies, duplicates, and transient noise, which can distort downstream clustering and scoring. Consequently, the data preprocessing stage aims to transform heterogeneous anomaly data into a unified, temporally ordered representation suitable for analysis.
+
+ClusTopoRCA first collects anomaly records from metrics, logs, and traces using existing multivariate time-series anomaly detection methods \citep{10.1145/3292500.3330672, 10.1145/3447548.3467075, 10.1145/3442381.3450013, 10.1145/3394486.3403392, Deng_Hooi_2021, 10.14778/3514061.3514067}. To reduce the impact of spurious observations, low-frequency metric anomalies are filtered by retaining only $(entity, attribute)$ pairs whose anomaly occurrences exceed a configurable threshold. This filtration removes transient fluctuations caused by environmental disturbance or collection noise while preserving persistent abnormal behavior relevant to system faults.
+
+Because trace anomalies are naturally represented as invocation edges rather than entity-level observations, ClusTopoRCA converts each anomalous trace edge into two entity-level anomaly records, corresponding to the source and target entities, respectively. The transformation allows trace data to be analyzed jointly with metric and log anomalies at the entity level. After the conversion, global deduplication is performed using the tuple $(modal~type, entity, attribute, timestamp)$ to eliminate repeated anomaly records captured by multiple monitoring channels. Finally, all retained records are sorted in ascending order of timestamp so that downstream modules can exploit the temporal ordering of fault propagation. The output of the data preprocessing stage is therefore a unified anomaly sequence with consistent semantics across modalities.
+
+\subsection{Temporal Clustering}
+\label{sec:clustering}
+After anomaly detection and data preprocessing, the resulting records are sparsely distributed over time. Some correspond to cascading manifestations of the same underlying failure and therefore occur within a short temporal interval, whereas others are isolated fluctuations unrelated to a true fault event. To address \textbf{Challenge 1}, ClusTopoRCA introduces a temporal clustering stage that groups anomalies based on temporal proximity before RCA. The objective of the temporal clustering stage is to separate fault-related anomaly bursts from isolated noise, so that subsequent RCA operates only on candidate fault events rather than on all detected anomalies.
+
+Accordingly, ClusTopoRCA employs \textbf{DBSCAN} (Density-Based Spatial Clustering of Applications with Noise) \citep{10.5555/3001460.3001507} over anomaly timestamps. DBSCAN is well-suited because it identifies clusters based on local density without requiring the number of fault events to be specified in advance, while explicitly labeling sparse observations as noise. In microservice systems, anomalies triggered by the same fault are expected to form dense temporal neighborhoods because fault propagation typically induces multiple abnormal signals across dependent services within a short time span. In contrast, random or spurious anomalies tend to remain temporally isolated and are therefore naturally filtered out by the clustering process.
+
+Formally, each anomaly record is represented by its occurrence timestamp $\mathrm{ts}(a)$ (Section~\ref{sec:formulation}), and DBSCAN partitions the anomaly set into dense temporal groups and outliers. Each non-noise cluster is interpreted as a candidate fault event, meaning that all anomalies assigned to the same cluster are treated as manifestations of a common incident and are forwarded together to the subsequent topological RCA stage. By contrast, anomaly records labeled as noise are discarded from downstream analysis. The design narrows the search space for RCA, reduces unnecessary computation on irrelevant anomalies, and improves diagnostic precision by focusing inference on temporally coherent fault events.
+
+The clustering process is governed by two parameters: \texttt{eps\_seconds}, which defines the temporal neighborhood radius, and \texttt{min\_samples}, which specifies the minimum number of anomaly records required to form a valid cluster. These parameters encode the assumption that anomalies generated by the same fault should occur within a bounded time window and should involve multiple correlated records rather than a single isolated observation. In our implementation, \texttt{eps\_seconds} is set to 60 seconds and \texttt{min\_samples} (see Section~\ref{sec:hyperparameter_analysis}) is set to 4. For \texttt{eps\_seconds}, one minute offers a practical balance: it smooths second-level instantaneous fluctuations to clarify data trends while still detecting service anomalies promptly. Consequently, the one-minute interval has become the \textit{de facto} standard for metric aggregation adopted by the vast majority of microservice operations teams \citep{li2020microservice}. Beyond this convention, we empirically validate the choice in Section~\ref{sec:hyperparameter_analysis}: 87--99\% of same-fault anomaly gaps fall within 60\,s on all three systems, and the radius is the empirical performance optimum on three of the four datasets.
+
+\subsection{Topological RCA}
+\label{sec:topo_rca}
+To mitigate \textbf{Challenge 2} regarding the input token constraints of LLMs, ClusTopoRCA implements a ranking mechanism to identify high-probability root cause entities. This allows the system to reduce input costs by submitting only the attributes of top-ranked anomalies to the LLM, while filtering out less likely candidates. The key intuition is that root-cause entities are not only anomalous but also occupy topological positions from which faults can affect a broader portion of the microservice system. Since microservice environments are characterized by complex dependency relations among physical servers, virtual machines, services, containers, networks, operating systems, and databases, faults often propagate along these relations and produce cascading anomalies across multiple entities. ClusTopoRCA therefore performs RCA by combining topology-aware dependency modeling with feature-based suspicious scoring.
+
+The topological RCA module consists of two components. The first is a \textbf{Global Topology Graph}, which encodes dependency relations among entities using both architectural knowledge and runtime anomaly evidence. The second is a \textbf{Root Cause Scoring Model}, which assigns each entity a fault suspicious score by integrating temporal, topological, anomaly-frequency, and causal-consistency signals. Together, these components provide an interpretable mechanism for prioritizing entities that are both structurally influential and temporally consistent with the observed fault propagation pattern. 
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=1.0\linewidth]{0.graph.pdf}
+    \caption{Workflow of global topology graph construction. The five-stage construction process integrates business architecture knowledge and real-time runtime anomaly data to build a fault-tolerant and scalable topology graph for microservice systems. Step \textcircled{\fontsize{7}{8}\selectfont 1}: \texttt{Base Edge Definition} establishes the initial static service dependency skeleton; Step \textcircled{\fontsize{7}{8}\selectfont 2}: \texttt{Bidirectional Edge Augmentation} captures bidirectional fault propagation paths; Step \textcircled{\fontsize{7}{8}\selectfont 3}: \texttt{Entity Standardization} unifies cross-source entity naming conventions; Step \textcircled{\fontsize{7}{8}\selectfont 4}: \texttt{Dynamic Anomaly Edge Extension} augments the graph with real-time runtime dependencies from trace anomalies; Step \textcircled{\fontsize{7}{8}\selectfont 5}: \texttt{Graph Attribute Initialization} generates a NetworkX-based directed graph with initialized entity and edge attributes for topological RCA.}
+    \label{fig:topo_graph}
+\end{figure}
+
+The \textbf{Global Topology Graph} serves as the structural basis of RCA. It captures fault propagation paths, supports the computation of topology-derived features, and provides semantic context for distinguishing core system entities from peripheral ones. To ensure generality and robustness across heterogeneous microservice deployments, ClusTopoRCA constructs the global topology graph through a unified process that combines static dependency modeling with dynamic augmentation from runtime anomalies. As shown in Fig.~\ref{fig:topo_graph}, the construction procedure begins with base edge definition from service-level dependencies, followed by bidirectional edge augmentation to model propagation in both directions. Entity identifiers from heterogeneous monitoring sources are then standardized, after which dynamic anomaly-induced edges extracted from traces are incorporated. Finally, the resulting directed graph is instantiated with initialized node and edge attributes for subsequent scoring.
+
+\textbf{Root Cause Scoring Model} follows a common principle in graph-based RCA: candidate entities are prioritized according to multiple complementary signals rather than any single indicator alone. Prior studies have shown the importance of dependency topology for constraining fault propagation paths \citep{10.1016/j.jss.2019.110432, 9110353}, temporal information for distinguishing likely fault origins from downstream effects \citep{8411065, LIU2021106527, ZHU2024112145}, and anomaly severity or suspiciousness scoring for ranking candidate culprits \citep{CHEN2023107083, 10.1145/3442381.3449905, 10137078}. Causal-inference-based methods further demonstrate that an anomaly which can be explained away by upstream neighbors is unlikely to be the origin \citep{10.1145/3534678.3539041}. Motivated by these observations, ClusTopoRCA combines temporal precedence, topological influence, anomaly intensity, and causal consistency into a unified weighted score.
+
+Given the constructed topology graph, ClusTopoRCA estimates the root-cause likelihood of each entity through a multi-stage scoring procedure. The first step is time-window filtering. For each valid temporal cluster, anomalies are sorted in ascending order of timestamp, and an early anomaly timestamp (the second or third distinct one, depending on the dataset's telemetry granularity) is used as the analysis start time $T_{start}$. The design reduces sensitivity to occasional leading anomalies that precede the actual fault onset but are not causally relevant. The analysis window is then defined as $T_{window} = T_{start} + num \times 60$ ($num$ is set to 4--5, i.e., a 4--5 minute window, per dataset), and only anomalies within $[T_{start}, T_{window}]$ are retained. The window focuses the analysis on the main fault-propagation interval while suppressing late-stage cascading effects; Section~\ref{sec:hyperparameter_analysis} shows the scorer is robust to this choice within $num\in[3,10]$.
+
+Within the filtered window, entity-level statistics are extracted to characterize the abnormal behavior of each entity. Specifically, ClusTopoRCA records the total anomaly count, the earliest anomaly timestamp, the dominant fault type, and the entity type. These statistics provide complementary views of entity behavior: anomaly count reflects abnormal intensity, earliest timestamp reflects temporal precedence, dominant fault type supports subsequent semantic interpretation, and entity type captures the functional role of the entity within the system.
+
+Topological features are then computed from the global topology graph to quantify the structural position and impact scope of each entity. We consider three features: in-degree, out-degree, and the number of reachable nodes. Their meanings are summarized in Table~\ref{tab:topo_features}. \textbf{In-degree} counts how many entities depend on a given entity, reflecting its connectivity position in the dependency graph; the direction of this term is validated against ground truth in Section~\ref{sec:hyperparameter_analysis}. \textbf{Out-degree} measures the extent to which faults can propagate to downstream entities. \textbf{Reachable node count} captures the actual anomaly impact scope of the entity in the current event by counting the number of downstream abnormal entities reachable from it.
+
+\begin{table*}[t]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \caption{Topological Features for RCA in Microservice Systems}
+    \label{tab:topo_features}
+    \resizebox{\textwidth}{!}{
+    \begin{threeparttable}
+        \begin{tabular}{p{2 cm} p{4.5 cm} p{5 cm}}
+            \toprule
+            \textbf{Topological Feature} & \textbf{Physical Meaning} & \textbf{Illustrative Example} \\
+            \midrule
+            In-degree & The number of incoming edges to the entity, reflecting the number of upstream entities that depend on it. A lower in-degree indicates a more upstream topological position, increasing the likelihood of being a root cause. & A gateway entity with an in-degree of 1 (only dependent on the entry service) is more likely to be a root cause than a database entity with an in-degree of 5 (dependent on 5 microservices). \\
+            \midrule
+            Out-degree & The number of outgoing edges from the entity, reflecting the number of downstream entities it depends on. A higher out-degree indicates a broader scope of fault impact, as faults within the entity propagate to more downstream entities. & A business service with an out-degree of 4 (dependent on a database, cache, message queue, and third-party service) has a wider fault impact scope than an ordinary service with an out-degree of 1 (only dependent on a database). \\
+            \midrule
+            Reachable Node Count & The number of downstream abnormal entities reachable from the entity within the time window, directly quantifying the actual fault impact scope of the entity in the current fault event. & An entity that can reach 6 downstream abnormal entities has a wider fault impact scope and a higher root cause suspiciousness than an entity that can reach only 2 downstream abnormal entities. \\
+            \bottomrule
+        \end{tabular}
+    \end{threeparttable}}
+\end{table*}
+
+Because the temporal, topological, anomaly-count, and causal-consistency features lie on different scales, ClusTopoRCA normalizes them to $[0,1]$ before fusion. The temporal, topological, and anomaly-count dimensions are computed over the anomaly records of the analysis window, whereas the causal-consistency dimension is computed over the minute-level KPI series of the same entities.
+
+\textbf{Temporal Score} is defined as:
+\begin{equation}
+time_{score} =
+\begin{cases}
+1.0, & \text{if } t_{\min} = t_{\max} \\
+\frac{t_{\max} - t_{\text{earliest}}}{t_{\max} - t_{\min}}, & \text{otherwise} \nonumber
+\end{cases}\label{eq1}
+\end{equation}
+where $t_{\min}$ and $t_{\max}$ denote the earliest and latest anomaly timestamps across all entities in the analysis window, and $t_{\text{earliest}}$ denotes the earliest anomaly timestamp of the current entity. The formulation assigns higher scores to entities that become anomalous earlier.
+
+\textbf{Topological Score} combines normalized in-degree, out-degree, and reachable node count:
+\begin{align}
+in\_degree_{score} &= 1 - \frac{in\_degree}{max_{in}} \nonumber \\
+out\_degree_{score} &= \frac{out\_degree}{max_{out}} \nonumber \\
+reachable_{score} &= \frac{reachable\_count}{max_{reach}} \nonumber \\
+topology_{score} &= \frac{in\_degree_{score} + out\_degree_{score} + reachable_{score}}{3} \nonumber \label{eq2}
+\end{align}
+where $max_{in}$, $max_{out}$, and $max_{reach}$ are the corresponding maxima across candidate entities. The in-degree term encodes the entity's connectivity position in the dependency graph. We note that the frequent assumption ``more upstream entities are more suspicious'' does not hold on these systems: our ground-truth analysis (Section~\ref{sec:hyperparameter_analysis}) shows that true root causes tend to sit at high in-degree (most-depended-upon) positions, and that the direction of this term has only marginal impact on accuracy. Entities absent from the topology graph are assigned zero-valued topological features to preserve robustness under incomplete dependency information.
+
+\textbf{Anomaly-count Score} is defined as:
+\begin{equation}
+count_{score} = \frac{total\_anomaly_{count}}{max_{count}} \nonumber \label{eq3}
+\end{equation}
+where $max_{count}$ is the maximum anomaly count across entities in the analysis window. Anomaly-count Score captures the intuition that entities exhibiting more frequent anomalies are more likely to be causal rather than merely affected.
+
+\textbf{Causal-consistency Score} quantifies whether the anomaly of an entity can be \emph{explained away} by its upstream neighbors, following the principle of regression-based hypothesis testing~\citep{10.1145/3534678.3539041}. We first learn a causal graph over the per-entity KPI series of the analysis window with the PC algorithm~\citep{spirtes2000causation}. For each entity $e$ with parent set $Pa(e)$, we fit a linear regression of $e$'s KPI on its parents' KPIs over the normal segment preceding the fault window, and compute the z-scores of the regression residuals within the fault window. Entities whose anomalies cannot be explained by their parents receive high scores:
+\begin{equation}
+causal_{score}(e) = \frac{z_{e}}{max_{z}}, \quad z_{e} = \max_{t \in W_{fault}} |z_{e}^{(t)}| \nonumber
+\end{equation}
+where $z_{e}^{(t)}$ is the residual z-score of entity $e$ at minute $t$ of the fault window $W_{fault}$, and $max_{z}$ is the maximum over all candidate entities. Entities without parents in the causal graph are scored by the z-score of their own KPI series. Unlike the heuristic dimensions above, the causal-consistency score is learned from the runtime data rather than set by hand, and it directly encodes fault-propagation semantics: an entity that is anomalous merely because its upstream dependency failed is discounted, while the entity at which the anomaly originates retains a high score.
+
+\textbf{Final Fault Suspicious Score} is obtained by weighted fusion:
+% \begin{equation}
+% final_{score} = \left(W_{\text{time}} \cdot time_{score} + W_{\text{topo}} \cdot topology_{score} + W_{\text{count}} \cdot count_{score}\right) \cdot component_{weight} \label{eq4}
+% \end{equation}
+
+\begin{equation}
+\begin{split}
+final_{score} = \bigg(&W_{\text{time}} \cdot time_{score} + W_{\text{topo}} \cdot topology_{score} \nonumber \\
+                      &+ W_{\text{count}} \cdot count_{score} + W_{\text{causal}} \cdot causal_{score}\bigg) \cdot component_{weight} \nonumber
+\end{split}
+\label{eq4}
+\end{equation}
+where $W_{\text{time}}$, $W_{\text{topo}}$, $W_{\text{count}}$, and $W_{\text{causal}}$ denote the weights of the temporal, topological, anomaly-count, and causal-consistency dimensions, respectively, and $component_{weight}$ is the type-dependent weight assigned to the entity. The causal-consistency dimension provides the principal localization evidence, while the temporal, topological, and anomaly-count dimensions act as structural priors; we analyze the sensitivity of the fusion weight $W_{\text{causal}}$ in Section~\ref{sec:hyperparameter_analysis} and show that the topological prior contributes independently to database-type failures.
+
+\textbf{Implementation details.} In the base configuration without the causal dimension, the dimension weights $(W_{\text{time}}, W_{\text{topo}}, W_{\text{count}})$ are set to $(0.3, 0.4, 0.3)$ on \textit{Bank}, $(0.1, 0.8, 0.1)$ on \textit{Market}, and $(0.025, 0.025, 0.95)$ on \textit{Telecom}, calibrated on the tuning queries (which are excluded from all reported results); on \textit{Telecom} they are further multiplied by a component weight of 1.0 for database services, 0.9 for operating systems, and 0.85 for containers. The in-degree term is reversed on \textit{Bank}/\textit{Market} (upstream preferred) and not reversed on \textit{Telecom} (connectivity preferred), following the original implementations; as shown in Section~\ref{sec:hyperparameter_analysis}, this direction choice has only marginal impact. In the fused configuration, we use $W_{\text{causal}}{=}0.7$ by default. We note that the per-dataset heuristic weights are a legacy of the base scorer; the sensitivity study in Section~\ref{sec:hyperparameter_analysis} shows that localization performance is increasingly dominated by the learned causal-consistency dimension, which requires no per-dataset tuning.
+
+Entities are ranked in descending order of $final_{score}$, and the highest-ranked entity under the fused score is taken as the root-cause \textbf{component} of the final answer: the LLM stage that follows does not re-rank this choice (Section~\ref{sec:rq_llm_contribution} shows that fixing the component to the scorer's selection is what makes the division of labor effective). When multiple entities have near-identical scores, i.e., with a score difference not exceeding 0.05, ClusTopoRCA breaks ties by preferring entities with earlier anomaly onset and larger reachable abnormal scope. Thus, the topological RCA module combines structural dependency information with multi-dimensional evidence to prioritize entities that are both likely fault origins and likely sources of broad system impact.
+
+\subsection{LLM-Enhanced RCA Synthesis}
+\label{sec:synthesis}
+While the topological RCA module ranks anomalous entities according to their likelihood of being root causes, its output remains primarily quantitative. Such a limitation leads to \textbf{Challenge 3}: how to organize these intermediate results so that an LLM can perform focused root cause reasoning rather than general-purpose text generation. To address the challenge, ClusTopoRCA introduces an LLM-enhanced synthesis stage that converts the structured outputs of topological RCA into a prompt representation suitable for downstream reasoning and report generation.
+
+The purpose of the LLM-Enhanced RCA synthesis module is not to replace topological RCA, but to augment it with semantic interpretation. ClusTopoRCA therefore divides the three root-cause elements according to the measured strength of each stage rather than by convention: the topology-based scorer determines the root-cause \emph{component} (Section~\ref{sec:topo_rca}); the fault \emph{occurrence time} is anchored deterministically to the selected component's earliest anomaly within the isolated fault event; and the LLM provides the qualitative interpretation, i.e., the fault \emph{reason} (semantic fault typing), the propagation narrative, and a confidence estimate. This assignment is not assumed but validated by the element-wise analysis in Section~\ref{sec:rq_llm_contribution}: free-form LLM time grounding never lands within the 60-second evaluation criterion on any dataset, whereas the deterministic first-anomaly anchor does, and conversely the LLM's semantic fault typing clearly surpasses any rule-based mapping from raw anomaly labels. Reserving each element for the stage that measurably masters it is what makes the division of labor effective.
+
+Formally, the final RCA answer is a triple assembled from the three stages:
+\begin{equation}
+\mathcal{Y} = (e^{*},\, t^{*},\, r^{*}), \qquad e^{*} = \mathop{\mathrm{argmax}}_{e}\; final_{score}(e),
+\label{eq:answer}
+\end{equation}
+\begin{equation}
+t^{*} = \min_{a \in \mathcal{N}_{e^{*}}}\, \mathrm{ts}(a), \qquad r^{*} = \mathrm{LLM}\big(\mathcal{P}(e^{*}, t^{*}, \mathcal{E}(e^{*}))\big),
+\label{eq:anchor}
+\end{equation}
+where $\mathcal{N}_{e^{*}}$ is the set of anomaly records attributed to $e^{*}$ within the isolated fault event, $\mathrm{ts}(a)$ denotes the timestamp of anomaly $a$, $\mathcal{E}(e^{*})$ denotes the evidence fields emitted by the topological stage, and $\mathcal{P}$ is the structured prompt shown in Fig.~\ref{fig:prompt_template}. The reason $r^{*}$ is restricted to the dataset's fault-type vocabulary $\mathcal{R}$ (e.g., eight types on \textit{Bank}), which turns fault typing from free-form generation into vocabulary-constrained selection: the output is directly evaluable, and fabricated fault types outside the observed failure modes are eliminated by construction.
+
+For each valid fault cluster, ClusTopoRCA constructs a structured prompt that contains two types of information. The first specifies the reasoning task and the required output fields: the inferred fault type (reason) and a concise description of fault propagation, both anchored to the component selected by the scorer and its estimated occurrence time. The second provides the evidence produced by topological RCA, including the selected entity's feature values, anomaly statistics, dominant anomaly patterns, and earliest anomaly timestamps. The prompt design serves two purposes: it constrains the reasoning space of the LLM to the fault event under analysis, and it exposes the most decision-relevant signals in a compact and machine-readable form. Fig.~\ref{fig:prompt_template} shows the instantiated template.
+
+\begin{figure}[t]
+\centering
+\begin{tcolorbox}[colback=gray!6!white, colframe=black!55, fontupper=\footnotesize,
+                  title={\footnotesize Structured synthesis prompt $\mathcal{P}$},
+                  left=2mm, right=2mm, top=1mm, bottom=1mm]
+\textbf{[system]} You are a precise SRE describing a confirmed root cause.\\[3pt]
+\textbf{[user]} Dataset fault window: \texttt{<start>}--\texttt{<end>} (UTC+8).\\
+Root-cause component (fixed by the scorer): \texttt{<$e^{*}$>}.\\
+Estimated occurrence time (first anomaly of \texttt{<$e^{*}$>}): \texttt{<$t^{*}$>}.\\
+Evidence from the topological stage:\\
+\hspace*{1.2em}\textbullet\ anomalous attributes ($\times$count): \texttt{<attr$_{1}$($\times$$c_{1}$), \ldots>}\\
+\hspace*{1.2em}\textbullet\ KPI profile of \texttt{<$e^{*}$>}: \texttt{<baseline vs.\ fault-window deviation per attribute>}\\
+\hspace*{1.2em}\textbullet\ upstream neighbors: \texttt{<entity, first-anomaly time, \ldots>}\\[2pt]
+Tasks:\\
+\hspace*{1.2em}1. State the fault reason; it MUST be exactly one of: \texttt{<$r_{1}, \ldots, r_{|\mathcal{R}|}$>}.\\
+\hspace*{1.2em}2. Describe the likely propagation path in one sentence.\\
+\hspace*{1.2em}3. Rate your confidence (high / medium / low).\\[2pt]
+Respond with a JSON object only:\\
+\texttt{\{"reason": "...", "propagation": "...", "confidence": "..."\}}
+\end{tcolorbox}
+\caption{The structured synthesis prompt $\mathcal{P}$ of Eq.~\ref{eq:anchor}. Angle-bracketed fields are filled deterministically from the outputs of the preceding stages; the reason task is constrained to the dataset's fault-type vocabulary $\mathcal{R}$, and the JSON schema makes the stage's output machine-checkable.}
+\label{fig:prompt_template}
+\end{figure}
+
+Conditioned on the prompt, an LLM performs fault-oriented reasoning over the scorer-selected entity. First, it refines the fault semantics by combining entity type with the dominant anomaly pattern, thereby producing a more precise fault type than can be obtained from raw anomaly labels alone (quantified in Section~\ref{sec:rq_llm_contribution}). Second, it uses the temporal evidence from the anomaly sequence, together with its learned knowledge of fault propagation patterns in microservice systems, to summarize the likely propagation path across dependent entities. Third, it expresses the result with a confidence estimate so that operators can triage the finding.
+
+The final output of the LLM-Enhanced RCA synthesis stage is a structured RCA report that is both human-readable and directly actionable. Each report includes the root-cause component determined by the scorer, the deterministically anchored fault occurrence time, the LLM-inferred fault type, the confidence level, and a concise explanation of the propagation process. By transforming quantitative RCA results into interpretable diagnostic narratives, the LLM-enhanced synthesis stage improves the practical usability of ClusTopoRCA and enables operators to move more efficiently from anomaly observation to fault understanding and remediation.
+
+
+\section{EXPERIMENT SETUP}
+\label{experiment}
+
+We intend to resolve the following research questions (RQs):
+\begin{itemize}
+    \item RQ1: How effective is ClusTopoRCA in seven LLM-based RCA tasks?
+    \item RQ2: What is its ability to handle complex RCA problems?
+    \item RQ3: What is the contribution of temporal clustering and topological RCA?
+    \item RQ4: What is the impact of the hyperparameter of temporal clustering and of the fusion weight of the scoring model?
+    \item RQ5: What is the contribution of the LLM stage in ClusTopoRCA?
+    \item RQ6: How does ClusTopoRCA compare with classical graph-based and recent LLM-based RCA methods on root cause component localization?
+\end{itemize}
+
+\subsection{Research Data \& Baselines}
+
+We conduct our experiments on the benchmark dataset and evaluation framework OpenRCA provided by Xu et al. \citep{xu2025openrca} for assessing LLMs’ ability to identify the root cause of software failures. OpenRCA contains 3 datasets: \textit{Bank}, \textit{Market}, and \textit{Telecom}, which originate from the AIOps Challenge series AIOps (2018).
+
+$\textbf{\textit{Bank}}$: The \textit{Bank} dataset presents a fault-tolerant system. It comprises 14 pods, 6 services (five deployed across two pods each and one across four pods), and multiple nodes. The 14 pods serve as potential root-cause components, categorized into eight failures across five types (CPU, memory, disk, network, JVM). The dataset includes telemetry data (metrics, traces, logs), 136 failure records, and ten days of collected data. Specifically, one day of the data corresponds to a fault-free scenario.
+
+$\textbf{\textit{Market}}$: The fault-tolerant \textit{Market} system consists of 6 server nodes, 40 pods, and 10 services (each deployed across 4 pods). Its potential root cause components cover all nodes, pods, and services; service-level failures are defined when all hosting pods of a service fail. The system has 15 possible failure causes (CPU, memory, disk, network, process termination, etc.) and includes telemetry data of metrics, traces, and logs. The dataset has 148 failure records and two days of collected data.
+
+$\textbf{\textit{Telecom}}$: The \textit{Telecom} system is composed of 22 virtual machine operating systems, 8 pods, 13 database services, 12 Redis middleware services, as well as a suite of business services. Database and Redis middleware services are deployed directly onto the virtual machine operating systems, whereas business services run on pods that are hosted by these operating systems. The system’s potential root cause components encompass all virtual machine operating systems, pods, and database services, with five distinct failure causes grouped into three categories: CPU, network, and database failures. Telemetry data covers traces and metrics without logs. The dataset comprises 51 failure records and 15 days of collected data, with 4 days dedicated to fault-free observations.
+
+For performance comparison, we use RCA-agent (also from OpenRCA) as our baseline method in the following experiments. RCA-agent is a multi-agent system designed to bypass LLM context limits by executing code rather than processing raw telemetry. The framework features a controller that orchestrates the standard RCA workflow (anomaly detection → fault identification → root cause localization) and an executor that dynamically synthesizes and runs Python code to analyze multimodal data. Through an iterative ReAct \citep{DBLP:conf/iclr/YaoZYDSN023} loop, these agents collaborate to derive root causes, offering a scalable solution limited primarily by the error-handling capabilities of the model.
+
+To further situate ClusTopoRCA within the broader RCA landscape, we additionally compare against two classical graph-based RCA methods and two recent LLM-based multi-agent RCA systems in RQ6:
+
+\textbf{MicroCause} \citep{9213058} localizes root causes of performance issues by constructing a partial-correlation time-series (PCTS) causal graph over KPI time series with PCMCI and running a random walk from the service level indicator node.
+
+\textbf{CIRCA} \citep{10.1145/3534678.3539041} constructs a causal graph over KPI series with the PC algorithm and scores each node via regression-based hypothesis testing (RHT): a node is suspicious if its parents in the graph fail to explain its anomaly in the fault window.
+
+\textbf{mABC} \citep{zhang-etal-2024-mabc} is a multi-agent system in which LLM agents collaborate through blockchain-inspired voting over an agent workflow; its Data Detective and Dependency Explorer agents analyze per-endpoint per-minute request statistics and call topology derived from traces.
+
+\textbf{Flow-of-Action (FoA)} \citep{10.1145/3701716.3715225} is an SOP-enhanced multi-agent system that embeds Standard Operating Procedures into LLM reasoning via a thought--action-set--action--observation paradigm, with auxiliary agents for action proposal, observation denoising, and termination assessment.
+
+Since the classical and agentic baselines only produce a ranked list of root cause \emph{components}, they cannot answer the fault occurrence time or the fault reason required by most OpenRCA tasks. We therefore evaluate them on component localization with top-$k$ accuracy ($k\in\{1,3,5\}$) and MRR against the ground-truth component in record.csv, using the official candidate component inventory of each dataset as the answer space. Both classical methods require an alert time to anchor their analysis windows; following the evaluation protocol of RCAEval~\citep{10.1145/3701716.3715290} we provide the ground-truth fault timestamp (denoted CIRCA$_{gt}$ / MicroCause$_{gt}$), and we additionally report a detect variant in which the alert time is derived from the SLI series (CIRCA$_{det}$). mABC and FoA are re-implemented on the OpenRCA telemetry following their published designs, using GLM-4.5 as the backbone, and are given only the query window as input. All baseline implementations, adaptation details, and per-query outputs are publicly available in our repository.
+
+\subsection{Large Language Models}
+
+\begin{table}[h]
+\centering
+\caption{Checkpoint of each model}
+\label{tab:model_checkpoints}
+\footnotesize
+\begin{tabular}{cc}
+\toprule
+Name & Checkpoint \\
+\midrule
+GPT-4o & \texttt{gpt-4o-20240513} \\
+Gemini 2.5 Pro & \texttt{gemini-2.5-pro-preview-p} \\
+deepseek-r1-0528 & \texttt{deepseek-r1-250528} \\
+Qwen3-235b-a22b & \texttt{qwen3-235b-a22b-instruct-2507} \\
+GLM-4.7 & \texttt{GLM-4.7} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Given that LLM-based RCA tasks require handling lengthy contextual information, we curated a set of five LLM models with context windows of at least 128K tokens. The set of LLM models comprises two proprietary models (GPT-4o, Gemini 2.5 Pro) and three open-source counterparts (deepseek-r1-0528, Qwen3-235b-a22b, GLM-4.7). Table~\ref{tab:model_checkpoints} shows the checkpoints of the five models. Unless otherwise stated, results for the revised pipeline are reported on GPT-4o, Qwen3-235b-a22b, and GLM-4.7, the three backbones available for the full re-runs required by the revised method; the RQ3 ablation and the RQ4 \textit{min\_samples} analysis reuse the original runs, which predate the revised stages.
+
+\subsection{Metrics}
+
+In OpenRCA, each failure record across all datasets is standardized into a dialogue format designed for LLM-based RCA problem synthesis. The core of the dialogue involves specifying the dataset name and time range, with the ultimate goal of prompting the LLM to output the root cause. A root cause may consist of three elements: root cause occurrence time, root cause reason (fault type), and root cause component. The number of elements in a root cause can be one, two, or three. Accordingly, there are seven task categories in total: 3 single-element failure tasks, 3 dual-element failure tasks, and 1 triple-element failure task. The difficulty levels of RCA are defined as follows: \textbf{Easy} (single-element root cause), \textbf{Mid} (dual-element root cause), and \textbf{Hard} (triple-element root cause). 
+
+\textbf{Absolutely Correct} denotes the percentage of queries that are fully resolved. \textbf{Partial Correct} represents the percentage of queries in which at least one requisite element is correctly identified, excluding those that are absolutely correct. For \textbf{Easy} tasks, Partial Correct specifically refers to cases where RCA targets the failure time, and the failure moment identified by the method falls in proximity to the ground truth. \textbf{Total} is the sum of Absolutely Correct and Partial Correct results. We calculate the percentage of completed tasks in each of the three difficulty categories to serve as a metric for comparing RCA capabilities.
+
+\subsection{Implementation}
+
+We employ OmniTransfer \citep{10.1145/3702984} for multivariate time series anomaly detection to derive anomaly information for multiple entities and features within the target time domain. We implement ClusTopoRCA in Python, using CAMEL \citep{li2023camel} for tool agent execution. We have released the ClusTopoRCA implementation publicly\footnote{https://github.com/grampus-whcz/ClusTopoRCA} to facilitate its replication and extension by the community. The experiments were conducted on an Ubuntu 22.04 server with an AMD EPYC 7402 24-Core CPU, 60GB RAM, and an NVIDIA GeForce RTX 4090 GPU. 
+
+
+\section{EVALUATION RESULTS}
+\label{evaluation}
+
+\subsection{RQ1: Effectiveness}
+
+\begin{table*}[htbp]
+\centering
+\caption{Top-1 accuracy of the revised ClusTopoRCA versus RCA-agent under the fair single-answer protocol (\%). In the revised method, the root-cause component is decided by the causal-consistency scorer and is therefore model-independent (component hit@1: Bank 44.85, Telecom 27.45, Market-1 5.71, Market-2 21.79); the occurrence time is anchored deterministically to the component's first anomaly, and the LLM grounds the fault reason. ``Ours'' reports Correct/Partial/Total; RCA-agent reports the Total of its original single-answer runs. Positive $\Delta$ favors ClusTopoRCA.}
+\label{tab:dataset_accuracy_comparison_separated}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l ccc ccc ccc}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{3}{c}{Bank} & \multicolumn{3}{c}{Telecom} & \multicolumn{3}{c}{Market (cb-1 + cb-2)} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+ & Ours (C/P/T) & RCA-agent & $\Delta$ & Ours (C/P/T) & RCA-agent & $\Delta$ & Ours (C/P/T) & RCA-agent & $\Delta$ \\
+\midrule
+GPT-4o & 21.32/15.44/36.76 & 18.38 & +18.38 & 17.65/25.49/43.14 & 11.76 & +31.38 & 2.70/12.84/15.54 & 20.27 & -4.73 \\
+Qwen3-235b & 21.32/14.71/36.03 & 27.93 & +8.10 & 19.61/27.45/47.06 & 19.60 & +27.46 & 3.38/12.84/16.22 & 15.54 & +0.68 \\
+GLM-4.7 & 21.32/15.44/36.76 & 26.46 & +10.30 & 15.69/25.49/41.18 & 33.34 & +7.84 & 2.70/14.19/16.89 & 29.06 & -12.17 \\
+\midrule
+Average & 21.32/15.20/36.52 & 24.26 & +12.26 & 17.65/26.14/43.79 & 21.57 & +22.22 & 2.93/13.29/16.22 & 21.62 & -5.40 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Table~\ref{tab:dataset_accuracy_comparison_separated} reports the top-1 comparison under the fair single-answer protocol: both methods produce exactly one root-cause answer per query. Two findings stand out. First, the revised ClusTopoRCA beats RCA-agent on two of the three datasets by clear margins: $+12.26$ points on \textit{Bank} and $+22.22$ points on \textit{Telecom} on average over the three models, with Qwen3-235b reaching 47.06\% Total on \textit{Telecom}. Second, the root-cause component is now model-independent by construction (it is decided by the causal-consistency scorer) and the occurrence time is anchored deterministically, so the residual differences across LLMs come only from the fault-reason element that the LLM grounds. \textit{Market} remains the hardest dataset: its missing fault-free telemetry degrades the upstream anomaly detection and starves the scorer's candidate pool (analyzed in Section~\ref{sec:rq_baselines} and the threats to validity), and there the scorer-decided component hits only 5.71--21.79\% of queries.
+
+Compared with the original ClusTopoRCA, whose component was left to the LLM's own selection, constraining the component to the scorer's causal-consistency selection and anchoring the occurrence time deterministically raises the top-1 Total on \textit{Bank} from 12.65\% to 36.76\% and on \textit{Telecom} from 21.57\% to 41.18\% (GLM-4.7), moving the method from trailing RCA-agent to surpassing it on both datasets. This change defines the division of labor that the rest of this section quantifies: the scorer localizes, a deterministic rule anchors the time, and the LLM semantically grounds the fault reason.
+
+On the \textit{Market} dataset, ClusTopoRCA's fully correct rate stays below 4\% on all three backbones, and its Total (15.54\%--16.89\%) trails RCA-agent on two of the three backbones. The root cause is a lack of fault-free data in the \textit{Market} dataset, as our experiments reveal. OmniTransfer, which ClusTopoRCA relies on, is a deep learning model trained on historical normal time-series data. It performs anomaly detection after fine-tuning and is dependent on the quality of fault-free data. Due to the absence of such data in the \textit{Market} dataset, we have to use time-domain data from adjacent dates (which may contain faults) to simulate normal data. The absence of normal data leads to an extremely high rate of entity attribute anomalies, even exceeding the LLM input limit. Therefore, in practice, we must discard entities with relatively few abnormal attributes in the time domain, which is also the direct cause of false negatives. With the candidate pool starved in this way, the scorer's top-1 component is correct on only 5.71\%--21.79\% of \textit{Market} queries, and no downstream stage can recover a true root cause that never entered the candidate set. RCA-agent is less affected by this data gap because it explores the raw telemetry directly with synthesized code instead of relying on a fault-free-trained detector.
+
+These results also reveal that RCA capabilities differ among models. Specifically, LLMs with strong coding proficiency (e.g., GLM-4.7, Gemini 2.5 Pro) or LLMs with robust all-around capabilities (e.g., GPT-4o, deepseek-r1-0528) exhibit better RCA performance when coding is used to generate data processing scripts automatically, as in RCA-agent. While RCA-agent achieves better results in microservice environments with scarce historical normal data, our analysis in Section~\ref{discussion_cost_analysis} reveals that it incurs a token cost severalfold higher than that of ClusTopoRCA. Consequently, our proposed method offers a more balanced trade-off between RCA capability and token consumption.
+
+Across models, ClusTopoRCA's accuracy converges to a comparable level on the same dataset, because the component and the occurrence time no longer depend on the LLM. The approach therefore reduces the disparities in root-cause reasoning and coding ability among LLMs, yielding improvements that are consistent across backbones.
+
+\textbf{Reproducibility.} As a control, re-running the original pipeline configuration with today's GLM-4.7 on a 20-query \textit{Bank} subset reproduced the original per-query scores exactly on 19 of 20 queries, confirming that the evaluation environment is stable and that the improvement in Table~\ref{tab:dataset_accuracy_comparison_separated} is attributable to the method change rather than to model or environment drift.
+
+\begin{tcolorbox}[myshadowbox]
+\textbf{Answer to RQ1:} Under the fair single-answer (top-1) protocol, the revised ClusTopoRCA, in which the root-cause component is decided by the causal-consistency scorer, the occurrence time is deterministically anchored to the component's first anomaly, and the fault reason is grounded by the LLM, surpasses RCA-agent on \textit{Bank} and \textit{Telecom} by $+12.26$ and $+22.22$ points on average, respectively. The component and the occurrence time are model-independent by construction, so LLM choice affects only the fault-reason element. \textit{Market} remains the weak spot: its missing fault-free telemetry starves the scorer's candidate pool and caps every method's accuracy there.
+\end{tcolorbox}
+
+\subsection{RQ2: The Ability to Handle Complex RCA Problems}
+
+\begin{table*}[h]
+\centering
+\caption{Top-1 accuracy by task difficulty (Easy = 1 element, Mid = 2, Hard = 3) on the \textit{Bank} dataset under the fair single-answer protocol. Values are Correct/Partial (\%). The revised ClusTopoRCA beats or ties RCA-agent on Total at every difficulty level on every backbone, and is the only method that absolutely solves any three-element Hard task.}
+\label{tab:handle_complex_RCA}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l l cc cc cc}
+\toprule
+\multirow{2}{*}{\textbf{Model}} & \multirow{2}{*}{\textbf{Method}} & \multicolumn{2}{c}{\textbf{Easy}} & \multicolumn{2}{c}{\textbf{Mid}} & \multicolumn{2}{c}{\textbf{Hard}} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+ & & Correct & Partial & Correct & Partial & Correct & Partial \\
+\midrule
+\multirow{2}{*}{GPT-4o} & ClusTopoRCA & 27.42 & 0.00 & 15.79 & 31.58 & 17.65 & 17.65 \\
+ & RCA-agent & 9.67 & 1.61 & 5.26 & 19.29 & 0.00 & 23.53 \\
+\addlinespace
+\multirow{2}{*}{Qwen3-235b} & ClusTopoRCA & 27.42 & 0.00 & 15.79 & 29.82 & 17.65 & 17.65 \\
+ & RCA-agent & 14.51 & 4.83 & 5.26 & 29.82 & 0.00 & 35.29 \\
+\addlinespace
+\multirow{2}{*}{GLM-4.7} & ClusTopoRCA & 29.03 & 0.00 & 15.79 & 29.82 & 11.76 & 23.53 \\
+ & RCA-agent & 16.12 & 3.22 & 5.26 & 26.31 & 0.00 & 35.29 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+The results in Table~\ref{tab:handle_complex_RCA} for the \textit{Bank} dataset reveal distinct performance patterns between ClusTopoRCA and RCA-agent across task difficulties and model backbones. On single-element Easy tasks, ClusTopoRCA consistently achieves higher absolutely solved ({\footnotesize \textsc{Correct}}) accuracy than RCA-agent on every backbone: 27.42\%--29.03\% versus 9.67\%--16.12\%, a margin of 11--19 points. Partial ({\footnotesize \textsc{Partial}}) accuracy is near zero for both methods, which is expected: with a single target element there is almost no room for partial credit (on Easy tasks it arises only for occurrence-time queries answered within the tolerance window, where RCA-agent picks up its 1.61\%--4.83\%).
+
+For two-element Mid tasks, ClusTopoRCA triples the absolute solved rate of RCA-agent on all three backbones (15.79\% vs.\ 5.26\%) and also leads or ties in partial accuracy (29.82\%--31.58\% vs.\ 19.29\%--29.82\%). The component element dominates these tasks, and the causal-consistency scorer's localization (component hit@1 of 44.85\% on \textit{Bank}) is more precise than RCA-agent's free-form code-driven search. The identical {\footnotesize \textsc{Correct}} rate of ClusTopoRCA across backbones (15.79\% everywhere) directly reflects the model independence of the component decision and the deterministic time anchor; the residual variation is confined to the fault-reason element grounded by the LLM.
+
+On three-element Hard tasks, ClusTopoRCA is the only method that absolutely solves any query: it reaches 11.76\%--17.65\% {\footnotesize \textsc{Correct}} where RCA-agent scores zero on every backbone. This is a direct consequence of the deterministic time anchor: queries whose component and reason are already correct are converted from partial to full solutions once the occurrence time lands inside the 60-second criterion. RCA-agent retains higher {\footnotesize \textsc{Partial}} on Hard under Qwen3-235b and GLM-4.7 (35.29\% vs.\ 17.65\%--23.53\%), because its free-form exploration more often recovers a subset of the three elements without completing all of them; on Total the two methods tie under these two backbones (35.29\%) and ClusTopoRCA leads under GPT-4o (35.29\% vs.\ 23.53\%).
+
+An additional noteworthy finding concerns how the two accuracy notions evolve with difficulty. From Easy to Mid tasks the {\footnotesize \textsc{Correct}} rate drops, because more elements must be identified correctly at the same time, while the {\footnotesize \textsc{Partial}} rate rises, since multi-element tasks offer more chances to match at least part of the target. On Hard tasks the pattern turns: ClusTopoRCA's {\footnotesize \textsc{Partial}} falls (17.65\%--23.53\%, from 29.82\%--31.58\% on Mid) precisely because the deterministic time anchor converts a substantial share of would-be partial answers into fully correct ones. Every Hard task includes the occurrence-time element, so the anchor matters most exactly where the task is hardest. The decline in {\footnotesize \textsc{Correct}} therefore does not simply indicate failure, and the movement between the two notions reflects how each method's design interacts with the joint-exactness requirement.
+
+Overall, ClusTopoRCA beats or ties RCA-agent on Total at every difficulty level on every backbone, with the largest margins on Easy and Mid tasks where the component element dominates the score, and it is the only method that absolutely solves any three-element Hard task. These results validate the efficacy of the measured division of labor: the scorer localizes, the deterministic anchor dates the fault, and the LLM types it.
+
+\begin{tcolorbox}[myshadowbox]
+\textbf{Answer to RQ2:}
+Under the fair top-1 protocol, ClusTopoRCA outperforms or matches RCA-agent on Total at all three difficulty levels on the \textit{Bank} dataset, with the clearest gains where the component element dominates: $+11$--$19$ points {\footnotesize \textsc{Correct}} on Easy tasks and triple the {\footnotesize \textsc{Correct}} rate on Mid tasks. On three-element Hard tasks, ClusTopoRCA is the only method with nonzero absolutely solved accuracy (11.76\%--17.65\% vs.\ 0.00\%), which it owes to the deterministic time anchor converting partial answers into complete ones.
+\end{tcolorbox}
+
+\subsection{RQ3: Ablation}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{0.ablation_ClusTopo.pdf}
+\caption{Ablation study results of ClusTopoRCA. $ClusTopoRCA_{w/o~topo}$ denotes the model variant without topological RCA. $ClusTopoRCA_{w/o~clustering}$ denotes the model variant without the clustering module, wherein RCA is performed directly over the entire failure query time domain as a single holistic unit. We evaluate under three task complexity levels (Easy, Mid, Hard) with two LLM backbones: deepseek-r1-0528 and Gemini 2.5 Pro.}
+\label{fig:ablation}
+\end{figure*}
+
+As shown in Fig.~\ref{fig:ablation}, to verify that each stage of ClusTopoRCA's three-stage division of labor (temporal clustering for fault-event isolation, topological scoring for quantitative localization, and LLM synthesis for semantic interpretation) is irreplaceable, we perform a comprehensive ablation study over four settings: the full ClusTopoRCA, the two ablated variants $ClusTopoRCA_{w/o~topo}$ and $ClusTopoRCA_{w/o~clustering}$, and RCA-agent. Note that $ClusTopoRCA_{w/o~topo}$ simultaneously serves as an \emph{LLM-only} variant: without the topological ranking, the LLM receives the clustered anomalies directly and must navigate the candidate space on its own, so this variant quantifies what the LLM can achieve without quantitative pre-localization. The complementary question, namely what the scorer achieves without the LLM, is answered by the w/o-LLM variant in Section~\ref{sec:rq_llm_contribution}. All variants are evaluated on Easy, Mid, and Hard task levels, using two representative LLM backbones (deepseek-r1-0528 and Gemini 2.5 Pro).
+
+Across all task complexities and LLM backbones, the full ClusTopoRCA model consistently achieves the best performance. For deepseek-r1-0528: on Easy tasks, the full model scores 0.32, higher than $ClusTopoRCA_{w/o~topo}$ (0.30) and $ClusTopoRCA_{w/o~clustering}$ (0.13); on Mid tasks, the full model reaches 0.51, outperforming the ablated versions (0.44 and 0.26); on Hard tasks, the full model obtains 0.65, which is much higher than $ClusTopoRCA_{w/o~topo}$ (0.53) and $ClusTopoRCA_{w/o~clustering}$ (0.35). For Gemini 2.5 Pro: on Easy tasks, the full model achieves 0.35, while the ablated variants obtain 0.32 and 0.13 respectively; on Mid tasks, the full model scores 0.53, surpassing $ClusTopoRCA_{w/o~topo}$ (0.51) and $ClusTopoRCA_{w/o~clustering}$ (0.19); on Hard tasks, the full model still maintains the optimal performance (0.71), clearly exceeding $ClusTopoRCA_{w/o~clustering}$ (0.35) and RCA-agent (0.47).
+
+Both the clustering module and topological RCA are necessary for RCA accuracy. Removing the clustering module leads to the largest performance degradation under all settings, which indicates that clustering can effectively aggregate abnormal entities and filter out irrelevant noise. Removing topological RCA also causes observable performance drops, proving that topological reasoning enhances causal inference ability. The performance gap between the full model and the ablated variants grows as tasks become harder, which illustrates that the combination of clustering and topological RCA plays a more critical role in complex fault scenarios.
+
+\begin{tcolorbox}[myshadowbox]
+\textbf{Answer to RQ3:} Each stage of ClusTopoRCA's division of labor is irreplaceable. Removing temporal clustering causes the most severe degradation (the LLM is flooded with unpartitioned noise), while removing topological scoring, which leaves the LLM to navigate clustered anomalies by itself, also leads to clear accuracy drops, showing that the LLM alone cannot substitute for quantitative pre-localization. The advantages of both stages become more significant as task complexity increases, and Section~\ref{sec:rq_llm_contribution} completes the picture by quantifying the complementary contribution of the LLM stage itself.
+\end{tcolorbox}
+
+\subsection{RQ4: Hyperparameter Analysis}
+\label{sec:hyperparameter_analysis}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{0.hyperparameter.pdf}
+\caption{Impact of DBSCAN min\_samples on {\footnotesize \textsc{Correct}}/{\footnotesize \textsc{Partial}}/{\footnotesize \textsc{Total}} RCA performance by task difficulty with GLM-4.7 on the \textit{Bank} dataset. {\footnotesize \textsc{Correct}} denotes full root cause resolution, {\footnotesize \textsc{Partial}} denotes partial root cause identification, and {\footnotesize \textsc{Total}} aggregates both valid outcomes.}
+\label{fig:hyperparameter}
+\end{figure*}
+
+The experiment in Fig.~\ref{fig:hyperparameter} examines how DBSCAN’s \textit{min\_samples} hyperparameter affects ClusTopoRCA’s RCA performance with GLM-4.7 across three task difficulty levels on the \textit{Bank} dataset. 
+
+For Easy tasks, ClusTopoRCA’s performance is nearly unchanged across all tested \textit{min\_samples} values. The {\footnotesize \textsc{Correct}} rate stabilizes at 0.3–0.4, {\footnotesize \textsc{Partial}} rate stays near zero, and {\footnotesize \textsc{Total}} rate holds at 0.4–0.5. For low-complexity RCA problems, ClusTopoRCA reliably resolves root causes without adjusting the clustering density threshold; the parameter does not affect its diagnostic ability.
+
+For Mid tasks, \textit{min\_samples} has a moderate impact. The {\footnotesize \textsc{Correct}} rate remains low (0.1–0.2), which reflects the challenge of complete root cause identification for mid-complexity tasks, not a limitation of ClusTopoRCA. The {\footnotesize \textsc{Partial}} and {\footnotesize \textsc{Total}} rates hover between 0.4 and 0.6, peaking at \textit{min\_samples=4}. Tuning \textit{min\_samples} refines clustering to capture useful partial root cause information, with performance stabilizing at a threshold of 4.
+
+For Hard tasks, \textit{min\_samples} has a pronounced, non-linear impact. The {\footnotesize \textsc{Correct}} rate stays near zero across all settings, consistent with the inherent difficulty of completing all three elements in the original pipeline. Importantly, {\footnotesize \textsc{Partial}} and {\footnotesize \textsc{Total}} rates remain high (0.6–0.7), showing ClusTopoRCA’s strong ability to capture meaningful root cause information for difficult tasks. These rates dip lowest at \textit{min\_samples=3} but stabilize at high levels for values 4–6. Overly lax thresholds (e.g., \textit{min\_samples=3}) hinder partial root cause identification, while thresholds of 4–6 ensure robust performance. No further improvement occurs when \textit{min\_samples} exceeds 4.
+
+Across all difficulty levels, sensitivity to \textit{min\_samples} increases with task complexity: negligible for Easy, moderate for Mid, and strongly non-linear for Hard tasks. Optimizing \textit{min\_samples} therefore mainly stabilizes performance on the hardest tasks rather than universally raising resolution rates.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity of the DBSCAN neighborhood radius \texttt{eps\_seconds} (component hit@1 / MRR on the scorer output). The default 60\,s is the empirical optimum on three of the four datasets.}
+\label{tab:eps_sweep}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l c c c c c}
+\toprule
+Dataset & 15s & 30s & \textbf{60s} & 120s & 300s \\
+\midrule
+Bank & 0.059/0.244 & 0.059/0.246 & \textbf{0.096/0.269} & 0.074/0.241 & 0.088/0.217 \\
+Telecom & 0.059/0.188 & 0.059/0.188 & \textbf{0.216/0.311} & 0.177/0.285 & 0.157/0.251 \\
+Market-1 & 0.029/0.041 & 0.029/0.041 & 0.000/0.016 & 0.000/0.008 & 0.000/0.016 \\
+Market-2 & 0.026/0.099 & 0.026/0.099 & \textbf{0.128/0.166} & 0.090/0.136 & 0.051/0.077 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity of the analysis-window length $num$ (minutes; component hit@1 / MRR on the scorer output). Performance is stable within $num\in[3,10]$.}
+\label{tab:num_sweep}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l c c c c}
+\toprule
+Dataset & 1 min & 3 min & \textbf{5 min} & 10 min \\
+\midrule
+Bank & 0.110/0.256 & 0.088/0.258 & 0.088/0.269 & 0.088/0.274 \\
+Telecom & 0.137/0.259 & 0.157/0.270 & \textbf{0.216/0.311} & \textbf{0.216}/0.314 \\
+Market-1 & 0.014/0.033 & 0.000/0.021 & 0.000/0.016 & 0.014/0.027 \\
+Market-2 & 0.064/0.118 & 0.103/0.143 & \textbf{0.128/0.166} & 0.064/0.136 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical validation of the temporal-clustering assumption: distribution of consecutive anomaly gaps within fault windows and the fraction of anomalies discarded as DBSCAN noise at \texttt{eps\_seconds}${=}$60.}
+\label{tab:gap_stats}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l c c c}
+\toprule
+Dataset & gap $\leq$ 60s (records) & gap $\leq$ 60s (distinct minutes) & noise discarded \\
+\midrule
+Bank & 99.5\% & 89.5\% & 0.2\% \\
+Telecom & 98.1\% & 77.7\% & 3.5\% \\
+Market-1 & 87.2\% & 77.9\% & 14.4\% \\
+Market-2 & 88.7\% & 80.3\% & 14.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Temporal clustering parameters.} We validate the two governing parameters of the temporal clustering stage. Table~\ref{tab:eps_sweep} sweeps \texttt{eps\_seconds}: 60\,s is the empirical optimum of both hit@1 and MRR on \textit{Bank}, \textit{Telecom}, and \textit{Market-2}; smaller radii shatter same-fault bursts into competing clusters (hit@1 drops by 4--16 percentage points), while larger radii merge in irrelevant anomalies. Table~\ref{tab:gap_stats} shows why: 87--99\% of consecutive anomalies within a fault window arrive within 60\,s of each other (78--90\% when measured on distinct minutes), so the 60\,s radius covers the overwhelming majority of same-fault gaps, and only 0.2--3.5\% of anomalies on \textit{Bank}/\textit{Telecom} (14\% on \textit{Market}, whose anomaly prefilter yields sparser records) are discarded as noise. The bounded-time-window assumption behind temporal clustering therefore holds empirically on all three systems, and the default radius is a data-grounded choice rather than an arbitrary one. We note that the sensitivity is a peak rather than a plateau: deviating by one grid step costs 2--16 points of hit@1. We disclose this as a calibration requirement in the threats to validity. Table~\ref{tab:num_sweep} sweeps the analysis-window length: performance is stable for $num\in[3,10]$ on all datasets, supporting the default $num{=}5$; only an aggressively short 1-minute window degrades \textit{Telecom} and \textit{Market-2}, where too few anomalies fall into the window for the anomaly-count dimension to be informative.
+
+\begin{table*}[htbp]
+\centering
+\caption{Sensitivity of the fusion weight $W_{\text{causal}}$ (hit@1 / hit@5 of component localization on the scorer output). $W_{\text{causal}}{=}0$ degenerates to the heuristic-only scorer; $W_{\text{causal}}{=}1$ uses the causal-consistency evidence alone.}
+\label{tab:wcausal_sweep}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l cc cc cc cc}
+\toprule
+$W_{\text{causal}}$ & \multicolumn{2}{c}{Bank} & \multicolumn{2}{c}{Telecom} & \multicolumn{2}{c}{Market-1} & \multicolumn{2}{c}{Market-2} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & hit@1 & hit@5 & hit@1 & hit@5 & hit@1 & hit@5 & hit@1 & hit@5 \\
+\midrule
+0.0 & 0.096 & 0.485 & 0.275 & 0.471 & 0.000 & 0.100 & 0.064 & 0.256 \\
+0.1 & 0.140 & 0.603 & 0.294 & 0.510 & 0.014 & 0.386 & 0.064 & 0.526 \\
+0.2 & 0.228 & 0.640 & 0.294 & 0.510 & 0.014 & 0.386 & 0.077 & 0.526 \\
+0.3 & 0.316 & 0.676 & 0.275 & 0.510 & 0.014 & 0.386 & 0.154 & 0.526 \\
+0.4 & 0.368 & 0.706 & 0.255 & 0.510 & 0.014 & 0.414 & 0.154 & 0.539 \\
+0.5 & 0.375 & 0.750 & 0.275 & 0.549 & 0.029 & 0.457 & 0.154 & 0.590 \\
+0.7 & 0.478 & 0.750 & 0.294 & 0.549 & 0.057 & 0.471 & 0.192 & 0.603 \\
+1.0 & \textbf{0.522} & \textbf{0.750} & 0.275 & \textbf{0.588} & \textbf{0.329} & 0.486 & \textbf{0.410} & \textbf{0.615} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Fusion weight sensitivity.} Table~\ref{tab:wcausal_sweep} sweeps $W_{\text{causal}}$, the weight of the causal-consistency dimension in Eq.~\ref{eq4}, on the scorer output. Two observations stand out. First, component localization improves monotonically with the weight of the causal evidence on \textit{Bank}, \textit{Market-1}, and \textit{Market-2}, and peaks at $W_{\text{causal}}{=}1$ (macro-averaged hit@1 rises from 0.109 to 0.384), confirming that the learned causal-consistency signal is the dominant localization evidence. Second, \textit{Telecom} behaves differently: fused configurations ($W_{\text{causal}}\in\{0.1,0.2,0.7\}$) reach 0.294, exceeding both the heuristic-only scorer (0.275) and the causal-only scorer (0.275), showing that the structural topology prior contributes independently to database-type failures, whose root causes are better discriminated by their position in the dependency graph than by residual analysis. We adopt $W_{\text{causal}}{=}0.7$ as the default fused configuration, which preserves both evidence types, and report the full sweep for transparency. These results also confirm that the fusion is never harmful: every $W_{\text{causal}}{>}0$ configuration is at least as good as the heuristic-only scorer on every dataset in terms of MRR.
+
+\textbf{Topological-direction validation.} We validated the direction of the in-degree term against ground truth. Across \textit{Bank} and \textit{Telecom}, ground-truth root causes sit at high in-degree positions: the median ground-truth component ranks at the 0.83 (\textit{Bank}) and 0.91 (\textit{Telecom}) percentile of the candidate pool by in-degree, i.e., true root causes are predominantly the most-depended-upon entities rather than upstream ones. Reversing the in-degree term accordingly (preferring high in-degree) changes hit@1 by at most 3 points on every dataset (Bank $+3.0$pp, Telecom $\pm0$, Markets $\leq1.3$pp), confirming that the term's direction is not a performance-critical choice. The scorer implementation matches the original scripts (in-degree reversed on \textit{Bank}/\textit{Market}, not reversed on \textit{Telecom}); we report the direction explicitly for reproducibility.
+
+\textbf{Detector-swap robustness.} ClusTopoRCA depends on the upstream anomaly detector (OmniTransfer). To quantify this dependence, we replaced only the learned metric-side detection with a simple rule-based detector (per-attribute robust z-score, $|z|\geq5$ against a 30-minute pre-window baseline; trace/log detection in the pipeline is already rule-based) and re-ran the scorer end-to-end. Component localization did not collapse on any dataset: hit@1 changed from 0.096/0.216/0.000/0.128 to 0.118/0.078/0.043/0.039 on \textit{Bank}/\textit{Telecom}/\textit{Market-1}/\textit{Market-2} (simple detector better on \textit{Bank} and \textit{Market-1}, weaker on \textit{Telecom} and \textit{Market-2}). The framework is therefore robust to the detector choice in the sense that the downstream clustering and scoring stages degrade gracefully rather than fail, while a stronger detector measurably helps on datasets with weaker telemetry separation (e.g., \textit{Telecom}). We disclose the residual detector dependence as a limitation in the threats to validity.
+
+\begin{tcolorbox}[myshadowbox]
+\textbf{Answer to RQ4:} DBSCAN’s \textit{min\_samples} has a negligible impact on Easy RCA tasks, a moderate stabilizing effect on Mid tasks, and a critical non-linear effect on Hard tasks, with values 4–6 enabling stable performance. The neighborhood radius of 60\,s is the empirical optimum on three of four datasets and is grounded in data: 87--99\% of same-fault anomaly gaps fall within 60\,s. The analysis-window length is robust within $num\in[3,10]$. For the scoring model, the causal-consistency dimension is the dominant localization signal, and the fused scorer is robust to the exact choice of $W_{\text{causal}}$ in the sense that any positive weight improves over the purely heuristic scorer. The in-degree direction is likewise non-critical: reversing it changes hit@1 by at most 3 points.
+\end{tcolorbox}
+
+\subsection{RQ5: The Contribution of the LLM Stage}
+\label{sec:rq_llm_contribution}
+
+A central question for an LLM-augmented pipeline is whether the LLM stage improves diagnostic accuracy or merely reformats the quantitative results. We answer it with two analyses: (1) a \textbf{w/o-LLM variant} in which the causal-consistency scorer's output is directly mapped to an RCA answer (the top-1 entity as the component, a rule-mapped fault type from the entity's dominant anomaly attributes, and the entity's first anomaly time) without any LLM involvement; and (2) an \textbf{element-wise decomposition} of every prediction into the three RCA elements (occurrence time, component, reason), each scored against the ground truth (time: within 60\,s; component/reason: exact match), comparing the rule-based mapping, the LLM synthesis (range across the three backbones), and the full pipeline that reserves each element for the stronger stage.
+
+\begin{table}[htbp]
+\centering
+\caption{Official seven-task Total score (\%): the rule-based w/o-LLM variant versus the full ClusTopoRCA pipeline (range across three LLM backbones). Both share the same scorer-decided component and the same deterministic time anchor; they differ only in whether the fault reason is rule-mapped or LLM-inferred. The LLM gain is positive on every dataset.}
+\label{tab:wo_llm}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l c c c}
+\toprule
+Dataset & w/o LLM & Full pipeline & LLM gain \\
+\midrule
+Bank & 34.56 & 36.03--36.76 & $+$1.47--2.20 \\
+Telecom & 35.29 & 41.18--47.06 & $+$5.89--11.77 \\
+Market-1 & 7.14 & 11.43--14.29 & $+$4.29--7.15 \\
+Market-2 & 14.10 & 19.23--20.51 & $+$5.13--6.41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Element-wise accuracy, measured over the queries whose task requires each element. \emph{Rule} maps the scorer output deterministically (component $=$ top-1, time $=$ its first anomaly, reason $=$ dominant anomaly attribute); \emph{LLM} lets the synthesis stage produce the time and the reason freely (range across three backbones). The component column is identical for both by construction. The full pipeline keeps the stronger producer of each element (bold).}
+\label{tab:element_decomp}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l c c c}
+\toprule
+Dataset & Time (rule / LLM) & Component (scorer) & Reason (rule / LLM) \\
+\midrule
+Bank & \textbf{0.167} / 0.000 & 0.423 & 0.256 / \textbf{0.295--0.308} \\
+Telecom & \textbf{0.097} / 0.000 & 0.304 & 0.273 / \textbf{0.455--0.545} \\
+Market-1 & 0.000 / 0.000 & 0.073 & 0.050 / \textbf{0.125--0.175} \\
+Market-2 & 0.000 / 0.000 & 0.244 & 0.021 / \textbf{0.104--0.125} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:element_decomp} localizes precisely what each stage is good at. The component element is model-independent by construction: it is decided by the causal-consistency scorer, and the w/o-LLM variant and the full pipeline obtain identical component accuracy. The occurrence-time element is the hardest under the 60-second criterion, and here the measurement is unambiguous: free-form LLM time grounding never lands inside the tolerance window on any dataset or backbone (accuracy 0.000), while the deterministic first-anomaly anchor does (0.167 on \textit{Bank}, 0.097 on \textit{Telecom}). The reason element shows the opposite asymmetry: the LLM's semantic fault typing surpasses the rule mapping on every dataset, most clearly on \textit{Telecom} (0.455--0.545 vs.\ 0.273) and \textit{Market-2} (0.104--0.125 vs.\ 0.021). On \textit{Telecom} it even exceeds the component accuracy (0.304), indicating that the LLM's fault typing is an independent capability rather than a paraphrase of the component ranking. Classical methods such as MicroCause and CIRCA structurally cannot produce the time and reason elements at all.
+
+This decomposition is what fixes the division of labor reported in the rest of the paper: the scorer localizes, a deterministic rule dates the fault, and the LLM types it semantically. Table~\ref{tab:wo_llm} shows the net effect on OpenRCA's official seven-task metric. Replacing only the rule-mapped reason with the LLM-inferred one, with the component and the time anchor held fixed, improves the Total score on every dataset and every backbone, from $+$1.47--2.20 points on \textit{Bank} (whose sharp-onset resource faults leave little semantic ambiguity) to $+$5.89--11.77 points on \textit{Telecom} (whose database faults require precisely the semantic discrimination the LLM provides). The LLM stage therefore neither re-ranks nor merely reformats the quantitative result: it contributes exactly one element, measurably, and never degrades the rest.
+
+One may ask whether the LLM should instead be given \emph{more} freedom, for example to re-rank the scorer's candidates or to verify them against raw evidence. Our diagnostics consistently answer in the negative. When the original pipeline let the LLM select the component from the scorer's candidate list on its own, its choice coincided with the scorer's top-1 in barely half of the queries, and the fair top-1 Total on \textit{Bank} fell to 12.65\% (discussed in RQ1), well below simply taking the scorer's top-1. A verification variant in which the LLM re-examined the scorer's top-3 candidates against their evidence did not recover the gap either (30-query \textit{Bank} subset, GLM-4.7): a plain verification prompt merely matched the scorer's own top-1 (13.3\% component hit), and enriching the prompt with KPI evidence degraded it further (6.7\%). Together with the zero time-grounding accuracy in Table~\ref{tab:element_decomp}, these results indicate that for this task, LLM freedom is a liability rather than an asset: the model is most valuable precisely where its output is constrained to a vocabulary and anchored to evidence.
+
+\begin{tcolorbox}[myshadowbox]
+\textbf{Answer to RQ5:} The LLM stage's contribution is real but specific. On the component element, it neither improves nor degrades the scorer's accuracy (identical by construction). On the occurrence-time element, free-form LLM grounding fails outright (0.000 under the 60-second criterion), so the pipeline assigns that element to a deterministic first-anomaly anchor. On the fault-reason element, the LLM clearly surpasses rule-based typing on every dataset (up to 0.545 vs.\ 0.273 on \textit{Telecom}), and this single element raises the official seven-task Total by $+$1.5 to $+$11.8 points per dataset, never degrading it. The two stages are complementary rather than redundant: the scorer localizes, a rule dates the fault, and the LLM semantically types and explains it.
+\end{tcolorbox}
+
+\subsection{RQ6: Comparison with Classical and LLM-based RCA Baselines}
+\label{sec:rq_baselines}
+
+\begin{table*}
+\centering
+\caption{Component localization accuracy (hit@1 / hit@3) of ClusTopoRCA and four baselines on the official candidate inventory of each dataset. CIRCA and MicroCause require an alert timestamp: subscript $gt$ receives the ground-truth fault time (RCAEval protocol), while $det$ derives it from the SLI series. The classical baselines output only the component element, so they are evaluated on component localization only. \emph{Heuristic} is ClusTopoRCA's base scorer without the causal-consistency dimension; the full-pipeline row is the causal-fused scorer whose top-1 is the pipeline's final component answer, so its component accuracy is model-independent (the LLM stage does not re-rank it).}
+\label{tab:baseline_comparison}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l cc cc cc cc}
+\toprule
+Method & \multicolumn{2}{c}{Bank} & \multicolumn{2}{c}{Telecom} & \multicolumn{2}{c}{Market-1} & \multicolumn{2}{c}{Market-2} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & hit@1 & hit@3 & hit@1 & hit@3 & hit@1 & hit@3 & hit@1 & hit@3 \\
+\midrule
+MicroCause$_{gt}$ & 0.037 & 0.257 & 0.020 & 0.059 & 0.014 & 0.029 & 0.026 & 0.038 \\
+CIRCA$_{gt}$ & \textbf{0.463} & \textbf{0.662} & 0.176 & 0.412 & \textbf{0.329} & \textbf{0.486} & \textbf{0.462} & \textbf{0.564} \\
+CIRCA$_{det}$ & 0.243 & 0.434 & 0.157 & 0.294 & 0.114 & 0.257 & 0.179 & 0.282 \\
+mABC & 0.088 & 0.088 & 0.000 & 0.000 & 0.014 & 0.014 & 0.013 & 0.013 \\
+FoA & 0.265 & 0.434 & 0.039 & 0.078 & 0.086 & 0.257 & 0.179 & 0.269 \\
+\midrule
+ClusTopoRCA (heuristic scorer) & 0.096 & 0.279 & 0.216 & 0.275 & 0.000 & 0.029 & 0.128 & 0.192 \\
+ClusTopoRCA (full pipeline) & 0.449 & 0.581 & \textbf{0.275} & \textbf{0.490} & 0.057 & 0.071 & 0.218 & 0.231 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Table~\ref{tab:baseline_comparison} compares component localization across methods. Three findings emerge. First, CIRCA with a given fault timestamp is a strong component localizer, and roughly half of its advantage disappears when the alert time must be detected (CIRCA$_{det}$). This confirms that a precise alert time is a substantial informational advantage, one that OpenRCA-style methods (including ClusTopoRCA) do not enjoy since they receive only a coarse 30-minute window. Second, the two LLM-based multi-agent systems, mABC and FoA, are weak on this benchmark (macro-averaged hit@1 of 0.029 and 0.142): mABC's endpoint-centric trace navigation cannot address node/service-level root causes, and FoA's free navigation is limited by the telemetry granularity. This is evidence that the telemetry-reduction strategy, not the agent orchestration, is the bottleneck of LLM-based RCA. Third, fusing the causal-consistency evidence into ClusTopoRCA's scorer (Section~\ref{sec:methodology}) raises component hit@1 by 4.7$\times$ on \textit{Bank} (0.096$\to$0.449) and lifts \textit{Telecom} above CIRCA$_{gt}$ (0.275 vs.\ 0.176). \textit{Telecom} is precisely the dataset whose database-type faults require the semantic reasoning that classical methods lack. On \textit{Bank}, ClusTopoRCA stays close to CIRCA$_{gt}$ (0.449 vs.\ 0.463) without using the ground-truth alert time. The full-pipeline values are recorded end-to-end rather than on the isolated scorer, which accounts for the small numerical differences from the sweep in Table~\ref{tab:wcausal_sweep}; both evaluations agree that the causal-consistency dimension provides the dominant localization evidence. We emphasize that the classical baselines answer only the component element: on the full RCA task (time + component + reason), which is ClusTopoRCA's target, they cannot produce a complete answer at all.
+
+\textbf{Statistical significance.} We verify the key comparisons with McNemar exact tests on per-query hit@1 and bootstrap 95\% confidence intervals (10{,}000 resamples). The gain of causal-consistency scoring over the heuristic-only scorer is significant on \textit{Bank} (32 vs.\ 2 discordant queries, $p{<}10^{-7}$). The alert-time effect is significant for CIRCA on \textit{Bank} and both \textit{Market} datasets ($p{<}10^{-3}$; e.g., 34 vs.\ 4 discordant queries on \textit{Bank}), confirming that much of the classical method's advantage stems from the given fault timestamp. Against CIRCA$_{det}$, which operates under comparable information, the causal-enhanced scorer shows no significant difference on \textit{Bank}, \textit{Telecom}, and \textit{Market-2} ($p{>}0.1$) and surpasses CIRCA$_{gt}$ on \textit{Telecom}. Full per-method confidence intervals and test outcomes are released in our repository.
+
+\begin{tcolorbox}[myshadowbox]
+\textbf{Answer to RQ6:} Classical graph-based methods are strong pure component localizers when given an exact alert time, and recent LLM-based multi-agent systems are weaker than expected on this benchmark. With causal-consistency scoring, ClusTopoRCA's scorer surpasses CIRCA on \textit{Telecom} and narrows much of the gap on the other datasets, while ClusTopoRCA remains the only framework that jointly localizes the component, infers the fault time, and types the fault reason.
+\end{tcolorbox}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{0.case.pdf}
+\caption{An illustrated case using ClusTopoRCA for the RCA process in the \textit{Telecom} database. The workflow consists of six key stages: \textcircled{\fontsize{7}{8}\selectfont 1}RCA Querying: Trigger the analysis by submitting a structured query describing the unknown system failure. \textcircled{\fontsize{7}{8}\selectfont 2}Tools Calling: Automatically collect distributed traces, real-time metrics, and system logs via monitoring tools, and use \texttt{OmniTransfer} to get anomalies in the time zone. \textcircled{\fontsize{7}{8}\selectfont 3}Anomaly Clustering: Group detected anomalies into time-aligned clusters based on temporal patterns and affected components. \textcircled{\fontsize{7}{8}\selectfont 4} Per-Cluster Topological Analysis: Construct a topology graph for each cluster to quantify inter-entity dependencies and fault propagation paths, and design a weighted scoring model leveraging multi-dimensional features to compute the fault suspicious score of each entity, thereby identifying the most probable root cause entities. \textcircled{\fontsize{7}{8}\selectfont 5}Topological Analysis Augmentation: Augment each cluster context with information from the topological analysis. \textcircled{\fontsize{7}{8}\selectfont 6}LLM-Driven RCA: Synthesize the augmented data using a large language model to identify root causes with confidence scoring.}
+\label{fig:case}
+\end{figure*}
+
+\subsection{Case Study}
+
+To help readers better understand the above results of ClusTopoRCA, we demonstrate a case taken from the No. 11 failure query for the \textit{Telecom} dataset in Fig.~\ref{fig:case}. The RCA case starts with a system failure occurring between 00:30 and 01:00 on May 23, 2020, where both the affected component and the underlying cause were unknown. The workflow begins with an RCA query that triggers automated tools to collect distributed traces, real-time performance metrics, and system logs. These data are then processed to detect and group anomalies into four time-aligned clusters. Next, the system constructs a global system topology graph to quantify inter-entity dependencies and fault propagation paths, and designs a weighted scoring model leveraging multidimensional entity features to compute the fault suspicious score of each entity, thereby identifying the most probable root cause entities. The LLM synthesizes the topological analysis information to generate root cause conclusions, assigning a suspicious score of 0.95 to each finding: the primary failure at 00:39:00 is traced to db\_003 due to a database connection limit breach, a secondary incident at 00:30:00 involves db\_011 with a db connection limit issue, a third incident at 00:56:00 involves docker\_007 with network delay issues, and a final event at 01:00:00 is linked to db\_013 due to a CPU fault. ClusTopoRCA then produces the final outcomes: the affected component is db\_003, and the underlying cause is the database connection limit. Under the revised single-answer protocol, this primary finding is the pipeline's final answer: the component db\_003 is taken from the scorer's top rank, its occurrence time is anchored deterministically to db\_003's first anomaly (00:39:00), and the fault reason (database connection limit) is the LLM's semantic typing; the remaining candidates are retained in the report only as corroborating context, ranked by suspicious score.
+
+\section{Discussion}
+\label{Discussion}
+
+\subsection{Cost Analysis}
+\label{discussion_cost_analysis}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{0.costs.pdf}
+\caption{Cost analysis results for ClusTopoRCA and RCA-agent across 3 datasets and 2 LLMs. The results of ClusTopoRCA and RCA-agent for an individual sample are marked by a blue dot and an orange dot, respectively.}
+\label{fig:costs}
+\end{figure*}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Token volume statistics by category}
+  \label{tab:token_volume_stats}
+  \begin{tabular}{clrc}
+    \toprule
+    \textbf{Main Category} & \textbf{Subcategory} & \textbf{Tokens} & \textbf{Total (per method)} \\
+    \midrule
+    \multirow{6}{*}{\textcolor{black}{GPT-4o}}
+    & Bank($c$) & 6,039,777 & \multirow{3}{*}{10,100,702} \\
+    & Market($c$) & 2,320,284  \\
+    & Telecom($c$) & 1,740,641  \\
+    & Bank($r$) & 24,798,493  & \multirow{3}{*}{59,995,420} \\
+    & Market($r$) & 28,286,483 \\
+    & Telecom($r$) & 6,910,444  \\
+    \midrule
+    \multirow{6}{*}{\textcolor{black}{deepseek-r1-0528}}
+    & Bank($c$) & 7,520,766 & \multirow{3}{*}{12,591,389} \\
+    & Market($c$) & 2,995,191  \\
+    & Telecom($c$) & 2,075,432  \\
+    & Bank($r$) & 34,009,389  & \multirow{3}{*}{89,733,211} \\
+    & Market($r$) & 40,011,759 \\
+    & Telecom($r$) & 15,712,063  \\
+    \bottomrule
+  \end{tabular}
+    \begin{tablenotes}
+        \item Note: $c$ represents ClusTopoRCA, and $r$ represents RCA-agent.
+    \end{tablenotes}
+\end{table}
+
+Token consumption is a metric of widespread concern in practical LLM-based RCA. As shown in Fig.~\ref{fig:costs}, the blue and orange dots represent the per-case token consumption of ClusTopoRCA and RCA-agent, respectively.
+
+ClusTopoRCA exhibits lower and more stable token consumption across all datasets and both models than RCA-agent. RCA-agent shows higher and more variable token usage. Token usage increases sharply for both methods when paired with deepseek-r1-0528, especially on the \textit{Telecom} dataset. The \textit{Bank} dataset consistently incurs the highest token costs for RCA-agent, which indicates greater analytical complexity of the dataset. 
+
+The high token consumption of RCA-agent primarily stems from its complex execution mechanism. By default, it sets a maximum of 25 steps for reasoning and execution loops (max\_step), allowing the model to perform multiple rounds of ``thought-action-observation'' iterations. Additionally, it is equipped with 5 automatic error correction retries (max\_turn) to handle code errors or formatting issues. Such a deep interaction pattern leads to rapid context accumulation, driving up costs. In contrast, ClusTopoRCA adopts a more lightweight strategy, performing only single-step reasoning and one retry, thereby reducing token consumption.
+
+In addition, we calculated the total token consumption of ClusTopoRCA and RCA-agent across all datasets for the GPT-4o and deepseek-r1-0528 backbones. As shown in Table~\ref{tab:token_volume_stats}, the total tokens consumed by ClusTopoRCA are much lower than those of RCA-agent, accounting for 15.16\% of RCA-agent's average total token consumption. These statistics were measured on the original pipeline runs; the revised synthesis stage issues exactly one compact LLM call per query (rather than one per fault cluster), so the reported ratios are an upper bound for the revised pipeline. The marked reduction in token usage is expected to cut down the costs incurred by developers when deploying LLM-based RCA solutions. For a broader reference, the multi-agent baselines mABC and Flow-of-Action consume on average 26K--44K and 40K--44K tokens per query, respectively (GLM-4.5 backbone), while ClusTopoRCA averages 16K--44K per query depending on the dataset: the pruned-context designs are all far cheaper than RCA-agent's free navigation (179K--268K per query), and ClusTopoRCA additionally incurs no iterative agent loops, which keeps its cost stable across datasets.
+
+\subsection{Context Learning of LLM}
+
+RCA is a context learning task: the model must reason over previously unseen, system-specific telemetry rather than pre-trained knowledge alone \citep{dou2026clbenchbenchmarkcontextlearning}. Reported context-learning benchmarks show that this capability is still limited even in frontier models, which is consistent with our finding that letting an LLM navigate raw telemetry directly (as in RCA-agent and the ablated variants) performs poorly. ClusTopoRCA's design responds to this limitation: the clustering and topological stages reduce the context to the few anomaly records that matter, so the LLM operates on a small, relevant context where its semantic fault typing is reliable (Section~\ref{sec:rq_llm_contribution}); the occurrence-time element, which current models fail to ground even in this reduced context, is assigned to a deterministic first-anomaly anchor instead. In this sense, the framework's gains come not from stronger models but from presenting a context that current models can actually learn from. They also come from not asking the models to do what they measurably cannot.
+
+\subsection{Threats to Validity}
+
+\paragraph{Threats to Internal Validity:} Internal validity threats are related to factors that may compromise the conclusions drawn regarding a potential causal relationship between treatment and outcome. First, such threats are inherent in the implementations of ClusTopoRCA. To mitigate these risks, we have manually constructed our implementations using advanced frameworks, including multivariate time series anomaly detection tools and the topological RCA algorithm. Our arithmetic logic is partially derived from the original implementations established in previous research (OpenRCA). We have also conducted thorough verification and testing of our code; however, it is acknowledged that undetected bugs may still exist. Second, some threats come from the data leakage problem. Given that the \textit{Bank}, \textit{Market}, and \textit{Telecom} datasets of OpenRCA may be present in the training corpora of recent models, we cannot fully exclude data leakage. We mitigate its impact in two ways: the LLM's output is constrained to a fixed fault-type vocabulary, and all quantitative elements (the component and the occurrence time) are produced by deterministic, model-independent stages, so that memorization alone cannot yield a correct answer. Third, the baseline adaptations may introduce bias: we re-implemented mABC and Flow-of-Action from their official codebases and papers, and we adapted MicroCause and CIRCA from their RCAEval reference implementations; all adaptations, the candidate-component inventories, and the alert-time protocols (ground-truth vs.\ detected) are documented in our repository, and we report both alert-time protocols to make the comparison conditions explicit.
+
+\paragraph{Threats to External Validity:} External validity threats pertain to conditions that restrict our capacity to generalize the findings of our experiment to broader industrial contexts. To enhance generalizability, we performed our experiments on three large datasets from the widely recognized AIOps Challenge series. Nevertheless, three aspects may limit generalization. First, several design parameters of the pipeline (e.g., the DBSCAN neighborhood radius and the scoring weights of the base heuristic dimensions) were calibrated on a small set of tuning queries, which we exclude from the reported evaluation; the sensitivity studies in Section~\ref{sec:hyperparameter_analysis} quantify their robustness range: the analysis window and \textit{min\_samples} are robust over wide ranges, while the neighborhood radius sits at a peak (a one-step deviation costs 2--16 points of hit@1) and should be recalibrated against the anomaly-gap distribution of a new system. Second, our anomaly prefiltering retains only the most active entities, which bounds the candidate pool and caps the achievable recall on datasets with scarce fault-free data such as \textit{Market}; the causal-consistency dimension partially compensates by re-admitting structurally implicated entities. Third, the classical baselines assume a precise alert timestamp, an input that is not always available in practice; our detect-mode results quantify the impact of this assumption.
+
+\paragraph{Threats to Construct Validity:} Construct validity pertains to the extent to which the results of the experiment can be generalized to the underlying concepts or theories. Our study specifically addresses threats related to experimental design. To mitigate these concerns, we have employed six evaluation metrics: Easy, Mid, Hard, Absolutely Correct, Partially Correct, and Total Correct. They are the official metrics of the OpenRCA benchmark and are commonly used in RCA tasks.
+
+\section{Related Work}
+\label{related_work}
+
+\subsection{Graph-based modeling RCA}
+
+Graph-based modeling has become an important paradigm for failure diagnosis and RCA in distributed and microservice systems, because graphs offer an explicit way to represent service dependencies, fault propagation paths, and relationships across heterogeneous observability signals. Early studies mainly focused on mining causal or dependency graphs from monitoring data. For example, \citep{7820614,7563819} showed that causality graphs can support black-box diagnosis without requiring source-code instrumentation, and that hierarchical graph abstractions can improve scalability while preserving useful causal paths for large distributed systems.
+
+Subsequent work enriched these graph representations with stronger semantics. Groot \citep{9678708} constructed an event graph from metrics, logs, and operational activities, and further incorporated domain knowledge through engineer-defined rules, showing that graph-based RCA can be highly effective in production environments when heterogeneous signals are abstracted into meaningful events. Similarly, Qiu et al. \citep{app10062166} used knowledge graph technology to encode service relations and causal dependencies in cloud-native applications, suggesting that knowledge representation can complement causal discovery and improve diagnosis effectiveness.
+
+Recent studies have also explored graph-based fusion of multimodal observability data. LogKG \citep{10179162} demonstrated that knowledge graphs can preserve richer semantic relationships across multiple log fields than conventional template- or sequence-based log analysis. Moving beyond single-modal diagnosis, UniDiag \citep{10740010} introduced a temporal knowledge graph to jointly model logs, metrics, and traces for microservice failure diagnosis, highlighting the importance of capturing both structural and temporal dependencies across modalities.
+
+Another emerging direction is to combine graph modeling with representation learning. DeepHunt \citep{10.1145/3695999} adopted a graph autoencoder for self-supervised root cause localization and coupled it with propagation-aware scoring to improve interpretability under limited labels. In parallel, graph-structured fault memory has also been used to support experience-driven reasoning; for instance, MicroCBR \citep{10.1007/978-3-031-14923-8_15} suggests that spatio-temporal fault knowledge graphs can be integrated with case-based reasoning to reuse historical troubleshooting experience. Overall, the literature has evolved from causal graph mining to knowledge-graph-based semantic modeling, temporal multimodal graphs, and graph neural diagnosis. However, current methods still face limitations in adaptability, label efficiency, and interpretability, especially in rapidly evolving production microservice environments.
+
+In summary, existing graph-based RCA methods have demonstrated the value of modeling dependency and propagation structures in microservice systems, but they mainly focus on causal graph mining, semantic graph fusion, or graph representation learning. By contrast, our topological RCA stage emphasizes explicit topology-aware fault reasoning: it combines a globally constructed dependency graph with multidimensional suspicious scoring to quantify both an entity's fault impact scope and its likelihood of being the true root cause. Such an approach renders our method more interpretable and directly aligned with practical RCA needs in dynamic microservice environments.
+
+\subsection{Agent-based RCA}
+
+By endowing LLMs with well-defined tools and corresponding documentation, tool invocation becomes possible via mechanisms such as function calls or command-line inputs. When these tools are executed and the environmental responses are fed back, LLMs become capable of tackling tasks that demand extensive professional expertise and diverse capabilities. 
+
+RCA-agent \citep{xu2025openrca} is a multi-agent system that integrates decision-making, program synthesis, and code execution to perform automated RCA. It consists of two specialized LLM-based agents: the Controller and the Executor. The Controller acts as the central orchestrator, guiding the RCA process through a structured workflow that includes anomaly detection, fault identification, and root cause localization. It follows the conventional diagnostic sequence of metric, trace, and log. To improve contextual understanding, the Controller dynamically incorporates the telemetry data schema and directory structure into its prompts. The Executor translates the high-level instructions from the Controller into executable Python code, runs the code in a stateful Python kernel, and returns either the execution results or error diagnostics for further refinement. Both agents engage in a ReAct-style reasoning loop: the Controller issues commands based on observed outcomes, and the Executor implements, executes, and reflects on the generated code. The iterative collaboration continues until the system reaches a conclusive root cause diagnosis.
+
+RCAgent \citep{10.1145/3627673.3680016} is a privacy-preserving, tool-augmented LLM agent framework for cloud RCA that operates on an internally deployed model. It introduces a zero-shot autonomous reasoning loop enhanced with self-consistency, context management, stabilization techniques, and domain-specific tools, enabling robust RCA without reliance on external APIs or manual workflows. Deployed in Alibaba Cloud’s Flink platform, it outperforms ReAct across all RCA tasks and effectively diagnoses previously undetected issues.
+
+mABC \citep{zhang-etal-2024-mabc} derives per-endpoint per-minute request statistics and call topologies from traces, and lets seven specialized LLM agents collaborate through blockchain-inspired voting to reach a root cause agreement. Flow-of-Action \citep{10.1145/3701716.3715225} is an SOP-enhanced multi-agent system that improves RCA by integrating Standard Operating Procedures into large language model reasoning. It reduces hallucinations and ambiguous action selection through an SOP-guided workflow, a thought–action set–action–observation paradigm, and specialized agents that filter noise, extract key information, and assess termination conditions. 
+
+FLASH \citep{zhang2024flash} is a workflow automation agent for diagnosing recurring incidents that combines status supervision and hindsight integration. It breaks down diagnostic procedures into status-aligned steps and uses historical failure data to refine reasoning. The agent employs system tools like \textit{human\_query} and utility tools such as \textit{diagnosis\_planning} and \textit{plan\_refining} to dynamically gather information and adapt execution, enhancing diagnostic reliability without manual intervention.
+
+\begin{table*}
+\centering
+\caption{Positioning of ClusTopoRCA among LLM-based RCA systems.}
+\label{tab:related_comparison}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l p{2.6cm} p{1.8cm} p{2.2cm} p{2.2cm} p{2.6cm}}
+\toprule
+Method & Telemetry reduction & Topology use & Fault-event isolation & Decision structure & LLM output \\
+\midrule
+RCA-agent \citep{xu2025openrca} & script generation on demand & none & none & ReAct agent loop & full answer by navigation \\
+RCAgent \citep{10.1145/3627673.3680016} & tool calls + context management & none & none & zero-shot agent loop & full answer by navigation \\
+mABC \citep{zhang-etal-2024-mabc} & per-endpoint request statistics & trace call topology & none & multi-agent voting & root cause endpoint \\
+Flow-of-Action \citep{10.1145/3701716.3715225} & SOP-guided tool calls & none (SOP flow) & none & SOP-constrained agent & root cause by SOP flow \\
+\midrule
+\textbf{ClusTopoRCA} & temporal clustering + multidimensional pruning & static architecture + runtime anomalies & \textbf{yes} & fixed two-stage pipeline & reason + report (component and time fixed upstream) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Consistent with prior work, ClusTopoRCA also designs multiple tools (anomaly detection, clustering, and topological analysis) and uses an agent for tool invocation. Nevertheless, ClusTopoRCA differs from the above agentic systems in where the intelligence is exercised (Table~\ref{tab:related_comparison}): mABC, Flow-of-Action, RCA-agent, and RCAgent all let the LLM \emph{navigate} the telemetry space step by step, whereas ClusTopoRCA performs quantitative localization \emph{before} any LLM call and reserves the LLM for semantic fault typing and report synthesis over a pruned candidate space, with the occurrence time anchored deterministically. Our evaluation (Section~\ref{sec:rq_baselines}) shows that this division matters: the step-by-step navigation of prior systems struggles with the telemetry granularity of production-scale benchmarks, while our quantitative-then-semantic design achieves higher accuracy on the full RCA task at a fraction of RCA-agent's token cost.
+
+\section{Conclusion}
+\label{Conclusion}
+
+This study proposes ClusTopoRCA, a clustering-enhanced topological framework for LLM-augmented RCA, designed to address critical challenges in real-world microservice environments. By incorporating time-domain clustering analysis and topological reasoning with causal-consistency scoring, ClusTopoRCA effectively mitigates issues such as uncertain failure timing, excessive token consumption, and noise from irrelevant data. Under a fair single-answer protocol, the revised ClusTopoRCA, in which the root-cause component is decided by the causal-consistency scorer, the occurrence time is deterministically anchored to the component's first anomaly, and the fault reason is grounded by the LLM, surpasses RCA-agent by 12.26 points on \textit{Bank} and 22.22 points on \textit{Telecom} on average over three LLM backbones, at about 15\% of RCA-agent's token consumption. A dedicated ablation verifies the division of labor in the framework: the topological scorer provides component localization, a deterministic first-anomaly anchor provides the occurrence time (free-form LLM time grounding never meets the 60-second evaluation criterion), and the LLM stage exclusively contributes the semantic fault typing and the interpretable report. Removing this stage costs 1.5--11.8 points of the official seven-task Total score per dataset. Comparison with classical graph-based methods (MicroCause, CIRCA) and LLM-based multi-agent systems (mABC, Flow-of-Action) shows that ClusTopoRCA is the only framework that jointly localizes the component, infers the fault time, and types the fault reason. Despite these contributions, ClusTopoRCA is subject to certain limitations, including its dependence on the accuracy of the multivariate time series anomaly detection algorithm and the current scope of benchmark evaluations. Future work will aim to refine the anomaly detection algorithms, extend evaluations to real-world enterprise environments, and explore advanced prompt engineering strategies to further enhance robustness and generalization across diverse failure types.
+
+\bigskip
+
+\noindent \textbf{Acknowledgements} The authors would like to thank the reviewers for their comments.
+
+\bigskip
+
+\noindent \textbf{Author Contributions} Dianlin Wang: Methodology, Data Curation, Writing \& Experiments; Tun Li: Review; Shangwen Wang: Review; Zhuo Zhang: Review \& Editing; Bo Lin: Review; Yan Lei: Review; Xiaoguang Mao: Review.
+
+\bigskip
+
+\noindent \textbf{Funding} No funding.
+
+\bigskip
+
+\noindent \textbf{Data Availability} The data and code supporting the findings of this study are openly available in the GitHub repository at https://github.com/grampus-whcz/ClusTopoRCA.
+
+\section*{Declarations}
+
+\noindent \textbf{Ethical Approval} Not applicable.
+
+\bigskip
+
+\noindent \textbf{Informed Consent} Not applicable. 
+
+\bigskip
+
+\noindent \textbf{Clinical Trial Number} Not applicable.  
+
+\bigskip
+
+\noindent \textbf{Competing interests} The authors declare no conflicts of interest.
+
+
+\bibliography{sn-bibliography}
+
+\end{document}

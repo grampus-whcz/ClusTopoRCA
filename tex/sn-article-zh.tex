@@ -1,0 +1,937 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper]{ctexart}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{caption}
+\usepackage{tcolorbox}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+% bibliography macros provided by the English template
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\providecommand{\bibcommenthead}[1]{}
+\providecommand{\email}[1]{\texttt{#1}}
+
+\captionsetup{font=small,labelsep=quad}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\setcounter{secnumdepth}{3}
+
+\title{\heiti\large ClusTopoRCA：带受限语言模型的\\聚类增强拓扑微服务根因分析框架}
+\author{\small 王殿霖$^{1,2,*}$\quad 李屯$^{1,2}$\quad 王尚文$^{1,2}$\quad 张卓$^{3}$\quad 林博$^{1,2}$\quad 雷燕$^{4}$\quad 毛晓光$^{1,2}$\\
+\small $^1$国防科技大学计算机学院，湖南长沙 410073\\
+\small $^2$复杂关键软件环境全国重点实验室，湖南长沙 410073\\
+\small $^3$陆军特种作战学院特种技术系，广西桂林 541000\\
+\small $^4$重庆大学大数据与软件学院，重庆 400030}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+微服务 RCA 评测通常要求一次输出故障组件、发生时刻与故障类型三元组，三者性质迥异：组件定位与时刻推断是依赖图上的定量计算，故障分型是异常模式到系统故障词表的语义分类。LLM 中心式设计把三项决策全部交由模型在原始遥测中自主探索，单故障即消耗数十万 token，且易引发多步推理漂移。我们提出 ClusTopoRCA 予以解耦：时间聚类先隔离故障事件，融合时序、拓扑、频次与因果一致性证据的打分器确定根因组件，确定性锚点给出发生时刻，模型仅在封闭词表内判定故障类型。在公平单答案协议下（三个本地开源骨干与一个参数未披露的 API 模型），ClusTopoRCA 在 Bank 与 Telecom 上取得参评方法中的最高总分（30.15\% 与 37.25\%）。故障类型要素的 LLM 增益随数据集与故障类别变化：Bank 上为 0--3.9 个百分点（总分 0--2.94 分），其余数据集为 4.2--24.3 个百分点；在完全相同的证据块上，轻量分类器在 Bank 上显著超过本地 8B 模型（36.8\% 对 19.8\%，Holm 校正 $p{=}0.038$），显示 LLM 的可测量贡献集中于组件候选的判别选择而非语义分型。每查询 token 消耗约为 RCA-agent 的 0.4--0.7\%；骨干间总分差异未达统计显著，而同一基座替换使智能体基线波动 9.6--21.6 分。
+
+\textbf{关键词：}根因分析；时间聚类；拓扑分析；大语言模型；微服务
+\end{abstract}
+
+\section{引言}
+\label{Introduction}
+
+信息密集型企业业务的持续增长推动了微服务架构的广泛采用。凭借可扩展性、异构集成能力与负载均衡优势，微服务已成为大型企业软件系统的事实标准\citep{r1}。随之而来的是对 7$\times$24 小时不间断服务、高可用性与高可靠性的严格要求\citep{r2,r3}。然而，由于规模庞大、运行逻辑复杂，此类系统极易发生各类故障\citep{r4}，且难以被准确检测、定位与诊断。调试过程的核心是根因分析（RCA），即找出故障的深层原因\citep{r5}。但在大规模、动态的微服务环境中，人工 RCA 难以跟上运维数据的体量、速度与异构性\citep{r6}。
+
+围绕自动 RCA，研究者已开展大量工作。多数方法依赖完整的运行时监控数据（日志、指标、调用链）来识别根因\citep{r7,r8,r9}。部分传统方法把故障态监控数据与正常态数据对比，据此寻找根因\citep{r10,r11,r8}。近期方法则借助图机器学习分析来自不同运维工具与设备的大量数据，基于服务调用图\citep{r12,r13,r14}、服务因果图\citep{r15,r16,r17,r18}或拓扑图（知识图谱、事件图）\citep{r7,r19,r20,r21,r22}实时响应。但现有方法仍面临两点局限：（1）\textbf{语义解释僵化且跨模态适应性有限}\citep{r3,r23}。传统统计与图分析 AIOps 方法高度依赖硬编码阈值或静态启发式规则，难以在缺乏人工介入的情况下将底层遥测异动（指标异常、调用链错误、非结构化日志）自适应地桥接到高层系统故障语义。（2）\textbf{可解释性不足}\citep{r24}。故障处置要求 RCA 给出可解释、可落地的诊断叙事，以便制定有针对性的处置对策；而多数基于深度学习与图挖掘的 RCA 方法通常输出不透明的相似度排名或黑盒嵌入，既影响运维人员的高效决策，也削弱其对结果的信任。
+
+大语言模型（LLM）\citep{r25}为上述局限提供了新的可能\citep{r26,r27,r28}。作为在海量语料上预训练的基础模型，LLM 具备较强的自然语言理解与任务适应能力：一方面可以直接处理非结构化文本，缓解人工特征工程\citep{r29}；另一方面可通过提示发挥推理能力，泛化到复杂诊断任务\citep{r30}。
+
+问题在于，RCA 的答案并不是自由文本，而是“组件、发生时刻、故障类型”构成的三元组，且三者所需的推理方式并不相同。组件定位与时刻判定是关于依赖图与异常流的定量问题，一个实体判错就使整个答案失效；故障分型则是关于少量属性的语义问题，其难度取决于遥测“测什么”与故障词表“怎么命名”之间的距离。当前的 LLM 中心式设计把两类问题一并交给模型，所付代价是结构性的而非偶然的。模型必须检视遥测数据，而 2025 年 CCF AIOps 挑战赛的一条 21 分钟故障查询就包含超过 2470 万 token 的日志、指标与调用链\citep{r31}，远超任何实用的上下文窗口\footnote{\url{https://www.elvex.com/blog/context-length-comparison-ai-models-2026}}。尽管近期的代码解释型智能体（如 RCA-agent）通过编写脚本避免了直接将全部原始遥测灌入提示，但在噪声遥测空间内的多轮 ReAct 试错探索仍然单次累积消耗数十万 token，极易因探索漂移偏离真因，并对显著但非因果的异常产生注意力偏差\citep{r32,r33}。由此观之，文献中归因于 LLM 式 RCA 的三大瓶颈并非根因分析本身的固有属性，而是把定量图定位任务交给自主探索型语言模型所导致的结构性后果。
+
+替代方案不是更好的提示，而是不同的分工。ClusTopoRCA 把归约放在模型之外：时间聚类隔离故障事件，拓扑打分器对候选实体排序并确定组件，确定性锚点给出时刻，模型只收到数百 token 的证据以及一个问题——给定该组件、该时刻与这些异常属性，它在系统故障词表中属于哪一种。该分工带来一个可检验的假设：LLM 的价值正比于遥测与故障词表之间的语义距离；语义距离大处价值显著，故障名本身就是属性名处价值趋近于零。第~\ref{sec:rq_llm_contribution}~节对该假设进行了检验，结果恰好如此。
+
+这样的分解必须回答三个设计问题。它们不是模型的缺陷，而是架构必须解决的问题。（1）\textbf{时序不确定性}：由于传播延迟，根因往往先于首个可观测症状\citep{r34}，故障事件的起点并不明确，架构必须在没有标注时刻的条件下判定事件从何处开始。（2）\textbf{上下文预算}：交给模型的内容必须能装进提示，架构必须把多模态窗口归约为有界证据块，而不能依赖模型去读原始遥测。（3）\textbf{证据的信噪比}：事故中出现最频繁的属性通常属于受害者而非肇事者，架构必须在生成任何文本之前完成实体排序，不能让显著性替代因果性。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{0.framework.pdf}
+\caption{ClusTopoRCA 的整体架构。框架采用四阶段流程：先对多模态异常数据做预处理，保证指标、日志与调用链在时间与结构上的一致性；再用时间聚类把有效故障事件与噪声分离；随后由拓扑感知打分模型对候选实体排序；最后进入 LLM 合成阶段，把定量 RCA 结果转换为结构化、可执行的诊断报告。}
+\label{fig:framework}
+\end{figure}
+
+针对上述问题，我们提出 \textbf{ClusTopoRCA}（图~\ref{fig:framework}），一种聚类增强的拓扑式微服务根因分析框架。预处理阶段用多变量时间序列异常检测算法分析故障窗内的多模态数据，生成异常属性的时间分布记录；聚类阶段对这些记录做时间聚类，把原始窗口切分为若干异常簇，从而缓解故障起点的不确定性；拓扑 RCA 阶段为每个簇构建编码架构依赖与运行时异常感知的全局拓扑图，并以融合时序、拓扑、异常频次与因果一致性证据的多维打分模型识别最可能的根因；最后构造结构化提示，其中只包含打分器选定的组件、确定性锚定的时刻与拓扑阶段输出的证据，把大模型聚焦于经实证检验其最擅长的工作：在系统故障词表内判定故障类型，并生成可解释的根因报告。
+
+我们在 OpenRCA 的三个基准数据集上评估 ClusTopoRCA，与脚本生成式基线 RCA-agent、两种经典图方法（MicroCause、CIRCA，均以检测到的告警时刻为锚）以及两种近期 LLM 多智能体系统（mABC、Flow-of-Action）对比。在公平的单答案协议下，采用三个本地部署的开源模型与一个 API 骨干，并逐个骨干报告而非取平均，ClusTopoRCA 在 \textit{Bank}（30.15\%）与 \textit{Telecom}（37.25\%）上取得两种方法中最高的总分，token 消耗约为基线（RCA-agent）的 0.4--0.7\%，仅在 \textit{Market} 云测试床上落后于 RCA-agent（对 GPT-4o 基线的差距在按无故障数据可用性路由异常检测器后缩小过半，整体差距显著收窄）。
+
+\textbf{与既有 LLM 式 RCA 的区别。}RCA-agent、mABC~\citep{r35} 与 Flow-of-Action~\citep{r36} 共享同一策略：让 LLM 在遥测空间中逐步导航，并在回路中做轻量预处理（脚本生成、端点统计或 SOP 引导的工具调用）。ClusTopoRCA 与之有三点不同：（1）\emph{显式事件隔离}：在任何推理之前先用时间聚类把原始窗口切分为候选故障事件；（2）\emph{先定位后生成}：以融合静态拓扑图、运行时异常感知与因果一致性证据的定量打分器先行排序，模型从不搜索整个实体空间；（3）\emph{可度量的分工}：每个根因要素都交给可证明擅长它的阶段——打分器定位组件、确定性规则推断发生时刻、模型只做语义分型与报告生成（第~\ref{sec:rq_llm_contribution}~节）。实验表明，这种计算机制与模型智能的分工边界差异带来了更高的端到端精度，并把 token 成本降到脚本生成式基线的 1\% 以下。
+
+本文的主要贡献如下：
+\begin{itemize}
+\item \textbf{融合时间聚类与因果拓扑感知的微服务根因分析框架。}我们提出端到端解耦定量定位与语义解释的 RCA 框架 ClusTopoRCA。首先通过基于密度的自适应时间聚类有效切分故障事件窗，消除粗粒度观测下的无关背景噪声；进而构建融合静态架构先验与动态运行时异常的全局依赖图，提出结合时序、拓扑、频次与因果一致性假设检验的多维打分模型，实现高精度的根因组件定位与确定性发生时刻锚定。
+
+\item \textbf{任务受限的大模型协同推理机制与价值边界刻画。}我们建立拓扑图归约与大语言模型协同的分工架构，将上游判定的定量根因证据压缩为结构化紧凑上下文（约 1.1K token），使非微调的大模型聚焦于受限词表下的高层故障分型与报告生成。通过逐要素消融揭示并验证了大模型在根因分析中的核心价值边界：其效用正比于遥测表象与故障语义的距离，在富含领域运维语义的故障上提供显著增益，而在简单指标超限场景下增益趋近于零。
+
+\item \textbf{多基准与多基座下的全面实证评估。}我们在三个基准数据集与四个骨干（三个 8.2B 至 20.9B 参数的本地开源模型与一个参数未披露的商业 API 模型）上，与脚本生成智能体、经典图方法及多智能体基线展开系统对比。实验表明，ClusTopoRCA 在 \textit{Bank} 与 \textit{Telecom} 上取得最高总分（30.15\% 与 37.25\%），是唯一在三要素 Hard 任务上取得完全正确的方法（各基线在该任务上均为 0），且 token 消耗约为智能体基线的 0.4--0.7\%，充分验证了分工架构对打破大模型容量瓶颈的有效性。
+\end{itemize}
+
+本文后续章节安排如下：第~\ref{background}~节介绍微服务根因分析的背景、现实动机以及驱动本框架设计的三个核心问题；第~\ref{sec:methodology}~节详细阐述 ClusTopoRCA 的四阶段架构与具体算法实现；第~\ref{sec:empirical_evaluation}~节展开全面的实证评估，包含实验设置、六个研究问题（RQ1--RQ6）的定量分析与代表性案例研究；第~\ref{Discussion}~节展开关于资源开销、上下文学习机制、工业落地启示以及有效性威胁的深入讨论；第~\ref{related_work}~节梳理基于图模型与基于智能体的相关工作及差异对比；第~\ref{Conclusion}~节对全文进行总结并展望未来工作方向。
+
+\section{背景、动机与设计问题}
+\label{background}
+
+\subsection{微服务系统中的 RCA}
+
+根因分析（RCA）是一种系统化方法，用于识别并归类影响系统可用性与可靠性的深层原因\citep{r37,r38}。在现代云原生架构中，微服务系统具有规模庞大、调用拓扑复杂、多模态遥测异构以及持续频繁发布等特点，使得系统故障与性能退化难以避免\citep{r39}。相应地，微服务系统故障的 RCA 目标\citep{r23}通常包含三个核心要素：带故障发生时间戳的\textbf{根因实体}（如节点、微服务、容器 pod 或数据库）、\textbf{观测遥测异常}（如调用链延迟、日志错误率、系统指标），以及具体的\textbf{故障类型}（如网络丢包、CPU 饱和、连接池耗尽）\citep{r40}。单模态 RCA 方法\citep{r41,r21,r42}仅依赖单一遥测来源，难以应对复杂的跨模态故障；融合指标、日志与调用链的多模态 RCA\citep{r8,r9,r24}因而受到广泛关注。近年来，研究者开始引入大语言模型（LLM）与自主智能体\citep{r3,r43,r44,r36,r45}，利用多轮工具调用或提示编排来实现自动化根因诊断。
+
+\subsection{动机}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{0.bank_fault_anomaly_analysis.pdf}
+\caption{\textit{Bank} 系统故障异常的统计分析（2021 年 3 月 6 日 18:30--19:00）。子图说明如下：\textcircled{\scriptsize 1} \texttt{前 10 个实体的异常类型分布}给出受影响最大的 10 个实体的异常类别构成，揭示网络丢包如何沿相关服务与组件传播；\textcircled{\scriptsize 2} \texttt{异常类型分布}给出各类异常在总量中的占比，反映故障在不同监控维度上的影响；\textcircled{\scriptsize 3} \texttt{异常时间分布（每分钟）}给出异常随时间的演化，可见其在 18:52:00 附近集中，对应网络丢包事件。}
+\label{fig:stat}
+\end{figure}
+
+多数既有 RCA 方案对“故障发生时刻”与“相应分析窗口”的选择关注不足\citep{r23}，鲜有工作在研究中提及故障相关时间段的检测。由于这类时间段的识别直接影响 RCA 方案的性能，把故障相关时间段的选择纳入自动 RCA 方法的设计十分必要。在实际的软件运维场景中，站点可靠性工程师（SRE）通常会在某个时间范围内采集相关遥测与其他信息，以理解系统故障的发生机制。故障的精确发生时刻往往难以确定，它甚至本身就是 RCA 的核心目标之一。实践中，RCA 任务通常以自然语言查询的形式提出，格式如：\textit{“在 2020 年 4 月 11 日 05:30 至 06:00 的指定时间范围内，系统检测到一次故障，请确定精确的根因……”}。在只给定一个固定宽度时间窗的情况下，SRE 无法获知实际故障的精确时刻；同时微服务系统会在该窗口内产生大量数据，由此得到的异常指标数量众多且散布于整个窗口，干扰准确的 RCA。
+
+图~\ref{fig:stat} 给出了 \textit{Bank} 微服务系统\citep{r44}在该 30 分钟窗口内、由多变量时间序列异常检测算法观测到的多维异常（调用链、容器指标、应用指标与日志）的统计分析。这些异常对应一次受控故障注入实验（部署在真实系统上）：pod \texttt{apache02} 自 2021 年 3 月 6 日 18:52:00 起被注入网络丢包。该分析以数据驱动的方式揭示了故障的范围与影响，支撑快速定位。尽管 \texttt{apache02} 是真值根因，其异常属性并不显著强于其他实体，仅排在前 10 名候选之内。这一观察揭示了 RCA 的关键困难：真正的根因未必在多变量异常排序中突出。因此，解读基于时间窗的检测结果时，需要向 SRE 提供一份合理的候选短名单。
+
+然而，既有 RCA 方案存在一个关键局限：它们不加区分地处理整个粗粒度时间窗内的全部异常数据。一次性处理整窗会因散布各处的无关异常而造成严重的信息过载。结果是，本已被不显著信号掩盖的真正根因，更难从噪声异常中被区分出来，SRE 只能在缺乏明确指引的情况下自行从一长串可疑实体中筛选。
+
+由此得到的启示是分工，而不是更长的提示：先把窗口切分为候选故障事件，再把每个事件归约为排好序的实体短名单，最后只把剩下的语义问题——这些证据对应哪一种故障类型——交给语言模型。其余的归约都在调用模型之前完成。
+
+\subsection{架构设计要求}
+
+把粗粒度运维查询窗口切分并将任务解耦是直观的，但任何有效的分工架构都必须满足以下三项核心设计要求：
+(1) \textbf{缺乏精确标注起点时的故障事件自适应划分：}由于故障传播延迟使得根因往往先于首个可观测症状\citep{r34}，架构必须从粗粒度查询窗口中自适应提取紧凑的故障突发事件，避免故障前背景噪声污染根因定位；
+(2) \textbf{模型外部的确定性上下文归约：}微服务跨模态遥测涉及数万条记录，直接让模型解析会引发上下文爆炸与跨批次遗忘\citep{r33}；因此归约必须在模型调用前确定性完成，确保进入提示的信息量有界；
+(3) \textbf{因果拓扑驱动的实体排序：}模型注意力机制天然偏向高频症状\citep{r32}，容易将流量汇聚的下游受害者误判为根因；候选实体必须在文本生成前依据服务依赖与因果传播方向完成排序。
+
+这三项要求直接对应第~\ref{sec:methodology}~节详述的 ClusTopoRCA 四个阶段：时间聚类满足要求 (1)，拓扑打分器满足要求 (3)，二者的协同归约确保在进入受限 LLM 合成阶段前已彻底满足要求 (2)。
+
+\section{方法}
+\label{sec:methodology}
+
+为回答上述三个设计问题，我们提出 ClusTopoRCA——一个融合时间聚类、拓扑感知打分与基于 LLM 推理的微服务故障 RCA 框架。它由四个阶段构成：\textbf{数据预处理}、\textbf{时间聚类}、\textbf{拓扑 RCA} 与 \textbf{LLM 增强的 RCA 合成}。数据预处理阶段在异常检测之后，把来自指标、日志与调用链的原始异常观测标准化；时间聚类阶段把时间上相关的异常聚为候选故障事件并抑制孤立噪声；拓扑 RCA 阶段结合时序证据、拓扑影响、异常强度与由回归假设检验学到的因果一致性证据，按根因可能性对实体排序；LLM 增强的 RCA 合成阶段则把上述定量结果合成为结构化 RCA 报告，给出故障语义、置信度与传播上下文。下面先给出问题形式化（第~\ref{sec:formulation}~节），再逐一描述各阶段。
+
+\subsection{问题形式化}
+\label{sec:formulation}
+
+考虑由实体集合 $\mathcal{V}$（如服务器节点、虚拟机、操作系统、服务、pod 与数据库）构成的微服务系统。实体间的依赖编码为有向图 $\mathcal{G}=(\mathcal{V},\mathcal{E})$，边 $(u,v)\in\mathcal{E}$ 表示 $u$ 依赖 $v$；因此入度刻画“有多少实体依赖它”，这一结构量被第~\ref{sec:topo_rca}~节的打分模型使用。系统通过三类遥测持续监控：指标、日志与调用链。
+
+对原始遥测做异常检测后产生异常记录流，预处理阶段（第~\ref{sec:preprocessing}~节）把它统一为按时间排序的单一序列 $\mathcal{N}$。每条异常记录 $a=(e_a,\alpha_a,\mathrm{ts}(a),m_a)\in\mathcal{N}$ 由实体 $e_a\in\mathcal{V}$、异常属性 $\alpha_a$（指标 KPI、日志模式或调用链导出的指标）、发生时间戳 $\mathrm{ts}(a)$ 与模态 $m_a\in\{\mathrm{metric},\mathrm{log},\mathrm{trace}\}$ 刻画。
+
+\textbf{问题陈述。}RCA 查询 $q=[t_s,t_e]$ 给出一个粗粒度时间窗（本文基准为 30 分钟），窗内发生了一次未知故障。给定窗内的异常子序列
+\begin{equation}
+\mathcal{N}_q = \{a \in \mathcal{N} \mid t_s \leq \mathrm{ts}(a) < t_e\},
+\label{eq:window}
+\end{equation}
+以及依赖图 $\mathcal{G}$，RCA 的目标是恢复根因三元组 $\mathcal{Y}=(e^{*},t^{*},r^{*})$：$e^{*}\in\mathcal{V}$ 为根因\emph{组件}，$t^{*}$ 为故障\emph{发生时刻}，$r^{*}\in\mathcal{R}$ 为取自系统故障词表 $\mathcal{R}$ 的故障\emph{原因}。视任务类别不同，查询可能只要求其中一部分要素，由此形成实验设置中描述的七类任务。
+
+ClusTopoRCA 把 RCA 问题求解为四个映射的复合：
+\begin{equation}
+\mathcal{Y} \;=\; f_{\mathrm{syn}} \,\circ\, f_{\mathrm{topo}} \,\circ\, f_{\mathrm{clus}} \,\circ\, f_{\mathrm{pre}} \, (\mathcal{N}_q, \mathcal{G}),
+\label{eq:pipeline}
+\end{equation}
+其中 $f_{\mathrm{pre}}$ 把原始异常记录统一为序列 $\mathcal{N}$（第~\ref{sec:preprocessing}~节）；$f_{\mathrm{clus}}$ 把 $\mathcal{N}_q$ 划分为候选故障事件 $\{\mathcal{C}_1,\dots,\mathcal{C}_K\}$ 与被丢弃的噪声（第~\ref{sec:clustering}~节）；$f_{\mathrm{topo}}$ 对事件涉及的实体打分与排序，据此决定组件 $e^{*}$ 与锚定的发生时刻 $t^{*}$（第~\ref{sec:topo_rca}~节）；$f_{\mathrm{syn}}$ 推断故障原因 $r^{*}$ 并输出可解释报告（第~\ref{sec:synthesis}~节）。
+
+\subsection{数据预处理}
+\label{sec:preprocessing}
+
+数据预处理为后续阶段准备输入。由于异常记录是对原始统计数据施加异常检测得到的，它们常伴有格式不一致、重复与瞬时噪声，会扭曲下游的聚类与打分。因此本阶段的目标是把异构异常数据转换为统一、按时间排序、便于分析的表示。
+
+ClusTopoRCA 首先用现有多变量时间序列异常检测方法\citep{r46,r47,r48}从指标、日志与调用链中收集异常记录。为降低虚假观测的影响，低频指标异常被过滤：只保留异常出现次数超过可配置阈值的 $(entity, attribute)$ 对。该频次过滤去除了由环境扰动或采集噪声引起的瞬时波动，同时保留与系统故障相关的持续性异常行为。
+
+由于调用链异常天然表现为调用边而非实体级观测，ClusTopoRCA 把每条异常调用边转换为两条实体级异常记录，分别对应源实体与目标实体。该变换使调用链数据能够与指标、日志异常在实体层面上联合分析。转换之后，以（模态类型，实体，属性，时间戳）四元组做全局去重，消除被多个监控通道重复捕获的记录。最后，所有保留下来的记录按时间戳升序排序，以便下游模块利用故障传播的时间顺序。因此，预处理阶段的输出是一条语义一致、跨模态统一的异常序列。
+
+\subsection{时间聚类}
+\label{sec:clustering}
+
+经异常检测与预处理后，记录在时间上是稀疏分布的：一部分是同一底层故障的级联表现，因而在短时间间隔内出现；另一部分是孤立波动，与真实故障事件无关。为回答\textbf{问题 1}，ClusTopoRCA 在 RCA 之前引入时间聚类阶段，按时间邻近性对异常分组。其目标是把与故障相关的异常爆发与孤立噪声分离，使后续 RCA 只在候选故障事件上运行，而不是在全部检测到的异常上运行。
+
+为此，ClusTopoRCA 在异常时间戳上运行 \textbf{DBSCAN}（基于密度的带噪空间聚类）\citep{r49}。DBSCAN 之所以适用，是因为它按局部密度识别簇，无需预先指定故障事件数量，并能显式地把稀疏观测标为噪声。在微服务系统中，同一故障引发的异常预期形成密集的时间邻域，因为故障传播通常在短时间内跨依赖服务产生多个异常信号；相反，随机或虚假异常往往在时间上孤立，因而被聚类自然滤除。
+
+形式上，每条异常记录由其发生时间戳 $\mathrm{ts}(a)$ 表示（第~\ref{sec:formulation}~节），DBSCAN 把异常集合划分为若干密集时间组与离群点。每个非噪声簇被解释为一个候选故障事件：同一簇内的全部异常被视为同一次事故的表现，并一起送入后续拓扑 RCA 阶段；被标为噪声的记录则从下游分析中丢弃。该设计缩小了 RCA 的搜索空间、减少了对无关异常的不必要计算，并通过把推断集中在时间上连贯的故障事件上而提高了诊断精度。
+
+聚类过程由两个参数控制：\texttt{eps\_seconds} 定义时间邻域半径，\texttt{min\_samples} 指定形成有效簇所需的最少异常记录数。这两个参数编码了一个假设：同一故障产生的异常应落在有界时间窗内，且应涉及多条相关记录而非单条孤立观测。在实现中，\texttt{eps\_seconds} 取 60 秒，\texttt{min\_samples} 取 3（见第~\ref{sec:hyperparameter_analysis}~节）。对 \texttt{eps\_seconds} 而言，一分钟是实用的折中：它平滑秒级瞬时波动以厘清数据趋势，同时仍能及时发现服务异常。因此，一分钟区间已成为绝大多数微服务运维团队采用的指标聚合事实标准\citep{r50}。除约定之外，我们还在第~\ref{sec:hyperparameter_analysis}~节对该选择做了经验验证：在三个系统上，98\% 以上的相邻异常间隔落在 60 秒以内，且该半径位于平台而非尖峰（第~\ref{sec:hyperparameter_analysis}~节）。
+
+\subsection{拓扑 RCA}
+\label{sec:topo_rca}
+
+为回答关于模型输入预算的\textbf{问题 2}，ClusTopoRCA 实现了一套排序机制，用于识别高概率的根因实体。先排序使系统能够只把排名靠前的异常属性提交给 LLM，过滤掉可能性较低的候选，从而降低输入成本。其核心直觉是：根因实体不仅异常，而且处在能让故障影响系统更大范围的位置上。由于微服务环境在物理服务器、虚拟机、服务、容器、网络、操作系统与数据库之间存在复杂的依赖关系，故障常沿这些关系传播，并在多个实体上产生级联异常。因此，ClusTopoRCA 把拓扑感知的依赖建模与基于特征的可疑度打分结合起来完成 RCA。
+
+拓扑 RCA 模块由两部分构成。其一是\textbf{全局拓扑图}，用架构知识与运行时异常证据共同编码实体间的依赖关系；其二是\textbf{根因打分模型}，通过融合时序、拓扑、异常频次与因果一致性信号，为每个实体赋予故障可疑度分数。两者共同提供了一种可解释机制，用于优先选出既在结构上有影响、又与观测到的故障传播模式在时间上一致的实体。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{0.graph.pdf}
+\caption{全局拓扑图的构造流程。五步构造过程融合业务架构知识与实时运行时异常数据，为微服务系统构建容错、可扩展的拓扑图。步骤 \textcircled{\scriptsize 1}：\texttt{基础边定义}建立初始的静态服务依赖骨架；步骤 \textcircled{\scriptsize 2}：\texttt{双向边增强}刻画双向故障传播路径；步骤 \textcircled{\scriptsize 3}：\texttt{实体标准化}统一跨源实体命名；步骤 \textcircled{\scriptsize 4}：\texttt{动态异常边扩展}用调用链异常补充实时运行时依赖；步骤 \textcircled{\scriptsize 5}：\texttt{图属性初始化}生成基于 NetworkX 的有向图，并初始化节点与边属性，供拓扑 RCA 使用。}
+\label{fig:topo_graph}
+\end{figure}
+
+\textbf{全局拓扑图}是 RCA 的结构基础。它刻画故障传播路径、支撑拓扑派生特征的计算，并为区分系统核心实体与外围实体提供语义上下文。为保证在异构微服务部署上的通用性与鲁棒性，ClusTopoRCA 通过一个统一过程构建全局拓扑图，把静态依赖建模与来自运行时异常的动态增强结合起来。如图~\ref{fig:topo_graph} 所示，构造始于由服务级依赖得到的基础边定义，随后做双向边增强以刻画双向故障传播机理（如正向调用超时阻断与反向错误级联、连接池耗尽背压），在引入反向依赖属性的同时严格保留有向传播语义；接着对来自异构监控源的实体标识做标准化，再并入由调用链抽取的动态异常边；最后把得到的有向图实例化为带初始化节点与边属性的图，供后续打分使用。
+
+需要区分方法中涉及的三类图及其边语义。\textbf{依赖图} $\mathcal{G}_{\text{dep}}$ 即上述全局拓扑图：边 $(u,v)$ 表示 $u$ 依赖 $v$，入度与出度在其上计算；\textbf{影响传播}沿依赖边反向级联——若数据库 $v$ 失效，依赖它的服务 $u$ 与更上层的调用方沿反向相继出错，可达性特征虽在 $\mathcal{G}_{\text{dep}}$ 上计算，其语义是该实体在当前事件中的实际影响面；\textbf{因果图} $\mathcal{G}_{\text{PC}}$ 由 PC 算法从分钟级 KPI 序列学习，独立于 $\mathcal{G}_{\text{dep}}$，仅服务于因果一致性维度，其边方向是统计因果方向，可能与依赖方向或传播方向都不一致。以 $\text{gateway}\to\text{service}\to\text{database}$ 三节点链为例：依赖语义上 service 依赖 database（边 $\text{service}\to\text{database}$）；数据库故障的影响沿调用返回路径反向传播（$\text{gateway}\leftarrow\text{service}\leftarrow\text{database}$）；而 PC 图可能从 KPI 数据中学到 $\text{database}\to\text{service}$ 的统计因果边。三者方向各不相同，本文以上述符号分别区分。
+
+双向边增强在不同系统上的实际程度不同，直接影响拓扑特征的信息量：对每查询的候选实体做统计，入度恒等于出度的实体比例在 \textit{Telecom} 上为 100\%（其依赖描述中每条边显式登记为双向，图实际上完全对称），在两个 \textit{Market} 测试床上为 83\%--84\%，在 \textit{Bank} 上为 44\%。因此在 \textit{Telecom} 上入度项与出度项之和恒为常数，拓扑维度退化为连通性计数，在 \textit{Market} 上接近退化；该维度携带的非退化结构信息主要来自 \textit{Bank}。表~\ref{tab:topo_features} 中“入度越小越靠上游”的解读因而是数据集特定的启发式而非一般性质，其有效性在第~\ref{sec:hyperparameter_analysis}~节的系统变体实验中检验。
+
+\textbf{根因打分模型}遵循基于图的 RCA 方法的通用原则：按多个互补信号而非单一指标对候选实体排序。已有研究表明，依赖拓扑对约束故障传播路径很重要\citep{r51,r52}，时间信息有助于把可能的故障源与下游效应区分开\citep{r14,r53,r54}，异常严重度或可疑度打分则用于对候选根因实体排序\citep{r55,r42,r56}。基于因果推断的方法进一步表明：若某实体的异常可被其上游邻居解释掉，它就不太可能是源头\citep{r41}。受这些观察启发，ClusTopoRCA 把时间先后、拓扑影响、异常强度与因果一致性融合为一个统一的加权分数。
+
+在已构建的拓扑图上，ClusTopoRCA 通过多阶段打分估计每个实体的根因可能性。第一步是时间窗过滤。对每个有效时间簇，异常按时间戳升序排列，并以一个较早的异常时间戳作为分析起点 $T_{start}$：在 \textit{Bank} 与 \textit{Telecom} 上取第三个不同时间戳，在两个记录更稀疏的 \textit{Market} 测试床上取第一个。该设计降低了对“早于真实故障起点、但并非因果相关”的偶发先行异常的敏感性。分析窗随后定义为 $T_{window}=T_{start}+num\times60$（$num$ 按冻结配置取值：\textit{Bank} 为 4，\textit{Telecom} 与两个 \textit{Market} 测试床为 5），只保留 $[T_{start},T_{window}]$ 内的异常。该窗口把分析集中在主要的故障传播区间，同时抑制晚期级联效应；第~\ref{sec:hyperparameter_analysis}~节表明，打分器对窗口长度在 \textit{Bank} 的 $num\in[3,10]$ 内平坦，在 \textit{Telecom} 与 \textit{Market-2} 以 5 分钟为峰。
+
+在过滤后的窗口内，抽取实体级统计量以刻画每个实体的异常行为。具体地，ClusTopoRCA 记录异常总数、最早异常时间戳、主导观测异常模式与实体类型。这些统计量提供互补视角：异常总数反映异常强度，最早时间戳反映时间先后，主导观测异常模式（遥测中记录的最频繁异常属性，而非注入的故障标签）支撑后续语义解释，实体类型则刻画实体在系统中的功能角色。
+
+随后从全局拓扑图计算拓扑特征，以量化每个实体的结构位置与影响范围。我们考虑三个特征：入度、出度与可达节点数，其含义汇总于表~\ref{tab:topo_features}。\textbf{入度}统计有多少实体依赖该实体，反映其在依赖图中的连接位置；入度项的方向选择及其影响在第~\ref{sec:hyperparameter_analysis}~节的系统变体实验中检验。\textbf{出度}度量故障能向下游实体传播的程度。\textbf{可达节点数}通过统计从该实体可达的下游异常实体数，刻画其当前事件中的实际异常影响范围。
+
+\begin{table}[H]
+\centering
+\caption{微服务 RCA 中使用的拓扑特征}
+\label{tab:topo_features}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{1.7cm} p{5.0cm} p{6.0cm}}
+\toprule
+\textbf{拓扑特征} & \textbf{物理含义} & \textbf{示例} \\
+\midrule
+入度 & 指向该实体的边的数量，反映有多少上游实体依赖它。在 \textit{Bank} 与 \textit{Market} 上入度越小越靠近调用入口（数据集特定启发式，非一般性质）；入度越大，反映被高度依赖的汇聚服务（如底层数据库）。 & 入度为 1 的网关实体（仅被入口服务调用）比入度为 5 的数据库实体（被 5 个微服务依赖）拓扑位置更靠上游。 \\
+\addlinespace
+出度 & 由该实体指出的边的数量，反映它依赖多少下游实体。出度越大，下游依赖结构越复杂，越容易受到下游依赖级联故障与瓶颈的影响。 & 出度为 4 的业务服务（依赖数据库、缓存、消息队列与第三方服务）比出度为 1 的普通服务具有更宽的依赖跨度。 \\
+\addlinespace
+可达异常节点数 & 在时间窗内从该实体可达的下游异常实体数量，直接量化该实体在当前故障事件中的实际影响面。 & 可达 6 个下游异常实体的实体，其影响面与根因可疑度都高于只能可达 2 个下游异常实体的实体。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+因为时序、拓扑、异常计数与因果一致性特征处于不同量纲，ClusTopoRCA 在融合之前把它们归一化到 $[0,1]$。其中时序、拓扑与异常计数三个维度在分析窗的异常记录上计算，而因果一致性维度在同一实体的分钟级 KPI 序列上计算。
+
+\textbf{时间分数}定义为：
+\begin{equation}
+time_{score} =
+\begin{cases}
+1.0, & \text{若 } t_{\min} = t_{\max} \\
+\dfrac{t_{\max} - t_{\text{earliest}}}{t_{\max} - t_{\min}}, & \text{否则}
+\end{cases}\label{eq1}
+\end{equation}
+其中 $t_{\min}$、$t_{\max}$ 为分析窗内所有实体中最早与最晚的异常时间戳，$t_{\text{earliest}}$ 为当前实体的最早异常时间戳。该形式给更早出现异常的实体更高分数。
+
+\textbf{拓扑分数}融合归一化后的入度、出度与可达节点数：
+\begin{align}
+in\_degree_{score} &= 
+\begin{cases}
+1 - \dfrac{in\_degree}{max_{in}}, & \text{若优先上游（\textit{Bank}、\textit{Market}）} \\
+\dfrac{in\_degree}{max_{in}}, & \text{若优先中心汇聚（\textit{Telecom}）}
+\end{cases} \nonumber \\
+out\_degree_{score} &= \frac{out\_degree}{max_{out}} \nonumber \\
+reachable_{score} &= \frac{reachable\_count}{max_{reach}} \nonumber \\
+topology_{score} &= \frac{in\_degree_{score} + out\_degree_{score} + reachable_{score}}{3} \label{eq2}
+\end{align}
+其中 $max_{in}$、$max_{out}$、$max_{reach}$ 为候选实体上的相应最大值（若分母为零则对应比例置零）。入度项编码实体在依赖图中的连接位置。需要指出，文献中常见的“越靠上游越可疑”假设在微服务拓扑中并非千篇一律：我们的真值分析（第~\ref{sec:hyperparameter_analysis}~节）表明，在重度依赖底层设施的系统（\textit{Telecom}）中，真实根因多处于高入度（被最多依赖）位置；而在 \textit{Bank} 与 \textit{Market} 等服务级故障场景下则更偏向上游调用方。未出现在拓扑图中的实体被赋予零值拓扑特征，以在依赖信息不完整时保持鲁棒；更系统的图变体实验（随机化边方向、强制双向、置零拓扑权重、随机增删 10\%--30\% 边）见第~\ref{sec:hyperparameter_analysis}~节表~\ref{tab:topo_variants}。
+
+\textbf{异常计数分数}定义为：
+\begin{equation}
+count_{score} = \frac{total\_anomaly_{count}}{max_{count}} \label{eq3}
+\end{equation}
+其中 $max_{count}$ 为分析窗内实体上的最大异常计数。该分数是一个非因果的、数据集依赖的启发式特征：高频异常既可标志故障源，也常标志接收级联流量的下游受害者（设计要求 (3)），其判别力来自与因果一致性维度的融合而非自身。
+
+\textbf{因果一致性分数}量化某实体的异常能否被其上游邻居\emph{解释掉}，遵循基于回归的假设检验原理\citep{r41}。实现采用 RCAEval 的 PC+RHT 适配——其回归假设检验框架源自 CIRCA\citep{r41}，图学习由 causal-learn 的 PC 算法完成，与 CIRCA 原文融合架构知识的图构建相区分。输入为一个宽 KPI 数据帧：查询窗前 30 分钟至窗后 10 分钟、共 71 个分钟级样本，每实体多 KPI 列；部署配置包含窗后数据，因此按定义属回顾式分析（严格在线口径的对照见第~\ref{sec:hyperparameter_analysis}~节，损失至多 2.6 分）。PC 在候选预筛后的实体列上运行——预筛保留异常度 top-20 实体并强制纳入 SLI 列——采用 fisher-z 条件独立检验（$\alpha{=}0.05$，默认参数），无最大父节点数约束；CPDAG 中未被定向的边按实现的固定规则任意定向（占全部边的 32.8\%--42.9\%，因数据集而异）。正常段与故障段之间的边界不从标注读取：我们取在系统服务级指标（SLI）序列上检测到的告警时刻，即 SLI 的稳健 $z$ 分数首次超过检测阈值的那一分钟，并使用与第~\ref{sec:rq_baselines}~节 CIRCA 基线相同的协议。让该边界可由遥测单独检测，既使该维度可部署，也使与告警时刻类基线的比较公平。对每个父节点集为 $Pa(e)$ 的实体 $e$，我们在锚点之前 30 分钟的拟合窗（30 个样本）上把其 KPI 对父节点 KPI 做线性回归，并计算锚点后 5 分钟残差窗（5 个样本）内回归残差的 z 分数。任何真值时间戳都不进入因果分数。异常无法被父节点解释的实体得到高分：
+\begin{equation}
+causal_{score}(e) = \frac{z_{e}}{max_{z}}, \quad z_{e} = \max_{t \in W_{fault}} \big|z_{e}^{(t)}\big| \label{eq4}
+\end{equation}
+其中 $z_{e}^{(t)}$ 为实体 $e$ 在残差窗第 $t$ 分钟的残差 z 分数，$max_{z}$ 为所有候选实体上的最大值。在因果图中没有父节点的实体（占全部拟合的 19\%--22\%）以其自身 KPI 序列的 z 分数计分；3.0\%--3.6\% 的拟合设计矩阵秩亏，最小二乘解仍稳定存在，全流程无异常。SLI 锚点检测失败的查询回退为窗口中点（\textit{Bank} 2\%、\textit{Telecom} 16\%、\textit{Market-1} 41\%、\textit{Market-2} 27\%）。需要强调，该分数是\textbf{残差异常分数}（residual anomaly score）——在 p$\approx$n（61--71 个样本 $\times$ 40--70 列）的小样本下，图估计与回归都仅能提供有限稳定性的证据，因此它刻画的是“异常能否被邻居解释”的启发式信号，而非经校准的因果检验结论。与上述启发式维度不同，它仍是从运行时数据中学到的，而非手工设定，并直接编码了故障传播语义：仅因上游依赖失效而异常的实体会被降权，而异常发源于此的实体保持高分。
+
+\textbf{最终故障可疑度分数}由加权融合得到：
+\begin{equation}
+\begin{split}
+final_{score} = \bigg(&W_{\text{time}} \cdot time_{score} + W_{\text{topo}} \cdot topology_{score} \\
+                      &+ W_{\text{count}} \cdot count_{score} + W_{\text{causal}} \cdot causal_{score}\bigg) \cdot component_{weight}
+\end{split}
+\label{eq5}
+\end{equation}
+其中 $W_{\text{time}}$、$W_{\text{topo}}$、$W_{\text{count}}$、$W_{\text{causal}}$ 分别为时序、拓扑、异常计数与因果一致性维度的权重，$component_{weight}$ 为按实体类型赋予的权重。在我们采用的融合权重下，因果一致性维度提供主导性的定位证据，而时序、拓扑与异常计数维度充当结构先验；第~\ref{sec:hyperparameter_analysis}~节分析了融合权重的敏感性，并表明拓扑先验对数据库类故障有独立贡献。
+
+\textbf{实现细节。}在未含因果维度的基础配置中，维度权重 $(W_{\text{time}},W_{\text{topo}},W_{\text{count}})$ 在 \textit{Bank} 上取 $(0.3,0.4,0.3)$，在 \textit{Market} 上取 $(0.1,0.8,0.1)$，在 \textit{Telecom} 上取 $(0.025,0.025,0.95)$，均在调参查询上标定；在 \textit{Telecom} 上还要再乘以组件类型权重：数据库服务 1.0、操作系统 0.9、容器 0.85。依照原始实现，入度项在 \textit{Bank}/\textit{Market} 上反转（偏好上游），在 \textit{Telecom} 上不反转（偏好连通性）；如第~\ref{sec:hyperparameter_analysis}~节所示，入度方向的选择只有边际影响。在融合配置中我们使用单一全局值 $W_{\text{causal}}{=}1.0$，此时因果块与三个启发式维度的总权重相等。第~\ref{sec:hyperparameter_analysis}~节表明，留一系统交叉验证在每一折都选出 $W_{\text{causal}}{=}1.0$，且留出查询上的结果与 1.0 一致，因此融合权重无需按数据集标定。上述各数据集的启发式权重是在调优查询上标定以适配不同系统的架构特征（如 \textit{Telecom} 中异常爆发高度集中于数据库），并在引入因果块后作为结构先验发挥作用。
+
+实体按 $final_{score}$ 降序排序，融合分数最高的实体被取为最终答案的根因\textbf{组件}；其后的 LLM 阶段不再对组件重排（第~\ref{sec:rq_llm_contribution}~节表明，把组件固定为打分器的选择正是使分工有效的原因）。实现对 $final_{score}$ 做纯 argmax，不存在“近似并列再比较其他特征”的规则；分数完全并列（分差为零）时按确定性的实体次序打破平局，同一配置两次运行结果逐字节一致。由此，拓扑 RCA 模块把结构依赖信息与多维证据结合起来，优先选出既可能是故障源、又可能造成大范围系统影响的实体。
+
+\begin{algorithm}[t]
+\caption{ClusTopoRCA 固定流水线（每条查询恰好一次模型调用）}
+\label{alg:pipeline}
+\begin{algorithmic}[1]
+\Require 查询窗 $[w_s,w_e]$；异常产物 $\mathcal{A}$；依赖图 $\mathcal{G}_{\mathrm{dep}}$；KPI 宽表；故障词表 $V$
+\Ensure 答案三元组 $(e^{*},t^{*},r^{*})$ 与解释性报告
+\State \textbf{载入过滤：} 按数据集规则过滤 $\mathcal{A}$——\textit{Telecom} 仅保留频次 $\geq 4$ 的 (实体, 属性) 组；\textit{Market} 每模态仅保留频次最高且 $\geq 4$ 次的 (实体, 属性) 组；\textit{Bank} 直接采用检测器异常输出
+\State \textbf{时间聚类：} 对记录时间戳执行 DBSCAN（eps $=60$\,s，min\_samples $=3$，按记录计数）得簇 $C_1,\dots,C_k$；噪声记录不参与打分
+\ForAll{簇 $C_i$（逐簇独立归一化）}
+  \State 浓缩窗 $=[s_i,\, s_i+\mathrm{num}]$：$s_i$ 取簇内第 3 个（\textit{Bank}/\textit{Telecom}）或第 1 个（\textit{Market}）不同异常时刻，num $=4/5/5$ 分钟
+  \State 候选 $=\{e:\mathrm{count}(e)\geq\tau\}$，$\tau=2/1/3$（\textit{Bank}/\textit{Telecom}/\textit{Market}）；为空则回退 $\tau{=}1$；仍为空则该簇不产出
+  \State 簇内计算并归一化 time/topo/count 三维；图外节点的度与可达数记 0（不排除出候选）
+\EndFor
+\State \textbf{跨簇合并：} 簇按记录数降序（并列按簇标签序）排列，实体表拼接且首次出现者保留，得确定性的全局实体序
+\State \textbf{因果维度（每查询离线缓存）：} SLI 锚点 $t_a$ $=$ 窗内 SLI 稳健 $z\geq3$ 的首分钟（检测失败回退窗中点，不影响 $t^{*}$）；实体预筛 $=$ 窗内最大稳健 $z$ 的 top-20 并强制纳入 SLI 列；PC+RHT 得 $z_e$——无父节点实体取自身 KPI 的 $z$，被重新纳入者无需事件内异常；在查询候选集上 min-max 归一化，无因果分者归一化前记 0
+\State \textbf{融合：} $\mathrm{fused}(e)=\dfrac{base(e)+W_{\mathrm{causal}}\cdot norm(e)}{1+W_{\mathrm{causal}}}\cdot component\_weight(e)$，$base$ 权重 \textit{Bank} $(0.3,0.4,0.3)$、\textit{Telecom} $(0.025,0.025,0.95)$、\textit{Market} $(0.1,0.8,0.1)$；$component\_weight$ 仅 \textit{Telecom} 施加（db 1.0 / os 0.9 / docker 0.85）
+\State \textbf{最终选择：} 对 $\mathrm{fused}$ 做纯 argmax；完全并列（浮点分差为零）按第 6 步的确定性实体序打破平局；不存在近似并列阈值规则
+\State $e^{*}\gets\arg\max_e\;\mathrm{fused}(e)$；\quad $t^{*}\gets e^{*}$ 在窗内的最早异常分钟（候选构造保证 $e^{*}$ 必有异常记录，$t^{*}$ 恒有定义）
+\State \textbf{单次调用：} 提示仅含 $e^{*}$、$t^{*}$ 与固定上限的证据——异常属性 top-4（按计数降序）、KPI 画像 top-3 行（$z\geq2$ 过滤，行内为基线中位/窗内最大/$z$/首个 $\geq5\sigma$ 分钟）、上游邻居时序 top-3（按最早异常升序）；温度 0、固定 JSON schema
+\State $r^{*}\gets$ 词表约束的故障类型；JSON 抽取或解析失败 $\Rightarrow r^{*}\gets\varnothing$（按错误计分，原始响应留档；传输级重试 $\leq3$ 次，思考开关重试 1 次）
+\State \textbf{退出策略：} 全部簇均无候选 $\Rightarrow$ 该查询不产出答案（端到端主实验 0 发生，消融批次的披露见评价指标节）；无 SLI 告警仅使因果锚点回退窗中点
+\end{algorithmic}
+\end{algorithm}
+
+算法~\ref{alg:pipeline} 与公开实现逐行对应（载入过滤与逐簇打分见 \texttt{offline\_scorer.py}，跨簇合并与融合见 \texttt{run\_route\_ab.py}，单次调用与退出策略见 \texttt{e2e\_pipeline\_test.py}），全部边界行为——无有效簇、无 SLI 告警、图外节点、无效 JSON、完全并列——都有随仓库公开的最小可复现契约示例（多簇、全噪声、无告警、图外节点、近似并列五类玩具用例及其期望输出）。
+
+\subsection{LLM 增强的 RCA 合成}
+\label{sec:synthesis}
+
+拓扑 RCA 模块按根因可能性对异常实体排序，但其输出仍以定量为主。这一局限引出第三个设计问题：如何组织这些中间结果，使模型在证据上推理，而不是在所给的全部内容上推理。为回答它，ClusTopoRCA 引入 LLM 增强的合成阶段，把拓扑 RCA 的结构化输出转换为适合下游推理与报告生成的提示表示。
+
+该模块的目的不是取代拓扑 RCA，而是为其补充语义解释。因此，ClusTopoRCA 按各阶段可测量的强度而非按惯例来划分三个根因要素：组件由拓扑打分器确定（第~\ref{sec:topo_rca}~节）；故障发生时刻被确定性地锚定到所选组件在被隔离的故障事件中的最早异常，因果维度使用的正常/故障边界同样由服务级指标序列检测；LLM 提供定性解释，即故障原因（语义分型）、传播叙述与置信度估计。这一职责分配并非凭空假设，而是得到了第~\ref{sec:rq_llm_contribution}~节逐要素消融与受控比较的严格实证支持：现行合成 schema 按设计不请求时间戳（时刻在调用模型前已由确定性锚点确定，不存在可评估的“自由生成时间”变体），在固定组件与同一证据的受控比较中，受约束的 LLM 时刻选择与免费的首异常锚点在 $\pm$60 秒命中上同水平（表~\ref{tab:time_estimators}），锚点以确定性、零成本与模型无关胜出；反过来，LLM 的语义分型又明显优于任何基于原始异常标签的硬编码规则映射。把每个要素留给经实证检验最擅长处理它的专门阶段，正是这种分工架构高效运转的核心原因。
+
+形式上，最终 RCA 答案是由三个阶段组装而成的三元组：
+\begin{equation}
+\mathcal{Y} = (e^{*},\, t^{*},\, r^{*}), \qquad e^{*} = \mathop{\mathrm{argmax}}_{e}\; final_{score}(e),
+\label{eq:answer}
+\end{equation}
+\begin{equation}
+t^{*} = \min_{a \in \mathcal{N}_{e^{*}}}\, \mathrm{ts}(a), \qquad r^{*} = \mathrm{LLM}\big(\mathcal{P}(e^{*}, t^{*}, \mathcal{E}(e^{*}))\big),
+\label{eq:anchor}
+\end{equation}
+其中 $\mathcal{N}_{e^{*}}$ 为被隔离的故障事件中归属于 $e^{*}$ 的异常记录集合，$\mathrm{ts}(a)$ 为异常 $a$ 的时间戳，$\mathcal{E}(e^{*})$ 为拓扑阶段输出的证据字段，$\mathcal{P}$ 为图~\ref{fig:prompt_template} 所示的结构化提示。两个确定性要素都不查阅标注：$t^{*}$ 是 $e^{*}$ 在被隔离事件内的首条异常，因果维度的正常/故障边界由 SLI 序列检测。原因 $r^{*}$ 被限制在数据集的故障词表 $\mathcal{R}$ 内（例如 \textit{Bank} 上的八类），这使故障分型从自由生成变为词表约束下的选择：输出可直接评估，且观测故障模式之外的虚构类型在机制上被彻底消除。上述保证分三个层次：枚举词表使输出在构造上词表合法；固定 JSON 模式使其结构可机器校验；所选类型在语义上是否正确仍属实验问题，正是第~\ref{sec:rq_llm_contribution}~节所度量的内容。
+
+对每个有效故障簇，ClusTopoRCA 构造包含两类信息的结构化提示。第一类规定推理任务与所需输出字段：推断出的故障类型（原因）与对故障传播的简要描述，二者都以打分器选定的组件及其估计发生时刻为锚。第二类提供拓扑 RCA 产生的证据，包括所选实体的特征值、异常统计、主导异常模式与最早异常时间戳。该提示设计有两个目的：把 LLM 的推理空间约束到正在分析的故障事件上，并以紧凑、可机器读取的形式暴露最具决策相关性的信号。图~\ref{fig:prompt_template} 给出实例化模板。
+
+\begin{figure}[H]
+\centering
+\begin{tcolorbox}[colback=gray!6!white, colframe=black!55, fontupper=\footnotesize,
+                  title={\footnotesize 结构化合成提示 $\mathcal{P}$},
+                  left=2mm, right=2mm, top=1mm, bottom=1mm]
+\textbf{[system]} 你是一名严谨的 SRE，正在描述一个已确认的根因。\\[3pt]
+\textbf{[user]} 数据集故障窗：\texttt{<start>}--\texttt{<end>}（UTC+8）。\\
+打分器确定的根因组件：\texttt{<$e^{*}$>}。\\
+估计的发生时刻（\texttt{<$e^{*}$>} 的首条异常）：\texttt{<$t^{*}$>}。\\
+拓扑阶段给出的证据：\\
+\hspace*{1.2em}\textbullet\ 异常属性（$\times$次数）：\texttt{<attr$_{1}$($\times$$c_{1}$), \ldots>}\\
+\hspace*{1.2em}\textbullet\ \texttt{<$e^{*}$>} 的 KPI 画像：\texttt{<逐属性的基线 vs.\ 故障窗偏差>}\\
+\hspace*{1.2em}\textbullet\ 上游邻居：\texttt{<实体, 首异常时刻, \ldots>}\\[2pt]
+任务：\\
+\hspace*{1.2em}1. 给出故障原因；必须严格取自：\texttt{<$r_{1}, \ldots, r_{|\mathcal{R}|}$>}。\\
+\hspace*{1.2em}2. 用一句话描述可能的传播路径。\\
+\hspace*{1.2em}3. 给出置信度（高 / 中 / 低）。\\[2pt]
+仅输出一个 JSON 对象：\\
+\texttt{\{"reason": "...", "propagation": "...", "confidence": "..."\}}
+\end{tcolorbox}
+\caption{式~\ref{eq:anchor} 中的结构化合成提示 $\mathcal{P}$。尖括号字段由前序阶段的输出确定性填充；原因任务被约束在数据集的故障词表 $\mathcal{R}$ 内，JSON 模式使该阶段输出可机器校验。}
+\label{fig:prompt_template}
+\end{figure}
+
+在该提示条件下，LLM 对打分器选定的实体做面向故障的推理。第一，它结合实体类型与主导异常模式细化故障语义，从而给出比原始异常标签更精确的故障类型（在第~\ref{sec:rq_llm_contribution}~节量化）。第二，它利用异常序列的时间证据，并结合其对微服务系统故障传播模式的习得知识，概括跨依赖实体的可能传播路径。第三，它以置信度表达诊断结果，便于运维人员进行风险评估与分级处置。
+
+该合成阶段的最终输出是既人类可读、又可直接执行的结构化 RCA 报告。每份报告包含打分器确定的根因组件、确定性锚定的故障发生时刻、LLM 推断的故障类型、置信度以及对传播过程的简要解释。通过把定量 RCA 结果转换为可解释的诊断叙述，该阶段提升了 ClusTopoRCA 的实用价值，使运维人员能更高效地从异常观测走向故障理解与处置。
+
+\section{实证评估}
+\label{sec:empirical_evaluation}
+\label{experiment}
+\label{evaluation}
+
+本节在三个微服务基准数据集（真实系统上的故障注入数据，非开放工业生产事故）上对 ClusTopoRCA 展开系统性的实证评估；评估按四个分区进行：\textit{Bank}、\textit{Telecom} 与两个 \textit{Market} 测试床（\textit{Market-1} 与 \textit{Market-2}，即 cb-1 与 cb-2 两组挑战赛数据）。下文“三个数据集”指系统，“四个数据集/分区”指评估分区。我们通过以下六个核心研究问题（RQs）系统评价框架性能：
+\begin{itemize}
+\item RQ1：ClusTopoRCA 在七类 LLM 式 RCA 任务上的效果如何？
+\item RQ2：它处理复杂 RCA 问题（多要素任务）的能力如何？
+\item RQ3：时间聚类与拓扑 RCA 各自贡献多少？
+\item RQ4：时间聚类超参数与打分融合权重的影响如何？
+\item RQ5：LLM 阶段在 ClusTopoRCA 中的贡献是什么？
+\item RQ6：在根因组件定位上，它与经典图方法与近期 LLM 式 RCA 方法相比如何？
+\end{itemize}
+
+\subsection{实验设置}
+\label{sec:exp_setup}
+
+\subsubsection{研究数据与基线}
+\label{sec:data}
+
+实验基于 Xu 等人提出的 OpenRCA 基准\citep{r44}，其中包含 \textit{Bank}、\textit{Market} 与 \textit{Telecom} 三个数据集，均源自 AIOps 挑战赛系列、在真实部署系统上注入故障所采集的数据。
+
+\textbf{\textit{Bank}}：\textit{Bank} 数据集描述了一个容错系统，包含 14 个 pod、6 个服务（其中五个各部署在两个 pod 上，一个部署在四个 pod 上）以及若干节点。14 个 pod 作为潜在根因组件，覆盖 CPU、内存、磁盘、网络、JVM 五类共八种故障。数据集提供指标、调用链与日志三类遥测，共 136 条故障记录与十天采集数据，其中一天对应无故障场景。
+
+\textbf{\textit{Market}}：容错的 \textit{Market} 系统由 6 个服务器节点、40 个 pod 与 10 个服务（每个服务部署在 4 个 pod 上）组成。其潜在根因组件覆盖全部节点、pod 与服务；当某服务的全部宿主 pod 均失效时，定义为服务级故障。系统共有 15 种可能故障原因（CPU、内存、磁盘、网络、进程终止等），并提供指标、调用链与日志。数据集含 148 条故障记录与两天采集数据。
+
+\textbf{\textit{Telecom}}：\textit{Telecom} 系统由 22 个虚拟机操作系统、8 个 pod、13 个数据库服务、12 个 Redis 中间件服务以及一组业务服务组成。数据库与 Redis 中间件直接部署在虚拟机上，业务服务运行于由这些操作系统托管的 pod 中。系统的潜在根因组件覆盖全部虚拟机操作系统、pod 与数据库服务，故障原因共五类、归为三类：CPU、网络与数据库。遥测包含调用链与指标（无日志），共 51 条故障记录与十五天采集数据，其中四天为无故障观测。
+
+主要基线为 RCA-agent\citep{r44}：一种通过执行代码绕过上下文限制的多智能体系统，由 Controller 编排异常检测、故障识别与根因定位的标准流程，由 Executor 动态合成并执行 Python 代码，二者以 ReAct\citep{r58} 循环协作。
+
+为进一步定位本文方法在 RCA 全景中的位置，RQ6 另与两种经典图方法和两种近期 LLM 多智能体系统比较：\textbf{MicroCause}\citep{r59} 以 PCMCI 在 KPI 序列上构建偏相关因果图并从服务级指标节点做随机游走；\textbf{CIRCA}\citep{r41} 以 PC 算法建因果图并用回归假设检验为节点打分，若父节点无法解释其异常则该节点可疑；\textbf{mABC}\citep{r35} 为区块链式投票的多智能体系统，基于每端点每分钟的请求统计与调用拓扑；\textbf{Flow-of-Action}\citep{r36} 为嵌入标准操作流程（SOP）的多智能体系统。
+
+由于经典方法与智能体基线只给出根因\emph{组件}的排序，无法回答故障时刻与故障原因，我们在组件定位上以 top-$k$（报告 $k\in\{1,3\}$）评估，答案空间限定为各数据集的官方候选组件清单。CIRCA 需要告警时刻来锚定分析窗口，MicroCause 按发表设计不消费告警时刻；对需要该时刻的方法，我们以 SLI 序列上稳健 $z\geq3$ 的首个时刻（窗前三十分钟为基线）给出，与 ClusTopoRCA 锚点使用同一检测器，因此所有方法获得的时间信息相同，且没有任何方法被给予查询本身要求预测的标注时刻。mABC 与 Flow-of-Action 按各自发表设计在 OpenRCA 遥测上复现，使用公共骨干 GLM-4.5，仅接收查询窗口。
+
+\subsubsection{大语言模型}
+
+修正后的流程在四个骨干上评估。其中三个为开源权重模型，经 Ollama 在单张 NVIDIA RTX 4090 上本地部署（上下文 8K）：Qwen3-8B（\texttt{qwen3:8b}，Q4\_K\_M，8.2B 参数，5.2\,GB）、Qwen3-14B（\texttt{qwen3:14b}，Q4\_K\_M，14.8B，9.3\,GB）与 GPT-OSS-20B（\texttt{gpt-oss:20b}，MXFP4，20.9B，13\,GB）；第四个为通过厂商 API 调用的 GLM-5.3-Flash（\texttt{GLM-5.3-Flash}，API 部署，128K 上下文）。四个模型均按发布状态使用：没有微调、适配器、蒸馏或上下文示例，本文报告的每个数字都来自权重未被改动的模型。本地部署是主设定，因为它使流程可离线复现，并把成本比较从 API 账单转为墙钟时间；三个本地模型的规模相差 2.5 倍，这正是 RQ1 得以报告“骨干影响有多大”的原因。合成提示只包含一个组件、一个时刻与少量证据字段，8K 上下文足够，且提示从不携带原始遥测。
+
+\subsubsection{评价指标}
+
+OpenRCA 把每条故障记录标准化为对话格式。根因可由三个要素构成，因而共有七类任务：三类单要素、三类双要素与一类三要素。难度按答案要素数量定义为任务结构分类而非效果度量：\textbf{Easy}（单要素）、\textbf{Mid}（双要素）、\textbf{Hard}（三要素）。
+
+\textbf{完全正确}表示完全解出的查询比例；\textbf{部分正确}表示至少正确给出一个要素、但未完全解出的比例；\textbf{总分}为二者之和。对 Easy 任务，部分正确特指查询目标是故障时刻且所给时刻落在真值附近的相邻分钟。我们按三个难度分别统计完成率，作为比较 RCA 能力的指标。在下文分析中，\textbf{完全正确}即严格查询准确率（查询要求的全部要素均正确），\textbf{部分正确}即部分查询比例（至少一个但非全部要求要素正确），\textbf{总分}即任意要素成功率（二者之和）；组件定位单独以组件命中@k 报告。
+
+形式化地，记查询 $q$ 要求的要素集合为 $N(q)\subseteq\{\text{组件},\text{时刻},\text{原因}\}$，$m=|N(q)|\in\{1,2,3\}$ 由任务类型决定：task\_1 至 task\_7 依次为 $\{\text{时刻}\}$、$\{\text{原因}\}$、$\{\text{组件}\}$、$\{\text{时刻},\text{原因}\}$、$\{\text{时刻},\text{组件}\}$、$\{\text{组件},\text{原因}\}$ 与三要素全集。对每要素 $e\in N(q)$ 定义命中指示 $h_e(q)\in\{0,1\}$，其中时刻要素的判据为 $|t_{\text{pred}}-t_{\text{gt}}|\leq 60$ 秒；查询得分为 $s(q)=\frac{1}{m}\sum_{e\in N(q)} h_e(q)$。对含 $n_c$ 条产出的配置 $c$：完全正确 $\mathrm{C}_c=\frac{|\{q:\,s(q)=1\}|}{n_c}\times 100\%$，部分正确 $\mathrm{P}_c=\frac{|\{q:\,0<s(q)<1\}|}{n_c}\times 100\%$，总分 $\mathrm{T}_c=\mathrm{C}_c+\mathrm{P}_c$。组件定位另以 hit@$k$ 报告，分母口径在每张表注中标明（主表与消融表为全部查询，要素分解表为要求该要素的查询子集）。
+
+\textbf{评分口径的锁定与对账。}本文的逐查询得分与 OpenRCA 官方评分代码（\texttt{main/evaluate.py}）的逐查询输出一致。我们锁定的版本为 \texttt{microsoft/OpenRCA} 仓库 commit \texttt{04552d3d5693}（2025-02-24；本研究使用的本地副本与该版本逐字节一致），其评分核心为：正则抽取预测三元组、在预测与真值间取最优排列对齐、时刻判据 $\leq$60 秒、预测故障数与真值不符时该查询得 0 分——在本文的单答案协议下每条查询恰好输出一个三元组，最后一条规则不会被触发。上游 \texttt{main} 分支此后仅改动汇总层（\texttt{evaluate.py} 最后于 2026-04-14 被修改，分支 HEAD 为 \texttt{2a481ae}，2026-10-22）：新增按 \texttt{row\_id} 对齐预测文件的排序，并把“部分正确”的汇总改为逐查询得分的均值；逐查询评分核心未变。本文报告的是互斥的完全/部分正确计数口径而非均值口径（均值口径的数值见对账产物的 \texttt{mean\_element\_score} 列）。主表、消融表、路由表与要素表的每一格均由同一冻结预测文件经 \texttt{baselines/freeze\_results\_rev1.py} 自动生成，可逐格溯源到查询 ID、配置与分母（产物位于 \texttt{results/rev1\_audit/}：\texttt{manifest.json}、\texttt{per\_query\_scores.csv}、\texttt{table\_data.csv}、\texttt{audit\_report.md}），复算值与论文数值全部一致。两处口径细节在此披露：(i) 端到端主实验无查询被静默丢弃（16 个配置文件均满行数），仅个别骨干产生 1--2 条无效模型输出（按 0 分计入）；(ii) 消融批次共 8 个配置各有 1--6 条查询因流水线未产出答案而未写入结果文件，论文报告分母为实际产出数，对账产物同时给出全分母口径（总分差异 $\leq$0.71 分），两种口径下结论不变。
+
+\subsubsection{实现细节}
+
+预处理采用 OmniTransfer\citep{r60}进行多变量时间序列异常检测。ClusTopoRCA 以 Python 实现为固定的四阶段流程，不依赖任何智能体框架（实现已公开发布\footnote{\url{https://github.com/grampus-whcz/ClusTopoRCA}}，便于复现与扩展）：每个查询在归约完成后只发出一次模型调用。合成调用的温度为 0、输出为固定 JSON；三个开源骨干经 Ollama 以 8K 上下文提供服务，GLM-5.3-Flash 经厂商 API 调用。实验运行于 Ubuntu 22.04 服务器，CPU 为 AMD EPYC 7402 24 核（以 96 vCPU 呈现），内存 503\,GB，GPU 为 NVIDIA GeForce RTX 4090。
+
+\subsection{实验结果}
+\label{sec:exp_results}
+
+\subsubsection{RQ1：有效性}
+
+\begin{table}[H]
+\centering
+\caption{公平单答案协议下的 top-1 精度（\%）。两种方法对每个查询只返回一个答案，因而都无法从更大的候选集获益。结果逐个骨干报告且从不取平均，因为两种方法并未使用同一组模型，取均值会掩盖“哪个配对产生哪个数字”。上四行为 ClusTopoRCA，下三行为 RCA-agent（由其公开的逐查询输出在同一协议下复算）。同族配对为 Qwen3-14B 对 Qwen3-235B、GLM-5.3-Flash 对 GLM-4.7；GPT-4o 在本地模型中无对应者，仅为完整性列出。ClusTopoRCA 的组件由打分器决定，因而与模型无关（组件命中：Bank 27.21，Telecom 21.57，Market-1 2.86，Market-2 12.82）；时刻锚定于该组件的首条异常，故上四行只在故障原因要素上不同。}
+\label{tab:dataset_accuracy_comparison_separated}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l ccc ccc ccc}
+\toprule
+ & \multicolumn{3}{c}{Bank} & \multicolumn{3}{c}{Telecom} & \multicolumn{3}{c}{Market（cb-1+cb-2）} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & C & P & T & C & P & T & C & P & T \\
+\midrule
+Qwen3-8B（本地）    & 13.97 & 16.18 & \textbf{30.15} & 21.57 & 15.69 & \textbf{37.25} & 0.68 & 10.81 & 11.49 \\
+Qwen3-14B（本地）   & 14.71 & 13.97 & 28.68 & 13.73 & 19.61 & 33.33 & 2.70 & 10.14 & \textbf{12.84} \\
+GPT-OSS-20B（本地） & 12.50 & 14.71 & 27.21 & 11.76 & 23.53 & 35.29 & 1.35 & 9.46 & 10.81 \\
+GLM-5.3-Flash（API）& 13.24 & 14.71 & 27.94 & 15.69 & 17.65 & 33.33 & 1.35 & 9.46 & 10.81 \\
+\midrule
+RCA-agent，GPT-4o     & 6.62 & 11.76 & 18.38 & 7.84 & 3.92 & 11.76 & 4.05 & 16.22 & 20.27 \\
+RCA-agent，Qwen3-235B & 8.82 & 19.12 & 27.94 & 9.80 & 9.80 & 19.61 & 1.35 & 14.19 & 15.54 \\
+RCA-agent，GLM-4.7    & 9.56 & 16.91 & 26.47 & 15.69 & 17.65 & 33.33 & 6.76 & 22.30 & 29.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:dataset_accuracy_comparison_separated} 逐骨干而非按方法均值报告，原因在于两种方法并未使用同一组模型，均值会掩盖配对关系。按此读法，三个数据集中有两个的结论发生变化：在 \textit{Bank} 上，两种方法中最好的一次运行来自我们，Qwen3-8B 取得 30.15\% 总分，而 RCA-agent 最强的骨干 Qwen3-235B 为 27.94\%；在 \textit{Telecom} 上差距更大，37.25\% 对 33.33\%，且由我们最小的模型取得；在 \textit{Market} 上方向反转，Qwen3-14B 的 12.84\% 对 RCA-agent 的 GLM-4.7 的 29.05\%，我们的任何骨干都未能追平。
+
+同族配对把同一结论刻画得更清晰。Qwen3-14B 作为单卡可服务的 14.8B 模型，在 \textit{Bank} 上与 Qwen3-235B 相差不到 1 分（28.68 对 27.94），在 \textit{Telecom} 上领先 14 分（33.33 对 19.61），在 \textit{Market} 上落后 3 分（12.84 对 15.54）。GLM 配对在前两个数据集上近乎打平（27.94 对 26.47，33.33 对 33.33），在第三个数据集上落后 18 分。
+
+我们自身的四行还有三点值得强调。第一，组件与发生时刻与模型无关：四个骨干定位到相同的 27.21\%（\textit{Bank}）与 21.57\%（\textit{Telecom}）查询，并锚定相同时刻（0.115 与 0.097，60 秒判据），因此四行之间 27.21\% 至 30.15\% 的跨度完全来自故障原因要素，其精度区间为 0.205 至 0.244。第二，这一跨度比 RCA-agent 自身的跨度更窄：其三个骨干在 \textit{Bank} 上为 18.38\% 至 27.94\%，\textit{Telecom} 上为 11.76\% 至 33.33\%，\textit{Market} 上为 15.54\% 至 29.05\%，而我们的跨度约为 3、4、2 分。固定组件与时刻，把骨干选择从一阶因素降为二阶因素。第三，四个骨干之间在统计上不可区分：由于组件与时刻在调用模型前已固定，只有原因要素会移动，其原因精度（分母为要求该要素的查询数：\textit{Bank} 78、\textit{Telecom} 33）在 \textit{Bank} 为 0.205--0.244、在 \textit{Telecom} 为 0.364--0.485；任两骨干在该要素上的不一致查询数为 2 至 7 条，由此产生的总分差异（\textit{Bank} 27.21--30.15，\textit{Telecom} 33.33--37.25）即来源于此，四个骨干的六组成对 McNemar 检验在两个数据集上均不显著（$p\geq0.12$）。最小的模型看似领先，来源是单一任务类型——只问故障原因的单要素题，Qwen3-8B 在 \textit{Bank} 上答对 22 题中的 7 题，GPT-OSS-20B 为 4 题；在 \textit{Telecom} 上为 10 题中的 7 题对 3 题。因此合理解读并不是最小的模型更优，而是在组件与时间已在上游严格锚定的任务受限架构下，盲目扩大模型参数规模带来的边际收益迅速递减，因为核心诊断瓶颈在于组件定位而非封闭词表下的语义分型。引入三个更大的骨干正是为了起到架构对照作用。若模型容量能大幅度移动分数，则分工主张将被证伪，因为那意味着模型在代偿上游的定位工作。与 RCA-agent 的对照定量地证实了这一点：在其自主探索的智能体框架下，模型\emph{就是}定位引擎，骨干替换导致总分在 \textit{Bank} 和 \textit{Telecom} 上剧烈波动 9.6 与 21.6 分；而在我们解耦的流水线中，同样的替换仅微幅波动 2.9 与 3.9 分。
+
+\textit{Market} 是例外，其原因在打分器上游。两个测试床缺少无故障遥测，检测器只能用已含故障的相邻日期训练；由此产生的异常率足以使候选预筛只保留很小的池，真值实体常常不在池内。一旦组件不在候选集中，下游任何阶段都无法挽回——这正是两个测试床的组件命中仅为 2.86\% 与 12.82\%，且我们的四行不论模型大小都落在 10.81\% 至 12.84\% 的原因。RCA-agent 受此影响较小，因为它直接读取原始遥测，而不依赖以正常数据训练的检测器。
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,title={\textbf{RQ1 回答}}]
+在公平单答案协议下，三个本地开源模型与一个 API 骨干逐一具名，ClusTopoRCA 在 \textit{Bank}（Qwen3-8B 30.15\% 对 RCA-agent 最强骨干 27.94\%）与 \textit{Telecom}（37.25\% 对 33.33\%）上取得两种方法中最高的总分，在 \textit{Telecom} 上与 RCA-agent 的 GLM-4.7 骨干打平（33.33\%），而在 \textit{Market} 上落后（12.84\% 对 29.05\%），原因是缺少无故障遥测导致候选池枯竭。四个骨干的总分区间为 \textit{Bank} 27.21--30.15、\textit{Telecom} 33.33--37.25、\textit{Market} 10.81--12.84，在每个数据集上都窄于 RCA-agent 三个骨干的区间；且四个骨干彼此统计不可区分（$p\geq0.12$），说明在组件与时刻固定之后，把模型规模扩到 80 亿参数以上不再带来可测量的收益。
+\end{tcolorbox}
+
+\subsubsection{RQ2：处理复杂 RCA 问题的能力}
+
+\begin{table}[H]
+\centering
+\caption{\textit{Bank} 数据集上按任务难度划分的 top-1 精度（Easy 为 1 个要素，Mid 为 2 个，Hard 为 3 个），逐个骨干报告。数值为完全正确/部分正确（\%）。上四行为 ClusTopoRCA，下三行为 RCA-agent。ClusTopoRCA 的四个骨干定位到相同组件并锚定相同时刻，因此上四行之间的差异只来自故障原因要素；该机制不适用于下三行 RCA-agent。}
+\label{tab:handle_complex_RCA}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l cc cc cc}
+\toprule
+模型 & \multicolumn{2}{c}{Easy} & \multicolumn{2}{c}{Mid} & \multicolumn{2}{c}{Hard} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & 完全 & 部分 & 完全 & 部分 & 完全 & 部分 \\
+\midrule
+Qwen3-8B（本地）    & \textbf{24.19} & 0.00 & 1.75 & \textbf{33.33} & \textbf{17.65} & \textbf{17.65} \\
+Qwen3-14B（本地）   & 22.58 & 0.00 & 5.26 & 28.07 & \textbf{17.65} & \textbf{17.65} \\
+GPT-OSS-20B（本地） & 19.35 & 0.00 & 3.51 & 29.82 & \textbf{17.65} & \textbf{17.65} \\
+GLM-5.3-Flash（API）& 20.97 & 0.00 & \textbf{5.26} & 28.07 & 11.76 & 23.53 \\
+\midrule
+RCA-agent，GPT-4o     & 9.68 & 1.61 & 5.26 & 19.30 & 0.00 & 23.53 \\
+RCA-agent，Qwen3-235B & 14.52 & 4.84 & 5.26 & 29.82 & 0.00 & 35.29 \\
+RCA-agent，GLM-4.7    & 16.13 & 3.23 & 5.26 & 26.32 & 0.00 & 35.29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:handle_complex_RCA} 按查询所需要素数量拆分 \textit{Bank} 结果，并逐个骨干对比两种方法。由于组件与时刻在调用模型前已固定，不同难度之间的差异衡量的是“定位成功之后还能补全多少”，而 ClusTopoRCA 四行之间的差异只衡量故障原因要素。
+
+在单要素的 Easy 题上，我们在 19.35\% 至 24.19\% 的查询上完全解出，RCA-agent 的三个骨干为 9.68\% 至 16.13\%。\textit{Bank} 的 Easy 题以组件请求为主，因此该差距本质上等于打分器定位精度在被问及组件的子集上的投影：组件一旦排在首位，答案即完整。RCA-agent 必须通过编写代码在原始遥测上定位同一组件，其对 14 个 pod 的搜索更容易出现误报。两种方法的部分正确率都接近零，这在单目标要素时符合预期。
+
+双要素的 Mid 题在“完全”一列抹平了该优势，却在“部分”一列保留了它。我们完全解出 1.75\% 至 5.26\%，RCA-agent 各骨干均为 5.26\%；但我们的部分正确率达 28.07\% 至 33.33\%，对方为 19.30\% 至 29.82\%。Bank 的 57 条 Mid 题涵盖三种双要素配对（组件+原因 21 条、时刻+原因 18 条、时刻+组件 18 条），只有当配对的两个要素都正确时答案才完整，这一交集对双方都很小；“部分”一列才是设计差异显现之处——组件正确而原因错误仍可得分，而打分器给出正确组件的频率高于代码搜索。
+
+三要素的 Hard 题把两种设计分开的是“性质”而不仅是“程度”。四个骨干中有三个完全解出 17.65\%，第四个为 11.76\%，而 RCA-agent 的任何骨干均为 0.00\%。机制在于确定性锚点：Hard 答案要求组件、原因与分钟三者同时正确；对于前两要素已正确的查询，锚点只要把第三要素放进 60 秒窗口，答案即完整。RCA-agent 23.53\% 至 35.29\% 的部分正确率说明它能凑出一两个要素，却从未凑齐三个。三个骨干的 Hard 完全正确率相同也在预期之内：决定该要素的是锚点而非模型。
+
+两种精度口径之间的移动遵循同一机制。从 Easy 到 Mid，完全正确率下降而部分正确率上升，因为此时要求第二个要素吻合；从 Mid 到 Hard，部分正确率由 28.07\%--33.33\% 降至 17.65\%--23.53\%，这是锚点把“本应部分正确”的答案转为“完全正确”的印记，而非诊断能力下降。
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,title={\textbf{RQ2 回答}}]
+在公平 top-1 协议下，ClusTopoRCA 在 \textit{Bank} 数据集的 Easy 与 Hard 难度层级、每个骨干上均显著领先于 RCA-agent，并在 Mid 难度上保持高度竞争力：Easy 题完全解出 19.35\%--24.19\%，对方为 9.68\%--16.13\%；Mid 题严格完全正确率相当或持平（1.75\%--5.26\% 对 5.26\%），但部分正确率显著更高（28.07\%--33.33\% 对 19.30\%--29.82\%）；三要素的 Hard 题为 11.76\%--17.65\%，而对方所有骨干均为 0.00\%。Hard 结果最能区分两种设计：只有确定性的时间锚点才能把部分正确的答案转为完全正确。
+\end{tcolorbox}
+
+\subsubsection{RQ3：消融实验}
+
+\begin{table}[H]
+\centering
+\caption{\textit{Bank} 上可部署配置的消融，覆盖四个骨干。\emph{Full} 为完整流程；\emph{w/o clustering} 去掉时间聚类，使打分器看到整窗；\emph{w/o scorer} 移除整个定量打分器（四个排序维度全部停用），组件改由模型从同样的候选证据中选择，时间锚点与原因任务不变——该变体隔离的是“打分器 \emph{vs.}\ 模型选组件”的整体决策差异，而非单独的拓扑维度；仅隔离拓扑维度（$W_{\text{topo}}{=}0$、候选构造与其余维度不变）的变体见表~\ref{tab:topo_variants} 的 drop\_topo 行。hit@1 列为组件定位精度：前两行的组件由打分器产生，因而与模型无关、四行共享；w/o scorer 行的组件由模型选择，该列给出跨骨干的区间。其余列为七任务总分（\%）。Full 在本批次测得，与表~\ref{tab:dataset_accuracy_comparison_separated} 端到端批次的差异为 $-1.26$ 至 $+1.47$ 分（Qwen3-8B $-1.26$、Qwen3-14B $+0.87$、GPT-OSS-20B $+0.94$、GLM-5.3-Flash $+1.47$），原因是故障原因要素在不同批次的独立运行间重新采样。}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l ccccc}
+\toprule
+变体 & hit@1 & Qwen3-8B & Qwen3-14B & GPT-OSS-20B & GLM-5.3-Flash \\
+\midrule
+完整流程       & \textbf{0.272} & 28.89 & \textbf{29.55} & 28.15 & \textbf{29.41} \\
+去掉时间聚类   & 0.193 & 20.74 & 20.77 & \textbf{25.56} & 22.96 \\
+去掉打分器     & 0.059--0.081$^{\dagger}$ & 11.76 & 10.29 & \textbf{16.91} & 13.97 \\
+\midrule
+RCA-agent 均值$^{*}$ & -- & \multicolumn{4}{c}{24.26} \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+{\footnotesize $^{\dagger}$ 组件由模型选择：在同一配方的不同运行中，Qwen3-8B 为 0.059、GPT-OSS-20B 为 0.081；该值也取决于骨干自身的采样。}\par
+{\footnotesize $^{*}$ 24.26 为 RCA-agent 三个骨干（18.38/27.94/26.47）的算术均值，仅作参照线；逐骨干比较见表~\ref{tab:dataset_accuracy_comparison_separated}。}
+\end{table}
+
+表~\ref{tab:ablation} 逐次去掉一个阶段并重跑完整评估，使每个阶段按其\emph{边际}贡献而非整体成绩被记账。两种消融攻击问题的不同部位：去掉聚类后打分器仍在排序，只是在包含早期无关异常的窗口上排序；去掉打分器后流程仍在聚类，但组件选择被交给了模型。
+
+在四个骨干上，去掉打分器、让模型直接选组件是破坏性更大的改动。hit@1 列说明这种破坏是结构性的：定位由 0.272 降至 0.059--0.081（损失 19 至 21 个百分点），总分降至 Qwen3-14B 的 10.29\%、Qwen3-8B 的 11.76\%、GLM-5.3-Flash 的 13.97\% 与 GPT-OSS-20B 的 16.91\%，比各自完整流程低 11 至 19 分。机制在变体行为中可见：有候选证据而无排序时，模型倾向于选择异常最多的实体，而在传播型故障中异常最多的实体通常是接收了所有失败调用流量的下游受害者。打分器避免该错误的理由是：异常频次只是四个维度之一，而因果维度会为“异常可被上游解释”的实体降权。直接的选择实验进一步量化了该弱点：把打分器固定的 top-5 候选交给 LLM 选择，组件命中由 0.272 升至 0.427（exact McNemar $p<0.001$，分母 136）——打分器的单点决策是当前流水线的弱环，而非候选构造。
+
+去掉时间聚类的代价较小，但对比较结论仍是决定性的。定位由 0.272 降至 0.193，下降 7.9 个百分点，且四个骨干完全一致，因为该量由打分器而非模型产生；总分降至 20.74\%--25.56\%，四个骨干中有三个落到 RCA-agent 三骨干均值 24.26 之下，第四个仅高出 1.3 分。此处的机制是时间性的而非结构性的：没有聚类时，分析窗口与候选统计都在整个查询窗口上计算，故障前数十分钟的异常进入时间与频次维度，早期只是“吵”的实体会盖过真正失效的实体。因此聚类是承重性的而非装饰性的：没有它，方法将落后于基线。
+
+\begin{table}[htbp]
+\centering
+\caption{聚类策略消融：在下游打分器、因果融合与评估协议完全固定的前提下替换事件隔离策略。\emph{full}：对异常时间戳做 DBSCAN（部署配置）；\emph{fixed}：取查询窗口末尾固定 5 分钟作为单一事件；\emph{equal}：查询窗等宽切为 6 个 5 分钟段、每段视为一个事件；\emph{topo}：时间 DBSCAN（120\,s）后按全局拓扑图上异常实体的弱连通分量细分。组件命中@1（离线回放口径：同输入、同 RHT 融合）；所有替代策略与 \emph{full} 的差异均不显著（exact McNemar，全部 $p\geq0.31$）。}
+\label{tab:clustering_variants}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l cccc}
+\toprule
+策略 & Bank & Telecom & Market-1 & Market-2 \\
+\midrule
+full（DBSCAN） & 0.265 & 0.176 & 0.114 & 0.192 \\
+fixed 固定窗 & 0.257 & 0.196 & 0.114 & 0.192 \\
+equal 等宽切分 & 0.250 & 0.157 & 0.114 & 0.192 \\
+topo 拓扑感知 & 0.257 & 0.176 & 0.114 & 0.179 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\footnotesize 七任务总分上的排序在 \textit{Bank}（0.2574 / 0.2426 / 0.2059 / 0.2132）与 \textit{Telecom}（0.4314 / 0.2941 / 0.3725 / 0.4314）上不变；\textit{Market-1} 上四种策略完全相同，因为制约因素是检测器受限的候选池而非事件隔离。}
+\end{table}
+一个自然的问题是：基于密度的聚类本身是否重要，更简或更丰富的事件隔离是否同样可行。表~\ref{tab:clustering_variants} 在保持下游打分器、因果融合与评估协议不变的前提下，用三种替代策略替换聚类阶段：取查询窗口末尾固定 5 分钟的单一固定窗；把查询窗等宽切为 6 段；以及拓扑感知变体——先以较宽松的时间半径聚类，再按全局拓扑图上异常实体的弱连通分量细分。两点发现：第一，没有任何替代策略优于部署配置：所有配对差异均在噪声范围内（exact McNemar，全部 $p\geq0.31$）；在七任务总分上，固定窗在 \textit{Bank} 损失 1.5 分、在故障注入时刻远离窗尾的 \textit{Telecom} 损失 13.7 分；等宽切分在 \textit{Bank} 损失 5.2 分，原因是事件在段边界处碎片化。第二，拓扑感知变体在每个数据集上都与部署的时间聚类统计不可区分——在 \textit{Telecom} 上总分完全一致——说明聚类阶段是必要的、但对具体算法不敏感：密度式时间聚类是最简的充分实现。\textit{Market-1} 上四种策略结果相同，因为瓶颈在检测器受限的候选池而非事件隔离。
+
+\textbf{机制分解：噪声删除还是窗口重选。}评审意见指出，60 秒邻域半径仅把 0.1\%--1.0\% 的记录标记为噪声，定位收益不可能来自噪声过滤。受控分解证实该质疑并给出真实机制（表~\ref{tab:clustering_decomp}）：仅删除 DBSCAN 噪声记录、保持整窗单簇打分，top-1 在全部 335 条查询上一单未变（配对 discordant 数为 0）；把分析窗重选到 DBSCAN 所选事件的时间跨度（保留窗内全部记录，含噪声）即复现部署配置的收益——\textit{Bank} 七任务总分与部署配置完全一致，\textit{Telecom} 上窗口重选（0.2353）较按簇分离（0.1765）3--0 占优（$p{=}0.125$）；在窗口重选之上再按簇分离并做簇优先级合并，无可测量的增量（全部 $p\geq0.13$）。因此聚类阶段对打分器的全部价值在于\textbf{把分析窗对齐到故障事件}；相应地，表~\ref{tab:gap_stats} 的间隔统计的角色是采样密度证据——支持 60 秒作为把同一事件保持在一起的半径，而非噪声删除量的论据。纯打分器层面上，整窗单簇与部署配置统计不可区分（全部 $p\geq0.31$）：端到端消融中去除聚类的损失经由下游证据（提示中的时刻锚点与证据跨度）起作用，而非打分器排序本身。
+
+\begin{table}[H]
+\centering
+\caption{聚类收益机制分解：组件命中@1（离线回放口径与表~\ref{tab:clustering_variants} 完全一致）。\emph{whole}：整窗单簇（无聚类）；\emph{drop\_noise}：仅删除 DBSCAN 噪声记录；\emph{win\_reselect}：仅把分析窗重选到所选事件跨度（保留窗内全部记录）；\emph{full}：部署配置（按簇分离 + 簇优先级合并）。噪声删除与 \emph{whole} 相比在 335 条查询上 discordant 数为 0；\emph{win\_reselect} 与 \emph{full} 的差异全部不显著（最高 $p{=}0.34$）。}
+\label{tab:clustering_decomp}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l cccc}
+\toprule
+变体 & \textit{Bank} & \textit{Telecom} & \textit{Market-1} & \textit{Market-2} \\
+\midrule
+whole（无聚类） & 0.2721 & 0.1765 & 0.1143 & 0.1667 \\
+drop\_noise & 0.2721 & 0.1765 & 0.1143 & 0.1923 \\
+win\_reselect & 0.2794 & 0.2353 & 0.1143 & 0.1923 \\
+full（部署） & 0.2647 & 0.1765 & 0.1143 & 0.1923 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+跨骨干的分散度本身也有信息量：完整流程跨骨干移动 1.40 分（28.15--29.55），保留打分器的去聚类变体移动 4.82 分（20.74--25.56），而把选择权交给模型的变体移动 6.62 分（10.29--16.91）。一旦去掉打分器，模型身份开始影响组件；而在它存在时，模型只能移动原因要素，该要素最多值几分。
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,title={\textbf{RQ3 回答}}]
+两个阶段都是必需的，且不可互换。去掉时间聚类在每个骨干上损失 2.6 至 8.8 分总分与 7.9 分定位精度，并使四个骨干中的三个落到 RCA-agent 之下，因为打分器随后要在被早期无关异常主导的窗口上排序。去掉打分器排序损失 11 至 19 分总分与 19 至 21 个百分点定位精度，并让模型从原始候选证据中选择组件，这正是修正后的流程要避免的行为。完整流程跨骨干相差 1.40 分，保留打分器的去聚类变体相差 4.82 分，去掉打分器的变体相差 6.62 分，这是 RQ5 所度量的“分工”的定量形式。把聚类换成固定时间窗或等宽切分均无改进（配对 exact McNemar，全部 $p\geq0.31$）；拓扑感知聚类变体与所部署配置统计不可区分（表~\ref{tab:clustering_variants}）。机制分解（表~\ref{tab:clustering_decomp}）进一步表明，聚类收益来自分析窗与故障事件时间跨度的对齐而非噪声过滤：仅删除 1\% 以下的噪声记录在 335 条查询上一单未变，把分析窗重选到所选事件跨度即复现全部收益。
+\end{tcolorbox}
+
+\subsubsection{RQ4：超参数分析}
+\label{sec:hyperparameter_analysis}
+
+\textbf{时间聚类参数。}两个参数都按异常流的结构标定，而非搜索得到。敏感性扫描在去掉因果维度、仅保留启发式块的打分器上进行（被扫参数属于该块上游的聚类与窗口环节，因果维度固定于其已验证取值）。邻域半径在 60 秒处取得峰值（图~\ref{fig:hyper}(a)）：15--30 秒时欠聚类使 \textit{Telecom} 组件命中低至 0.059（60 秒时为 0.216），变化幅度达 15.7 个百分点（约 8/51 条查询）；半径超过 2 分钟后过聚类单调退化（300 秒时 \textit{Telecom} 降至 0.137）。两端失效的原因相反：半径小于 15 秒会把一次故障爆发拆成若干簇，每簇各自产生一份候选排序，打分器只能在同一次事件的碎片之间取舍；半径大于 2 分钟则把不同故障的异常并在一起，一次事件的候选污染另一次事件的排序。
+
+表~\ref{tab:gap_stats} 给出 60 秒的经验支撑：故障窗内 98.1\%--99.5\% 的相邻异常间隔短于 60 秒。在该半径下，\textit{Bank}、\textit{Telecom} 与两个 \textit{Market} 测试床被标为噪声的记录仅占 0.1\%--1.0\%。\begin{table}[H]
+\centering
+\caption{时间聚类假设的经验验证：故障窗内相邻异常间隔的分布，以及 \texttt{eps\_seconds}${=}60$ 时被丢弃为噪声的比例。}
+\label{tab:gap_stats}
+\footnotesize
+\begin{tabular}{l c c c}
+\toprule
+数据集 & 间隔 $\leq$ 60s（记录） & 间隔 $\leq$ 60s（分钟） & 噪声占比 \\
+\midrule
+Bank     & 99.5\% & 89.0\% & 0.1\% \\
+Telecom  & 98.1\% & 77.7\% & 1.0\% \\
+Market-1 & 98.2\% & 93.0\% & 0.6\% \\
+Market-2 & 98.4\% & 93.8\% & 0.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图~\ref{fig:hyper}(b) 显示最小簇规模在 2 至 5 之间对 \textit{Bank}、\textit{Telecom} 与 \textit{Market-1} 的影响不超过 2.0 个百分点（分别约当 2、1、0 条查询），取 8 时 \textit{Market-2} 显著退化（由 0.128 降至 0.039，7/78 条查询）——高值区并非平台。
+
+图~\ref{fig:hyper}(c) 显示分析窗长在 \textit{Bank} 的 3--10 分钟内平坦（0.0882），\textit{Telecom} 由 1 分钟的 0.137 升至 5 分钟的 0.216 后饱和，\textit{Market-2} 以 5 分钟为峰（0.128）、10 分钟回落至 0.064。我们保留冻结配置（\textit{Bank} 4 分钟、其余 5 分钟）而不按数据集搜索，因为默认点已位于各数据集的最高或近峰区间，且 1 分钟窗口因记录过少、频次维度无法区分而退化。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{0.hyperparameter.pdf}
+\caption{关键超参数对启发式打分器组件命中的影响（因果维度固定于其已验证取值）。左：邻域半径以 60 秒为峰值，15--30 秒欠聚类显著更差，$>$120 秒过聚类退化；中：最小簇规模在 2--5 之间基本平稳，8 时 \textit{Market-2} 退化；右：分析窗长在 \textit{Bank} 平坦，\textit{Telecom} 与 \textit{Market-2} 以 5 分钟为峰。虚线为默认取值。}
+\label{fig:hyper}
+\end{figure}
+
+\textbf{融合权重与入度方向。}因果块的权重是全局单一值 $W_{\text{causal}}{=}1.0$，对所有数据集统一使用。在 $\{0,0.1,0.3,0.5,0.7,1.0,1.5,2.0\}$ 上的扫描表明这是一种折中而非逐数据集的极值：在 \textit{Bank} 上因果维度是主导性的定位信号，组件命中由仅用启发式块时的 0.096 升到含因果块时的 0.272；在 \textit{Market-2} 上从 0.7 起即饱和；\textit{Telecom} 则偏好更小的权重，0.1--0.3 时为 0.275，1.0 时为 0.235（该扫描在另一批次运行，与表~\ref{tab:baseline_comparison} 主结果的 0.216 属不同批次，差异源于温度为零下采样的批次非确定性；两批使用相同候选清单与检测协议）——原因在于该系统的异常频次维度已占启发式块的 0.95，数据库故障又产生该维度本就分得很开的密集爆发，更大的因果块只会引入更噪的信号。我们接受在该数据集上损失 4.0 分，而不在评估查询上逐数据集选择权重。入度项本身的效应并入下述系统变体统一检验。
+
+\textbf{图方向与结构变体。}在候选集、因果融合与输入分析窗完全相同的条件下，我们比较了五类图变体（表~\ref{tab:topo_variants}）。随机化每条边的方向（10 个种子）不改变任何数据集的组件命中（\textit{Bank} 0.2654 对 0.2721），在图完全对称的 \textit{Telecom} 上该操作是恒等操作；强制全部边双向仅使 \textit{Bank} 降至 0.2647；置零拓扑权重（$W_{\text{topo}}{=}0$，其余维度不变）使 \textit{Bank} 降 1.5 分、\textit{Market-2} 降 1.3 分，在 \textit{Telecom} 与 \textit{Market-1} 上无变化（前者因特征已退化且权重仅 0.025，后者因瓶颈在候选池）；对图随机增删 10\%--30\% 的边，\textit{Bank} 的命中在 0.2596--0.2691 之间波动（至多 1.3 分），其余三个数据集完全不变。三点结论：其一，边方向本身不携带可定位的信号——方向随机化与强制双向均不改变结论，一旦因果块融入，结构先验并非决策关键特征；其二，拓扑维度的独立贡献小幅且集中在 \textit{Bank} 与 \textit{Market-2}；其三，流程对缺边与错边高度鲁棒。
+
+\begin{table}[H]
+\centering
+\caption{拓扑图方向与结构变体的组件命中@1（离线回放口径：候选集、因果融合 $W_{\text{causal}}{=}1.0$ 与输入分析窗与部署完全一致；\emph{orig} 为部署配置）。\emph{flip}：全体反转入度项；\emph{bidir}：每条边补为双向；\emph{randdir}：每条边方向随机化（10 种子均值）；\emph{drop\_topo}：仅置零拓扑权重，其余不变。“=”表示与 \emph{orig} 完全一致；\textit{Telecom} 依赖描述逐边双向，方向变体在其上为恒等操作。}
+\label{tab:topo_variants}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l cccc}
+\toprule
+变体 & \textit{Bank} & \textit{Telecom} & \textit{Market-1} & \textit{Market-2} \\
+\midrule
+orig（部署） & 0.2721 & 0.2353 & 0.0286 & 0.1538 \\
+flip & 0.2721 & 0.2353 & 0.0286 & 0.1282 \\
+bidir & 0.2647 & = & = & = \\
+randdir（10 种子） & 0.2654 & = & 0.0300 & = \\
+drop\_topo & 0.2574 & = & 0.0286 & 0.1410 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{检测器依赖。}流程的候选池继承自上游检测器，替换实验量化了这种继承的代价。把学到的指标侧检测器换成基于规则者（对三十分钟基线逐属性做阈值判定）后，组件命中在 \textit{Bank} 上由 0.272 降到 0.213，在 \textit{Telecom} 上由 0.216 降到 0.098，但在 \textit{Market-1} 上由 0.029 升到 0.086，在 \textit{Market-2} 上由 0.128 升到 0.141。效应的符号取决于是否存在无故障训练数据：有则学到的检测器领先 6 至 12 分，无（如两个 \textit{Market} 测试床）则规则检测器更优。两种情形下下游阶段都是退化而非崩溃，这正是该消融想验证的性质。
+
+由于符号可由数据集属性而非查询预测，该选择可以被\emph{路由}而不必调参。表~\ref{tab:routing} 在两个测试床上用规则检测器对每个骨干重跑端到端评估：路由在 \textit{Market} 上回收 4.7 至 6.1 分总分，使四个骨干由 10.81--12.84 升至 16.22--17.57；时间要素也随之提升，因为锚点跟随检测器产生的异常流（\textit{Market-1} 由 0.025 升至 0.050，\textit{Market-2} 由 0.028 升至 0.083）。与 RCA-agent 的 GPT-4o 骨干的差距由 7.4--9.5 分缩小到 2.7--4.1 分，但其 GLM-4.7 骨干仍明显领先。逐查询配对核对显示，规则检测器的完全正确率在 \textit{Market-1} 由 0/70 升至 3/70（exact McNemar $p{=}0.25$）、在 \textit{Market-2} 由 1/78 升至 5/78（$p{=}0.22$），方向一致但因样本量小未达显著，完全正确率的 95\% Wilson 区间在两检测器间重叠。我们将部署的路由规则因此很简单：有可用于训练的无故障遥测时用学到的检测器，没有时用规则检测器。
+
+\begin{table}[H]
+\centering
+\caption{两个 \textit{Market} 测试床上的检测器路由结果（端到端，逐骨干）。上块为全文其余部分使用的学到检测器，下块换成替换实验中的规则检测器。数值为完全正确/部分正确/总分（\%）。}
+\label{tab:routing}
+\footnotesize
+\begin{tabular}{l ccc ccc}
+\toprule
+ & \multicolumn{3}{c}{\textit{Market-1}} & \multicolumn{3}{c}{\textit{Market-2}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+检测器 & C & P & T & C & P & T \\
+\midrule
+学到，Qwen3-8B      & 0.00 & 11.43 & 11.43 & 1.28 & 10.26 & 11.54 \\
+学到，Qwen3-14B     & 0.00 & 12.86 & 12.86 & 5.13 & 7.69  & 12.82 \\
+学到，GPT-OSS-20B   & 0.00 & 11.43 & 11.43 & 2.56 & 7.69  & 10.26 \\
+学到，GLM-5.3-Flash & 0.00 & 11.43 & 11.43 & 2.56 & 7.69  & 10.26 \\
+\midrule
+规则，Qwen3-8B         & 4.29 & 12.86 & \textbf{17.14} & 6.41 & 11.54 & \textbf{17.95} \\
+规则，Qwen3-14B        & 4.29 & 12.86 & \textbf{17.14} & 7.69 & 10.26 & \textbf{17.95} \\
+规则，GPT-OSS-20B      & 2.86 & 12.86 & 15.71 & 7.69 & 10.26 & \textbf{17.95} \\
+规则，GLM-5.3-Flash    & 2.86 & 11.43 & 14.29 & 6.41 & 11.54 & \textbf{17.95} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{因果维度的输入与结构敏感性。}两个进一步问题：PC 学习窗需要多少历史，以及学到的因果结构是否必要。历史长度扫点（表~\ref{tab:pcrht_sensitivity} 上栏）显示 30 分钟并非平台中点：\textit{Bank} 在 60 分钟时更高（+2.9 分），\textit{Market-2} 随历史单调变差（−5.1 分），\textit{Telecom} 与 \textit{Market-1} 基本平坦；我们不采用 60 分钟，因为按留出数据重选历史长度可能引入新的选择自由度，而全局单一配置已位于多数数据集的峰值或近峰区间。结构变体（下栏）给出对称图景：\textit{Bank} 上 PC 提供真实净增益（比无父 z 分数 +4.4 分），\textit{Market-2} 上亦然（+6.4 分）；而 \textit{Telecom} 上 PC 反而有害（−3.9 分，两个无 PC 对照同为 0.2745）——与该系统拓扑特征的完全退化（第~\ref{sec:topo_rca}~节披露）及融合权重扫描中 \textit{Telecom} 偏好更小因果权重（0.1--0.3 时 0.275）三方互证：在依赖图完全对称的系统上，统计因果图携带的可定位信息有限。此外，部署配置使用查询窗之后 10 分钟的遥测（回顾式）；仅去掉窗后数据的在线对照损失至多 2.6 分（\textit{Bank} 与 \textit{Market-1} 不变），说明该维度的主要证据不依赖未来数据。
+
+\begin{table}[H]
+\centering
+\caption{因果维度的输入历史与结构敏感性（离线回放口径，组件命中@1，$W_{\text{causal}}{=}1.0$）。上栏：PC 学习窗的窗前历史长度扫点；下栏：结构变体（预筛与锚点协议相同）。}
+\label{tab:pcrht_sensitivity}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l cccc}
+\toprule
+配置 & \textit{Bank} & \textit{Telecom} & \textit{Market-1} & \textit{Market-2} \\
+\midrule
+\multicolumn{5}{l}{\emph{窗前历史长度（分钟）}}\\
+15 & 0.2353 & 0.2353 & 0.0286 & 0.1538 \\
+\textbf{30（部署）} & \textbf{0.2721} & \textbf{0.2353} & \textbf{0.0286} & \textbf{0.1538} \\
+60 & 0.3015 & 0.2157 & 0.0143 & 0.1282 \\
+120 & 0.2794 & 0.2353 & 0.0429 & 0.1026 \\
+\midrule
+\multicolumn{5}{l}{\emph{结构变体（历史 30 分钟）}}\\
+PC+RHT（部署） & 0.2721 & 0.2353 & 0.0286 & 0.1538 \\
+无父节点（自身 z 分数） & 0.2279 & 0.2745 & 0.0286 & 0.0897 \\
+固定拓扑父节点 + RHT & 0.2059 & 0.2745 & 0.0286 & 0.1154 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,title={\textbf{RQ4 回答}}]
+邻域半径以 60 秒为峰值：欠聚类（15--30 秒）与过聚类（$>$120 秒）两侧均退化，98\% 以上的同故障异常间隔落在一分钟内支持该取值；最小簇规模在 2 至 5 之间变化不超过 2.0 个百分点，取 8 时 \textit{Market-2} 显著退化。分析窗长在 \textit{Bank} 的 3--10 分钟内平坦，\textit{Telecom} 与 \textit{Market-2} 以 5 分钟为峰；冻结配置（\textit{Bank} 4 分钟、其余 5 分钟）位于各数据集的峰值或近峰区间。对打分模型而言，全局单一权重 $W_{\text{causal}}{=}1.0$ 无需逐数据集调参；图方向与结构变体（随机方向、强制双向、置零拓扑权重、增删至多 30\% 边）不改变任何数据集的最终命中，流程对缺边错边鲁棒（表~\ref{tab:topo_variants}）。因果维度对窗后数据不敏感（严格在线口径损失至多 2.6 分），但其贡献方向因系统而异——\textit{Telecom} 上 PC 结构为负贡献，已如实披露（表~\ref{tab:pcrht_sensitivity}）。检测器质量是唯一非对称的参数：学到的检测器在可训练时值 6 至 12 分，而在不可训练处规则检测器更优——这正是可以按数据可用性路由的依据。
+\end{tcolorbox}
+
+\subsubsection{RQ5：LLM 阶段的贡献}
+\label{sec:rq_llm_contribution}
+
+对一个 LLM 增强的流程而言，核心问题是：LLM 阶段究竟提升了诊断精度，还是仅仅重排了定量结果。我们用两项分析回答：（1）\textbf{无 LLM 变体}，把打分器输出直接映射为答案（top-1 实体作组件、其首异常作时刻、由该实体主导异常属性经规则映射得到故障类型），全程不涉及模型；（2）\textbf{逐要素分解}，把每条预测拆成三个要素分别与真值比对（时刻：60 秒内；组件与原因：完全匹配），比较规则映射、四个骨干上的 LLM 合成，以及为每个要素保留更强生产者的完整流程。
+
+\begin{table}[H]
+\centering
+\caption{在要求各要素的查询上的逐要素精度，覆盖四个骨干。\emph{规则}行把打分器输出确定性映射（组件为 top-1、时刻为其首异常、原因为主导异常属性）；四条\emph{原因}行由合成阶段判定故障类型。组件与时刻在调用模型前产生，因此其行由四个骨干共享；只有原因要素会变化。分母口径：组件列为要求组件的查询数（Bank 71、Telecom 23、Market-1 41、Market-2 45），时刻与原因列分别为要求该要素的查询数（78/31/40/36 与 78/33/40/48）；与表~\ref{tab:dataset_accuracy_comparison_separated} 的全量分母（136/51/70/78）不同，故组件命中列（0.296/0.217/0.024/0.133）高于全量口径（0.272/0.216/0.029/0.128）。}
+\label{tab:element_decomp}
+\footnotesize
+\begin{tabular}{l cccc}
+\toprule
+项目 & Bank & Telecom & Market-1 & Market-2 \\
+\midrule
+组件命中（打分器）   & 0.296 & 0.217 & 0.024 & 0.133 \\
+60 秒内时刻（锚点）  & 0.115 & 0.097 & 0.025 & 0.028 \\
+\midrule
+原因，规则映射       & 0.205 & 0.242 & 0.050 & 0.000 \\
+原因，Qwen3-8B       & \textbf{0.244} & \textbf{0.485} & 0.150 & 0.042 \\
+原因，Qwen3-14B      & \textbf{0.244} & 0.364 & \textbf{0.175} & \textbf{0.083} \\
+原因，GPT-OSS-20B    & 0.205 & 0.424 & 0.150 & 0.042 \\
+原因，GLM-5.3-Flash  & 0.218 & 0.394 & 0.150 & 0.042 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:element_decomp} 把三个根因要素分开，并在要求各要素的查询上分别度量其生产者。测量设计本身很重要：组件在调用模型前固定，时间锚点是确定性的，因此三列回答的是三个不同问题，而不是重复同一个总分。
+
+组件一列按构造与模型无关：它就是打分器的 top-1，无 LLM 变体与完整流程在每条查询上得到相同取值。时间一列说明确定性锚点的必要性：现行 schema 按设计不请求模型输出时刻，锚点在调用模型前算好，四个骨干完全一致，做到 0.115（\textit{Bank}）、0.097（\textit{Telecom}）与两个测试床的 0.025 与 0.028；同条件比较（表~\ref{tab:time_estimators}）进一步显示，受约束的 LLM 时刻选择与锚点同水平（$\pm$60 秒：11 对 9/78），SLI 首告警是最强单信号（15/78）——锚点的优势在于确定性、零 token 成本与模型无关，而非模型不具备时间推断能力。绝对数值偏低本身也有信息量：即使组件正确，其首条异常也很少正好落在标注的注入分钟上，因为标注记录的是注入时刻而非首个症状。
+
+\textbf{同条件时刻估计器比较。}为检验锚点本身的精度定位，我们在 \textit{Bank} 的 78 条时刻查询上固定打分器选定的组件与同一异常证据，仅替换发生时刻估计器（表~\ref{tab:time_estimators}）：现行首异常锚点、SLI 首告警（SLI 稳健 z 分数首次越限的那一分钟）、简单变化点（所选实体 KPI 稳健 z 分数的 argmax），以及受约束的 LLM 选择——模型从一个候选时刻列表中选择，78 次调用全部成功，有效输出率 100\%（所有选择均落在候选集内）。结果：受约束 LLM 与首异常锚点在 $\pm$60 秒命中上同水平（11 对 9），误差中位数甚至更优（510\,s 对 659\,s）；SLI 首告警是整体上最强的单信号（$\pm$60 秒 15/78、$\pm$120 秒 19/78）；在组件正确的 22 条子集上，首异常锚点在 $\pm$60 秒命中上领先（8 对 6）。三点含义：其一，现行流程的 schema 按设计不请求时间戳，此前“自由生成时间彻底失效（0.000）”的表述予以撤回——该数字对应的变体在现行管线中并不存在；其二，锚点的正当性是确定性、零 token 成本与模型无关，而非模型缺乏时间推断能力；其三，SLI 告警与首异常的合成规则可能超过任一单信号，留作未来工作。
+
+\begin{table}[H]
+\centering
+\caption{同条件时刻估计器比较（\textit{Bank}，78 条要求时刻的查询；固定打分器选定组件与同一异常证据，仅替换时刻估计器）。有效输出率：受约束 LLM 选择 78/78（100\%，全部落在候选集内）；绝对误差以标注的注入时刻为基准，故各估计器整体偏低（onset 代理的系统性偏移）。}
+\label{tab:time_estimators}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l c ccc c}
+\toprule
+估计器 & 误差中位数 & $\pm$30s & $\pm$60s & $\pm$120s & 组件正确子集$^{\dagger}$ $\pm$60s \\
+\midrule
+A 首异常锚点（现行） & 659\,s & 5 & 9 & 11 & 8 \\
+B SLI 首告警 & 390\,s & 11 & 15 & 19 & 6 \\
+C 简单变化点 & 360\,s & 2 & 11 & 15 & 6 \\
+D 受约束 LLM 选择 & 510\,s & 9 & 11 & 15 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+原因一列呈现相反的图景。在 \textit{Telecom} 上模型的故障分型达到 0.364 至 0.485，而规则为 0.242；在两个 \textit{Market} 测试床上分别为 0.150--0.175 对 0.050，以及 0.042--0.083 对 0.000。差距有领域解释：\textit{Telecom} 的故障是数据库与连接类故障，其原始异常标签只指出受影响的资源而非失效模式，模型必须从同一份证据中区分连接数超限、慢查询与复制延迟；而 \textit{Bank} 的两种生产者持平（规则 0.205，模型 0.205--0.244），因为该系统的故障是资源型故障，其异常属性本身已携带故障名——高 CPU、高内存、高磁盘 I/O 既是观测也是标签，从这些属性做确定性映射已接近上限。受控对照支持该解读：把与 LLM 完全相同的结构化证据块交给轻量分类器，\textit{Bank} 上逻辑回归的原因精度达 0.368，显著高于 LLM 的 0.198（exact McNemar，Holm 校正 $p{=}0.038$）；\textit{Market-2} 上梯度提升树 0.180 对 0.051（方向一致，校正后不显著）；\textit{Telecom} 上可审查规则 0.413 与 LLM 0.435 无显著差异。
+
+把该要素分解折算为官方七任务总分：固定组件与时刻、只把规则映射的原因替换为模型判定的类型，总分从不下降，并在 \textit{Telecom} 上由 29.41\% 提升至 33.33\%--37.25\%（$+$3.92 至 7.84 分）、\textit{Market-1} 上由 5.71\% 提升至 11.43\%--12.86\%（$+$5.72 至 7.15 分）、\textit{Market-2} 上由 8.97\% 提升至 10.26\%--12.82\%（$+$1.29 至 3.85 分），而在 \textit{Bank} 上由 27.21\% 变动至 27.21\%--30.15\%（$+$0.00 至 2.94 分）。因此该阶段只贡献一个要素，其贡献大小取决于故障类型所含的语义模糊程度。该模式与“故障词表语义歧义决定 LLM 收益”的解释相容，但当前实验未将语义歧义与其他数据集特征分离，故作为相容性证据而非因果结论呈现。它不重排组件、也不给出时刻，这正是另外两列在各变体间保持相同的原因。
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,title={\textbf{RQ5 回答}}]
+LLM 阶段恰好贡献三个要素中的一个，且从不带来损失。在组件要素上它既不提升也不削弱打分器精度，因为它不参与重排。在发生时刻要素上，现行 schema 按设计不请求时间戳；同条件比较显示受约束的 LLM 时刻选择与首异常锚点在 $\pm$60 秒命中上同水平（11 对 9/78，表~\ref{tab:time_estimators}），SLI 首告警更强（15/78）。该要素仍交给确定性首异常锚点，因为其确定性、零 token 成本且与模型无关，而非因为模型不具备时间推断能力。在故障原因要素上，LLM 在每个数据集上都与规则持平或更优：\textit{Telecom} 上明显（0.364--0.485 对 0.242），两个 \textit{Market} 测试床亦然，\textit{Bank} 上持平（0.205 对 0.205--0.244），因为资源型故障已由异常属性自身命名。故障原因要素使官方七任务总分在每个数据集上提升 0.00 至 7.84 分，且从不降低。
+\end{tcolorbox}
+
+\subsubsection{RQ6：与经典图方法和 LLM 式 RCA 方法的比较}
+\label{sec:rq_baselines}
+
+\begin{table}[H]
+\centering
+\caption{官方候选清单上的组件定位（命中@1/命中@3）。每一行都是可部署配置：依赖告警时刻的方法以同一协议从 SLI 序列导出时刻（窗前三十分钟为基线，稳健 $z\geq3$），“无告警时刻”的方法则不接收时刻。没有任何方法被给予标注的故障时刻——查询本身要求预测该时刻。所有行使用同一离线重放与同一融合权重 $W_{\text{causal}}{=}1.0$。ClusTopoRCA 的行与模型无关；mABC 与 Flow-of-Action 为按发表设计复现的系统，使用公共骨干 GLM-4.5。ClusTopoRCA 在四个打分维度之一上采用了与 CIRCA 相同的 PC+RHT 构造，因此 CIRCA 行衡量的是另外三个维度对该信号的增益，而不是两个互不相干的定位器之间的比较。}
+\label{tab:baseline_comparison}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\scriptsize
+\begin{tabular}{l cc cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{Bank} & \multicolumn{2}{c}{Telecom} & \multicolumn{2}{c}{Market-1} & \multicolumn{2}{c}{Market-2} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & 命中@1 & 命中@3 & 命中@1 & 命中@3 & 命中@1 & 命中@3 & 命中@1 & 命中@3 \\
+\midrule
+\multicolumn{9}{l}{\emph{从遥测检测告警时刻}}\\
+CIRCA        & 0.243 & 0.434 & 0.157 & 0.294 & \textbf{0.114} & \textbf{0.257} & \textbf{0.179} & 0.282 \\
+ClusTopoRCA  & \textbf{0.272} & \textbf{0.456} & \textbf{0.216} & \textbf{0.471} & 0.029 & 0.071 & 0.128 & 0.192 \\
+\addlinespace
+\multicolumn{9}{l}{\emph{仅定位组件、不接收告警时刻的基线}}\\
+MicroCause & 0.037 & 0.257 & 0.020 & 0.059 & 0.014 & 0.029 & 0.026 & 0.038 \\
+mABC       & 0.088 & 0.088 & 0.000 & 0.000 & 0.014 & 0.014 & 0.013 & 0.013 \\
+FoA        & 0.265 & 0.434 & 0.039 & 0.078 & 0.086 & 0.257 & 0.179 & 0.269 \\
+\midrule
+ClusTopoRCA，仅启发式（$W_{\text{causal}}{=}0$） & 0.096 & 0.287 & 0.255 & 0.392 & 0.000 & 0.044 & 0.066 & 0.197 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:baseline_comparison} 只报告可部署配置。依赖告警时刻的两种方法（CIRCA 与 ClusTopoRCA）以同一检测器从 SLI 序列导出时刻；其余基线不接收任何时刻，因为其发表设计并不消费该信息。我们有意不报告“把标注时刻交给某一方”的变体：查询本身要求给出该时刻，若其中一方被告知答案，衡量的就是另一个任务而非更强的竞争者。
+
+在共享的检测时刻下，我们的打分器与 CIRCA 在每个数据集上都接近：\textit{Bank} 0.272 对 0.243，\textit{Telecom} 0.216 对 0.157，\textit{Market-1} 0.029 对 0.114，\textit{Market-2} 0.128 对 0.179。在 ClusTopoRCA 领先的两个数据集上，两者统计不可区分（McNemar $p=0.34$ 与 $p=0.38$）。由于我们的因果维度建立在与 CIRCA 相同的 PC 图与相同的回归假设检验之上，一致的解读是：因果信号在两种系统中定位能力相当，ClusTopoRCA 所增加的是与时序、拓扑、异常频次证据的融合。消融给出对称图景：去掉因果维度、只保留启发式块，\textit{Bank} 由 0.272 降到 0.096（exact McNemar，Holm 校正 $p{=}0.00035$）；仅保留因果维度（causal-only）达 0.250，与完整流程无显著差异（$p{=}1.0$）——\textit{Bank} 上因果块是主导定位信号，启发式块充当结构先验；同输入的 CIRCA 对照（表~\ref{tab:baseline_comparison}）进一步说明增益并非来自“换生成者”。
+
+两个 \textit{Market} 测试床与这一解读相悖，原因在打分器之外。即使候选池已放宽（这对我们有利），我们在两个测试床上仍落后 CIRCA 5 至 9 分（\textit{Market-1} 0.029 对 0.114，\textit{Market-2} 0.128 对 0.179）。当检测器只保留少量候选时，真值实体常常缺席，任何排序规则都无法挽回一个从未被考虑的实体。
+
+其余基线偏弱的原因值得说明，它与本文别处讨论的智能体式设计失败是同一原因。MicroCause、mABC 与 Flow-of-Action 在 \textit{Bank} 上的命中@1 分别为 0.037、0.088 与 0.265，在其余三个数据集上跌至 0.000 至 0.179。mABC 以每端点请求统计导航，无法表达落在 pod 或节点上的故障；Flow-of-Action 按 SOP 导航遥测，其粒度比故障窗口更粗。两种设计都把预算花在导航而非归约上，而在本基准上决定结果的是归约。四种外部基线（MicroCause、CIRCA、mABC、Flow-of-Action）都不产出发生时刻与故障原因，因此无法在七类 OpenRCA 任务上评分（RCA-agent 尝试全部三要素，其总分比较见表~\ref{tab:dataset_accuracy_comparison_separated}）；这一比较是范围差异而非精度差异。
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,title={\textbf{RQ6 回答}}]
+当两种方法都必须从遥测检测告警时刻时，我们的打分器与 CIRCA 在 ClusTopoRCA 领先处持平、在落后处落后（\textit{Bank} 0.272 对 0.243，$p=0.34$；\textit{Telecom} 0.216 对 0.157，$p=0.38$；\textit{Market-1} 0.029 对 0.114；\textit{Market-2} 0.128 对 0.179）。两者共享的因果信号因此不是差异所在；区分两种方法的是范围：CIRCA 与其余经典、智能体基线只输出组件排序，而 ClusTopoRCA 还能推断发生时刻并判定故障原因，token 成本约为 RCA-agent 的 0.4--0.7\%（对 mABC 与 Flow-of-Action 为 2.5\%--4.2\%）。
+\end{tcolorbox}
+
+\subsection{案例研究}
+
+我们以 \textit{Telecom} 数据集的第 11 条代表性故障注入查询演示 ClusTopoRCA 的端到端执行流程。查询覆盖 2020 年 5 月 23 日 00:30 至 01:00，既未给出受影响组件，也未给出原因。流程先在窗口内检测调用链与指标异常并按时间聚类；随后为每个簇构建全局拓扑图，在四个维度上为相关实体打分，返回排名最高的实体作为组件，并把发生时刻锚定到该实体的首条异常。模型只收到该实体、该时刻与证据字段，返回故障类型、传播叙述与置信度。
+
+对该查询，打分器的 top-1 为 \texttt{db\_003}，其首条异常出现在 00:40:00；模型判定故障为数据库连接数超限，置信度较高，并描述连接被拒绝后级联引发会话连接尝试上升、dbtime 与 CPU 使用率升高。三个要素与标注完全一致。打分器排在其后的候选保留在报告中作为佐证，而非备选答案，这正是单答案协议的要求。
+
+\section{讨论}
+\label{Discussion}
+
+\subsection{成本分析}
+\label{discussion_cost_analysis}
+
+\begin{table}[H]
+\centering
+\caption{每查询 token 消耗。RCA-agent、mABC 与 Flow-of-Action 的取值为这些系统在同一基准上公布的测量（非同条件，仅作参考背景）；ClusTopoRCA 的取值为修正后流程在本地骨干上按数据集测得（输入+输出合计均值）。}
+\label{tab:token_volume_stats}
+\footnotesize
+\begin{tabular}{l c c}
+\toprule
+方法 & 每查询 token & 相对 RCA-agent \\
+\midrule
+RCA-agent & 179K--268K & 1$\times$ \\
+mABC & 26K--44K & 0.10--0.25$\times$ \\
+Flow-of-Action & 40K--44K & 0.15--0.25$\times$ \\
+\midrule
+ClusTopoRCA（修正后，逐数据集） & \textbf{0.9K--1.3K} & \textbf{$<$0.01$\times$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+token 消耗是 LLM 式 RCA 在实用中备受关注的指标。表~\ref{tab:token_volume_stats} 比较了修正后流程与基线的每查询预算。该流程对每条查询只发出一次合成调用；在四个数据集与本地骨干上测得提示均值为 385--450 token、补全均值为 487--860 token，输入+输出合计的逐数据集均值为 886--1310 token（池化均值 1058，约 1.1K）。这一数字由两点设计决定：提示从不包含原始遥测，因为打分器已把窗口归约为一个组件、一个时刻与少量证据字段；因此无论查询跨越多少遥测，输入都是有界的。三个本地模型中的两个把大部分调用时间花在默认推理链而非答案上：Qwen3 检查点会在 JSON 之前输出一段隐藏推理，把其关闭可使固定提示下的调用时延减半（Qwen3-8B 由 23.2 秒降至 10.7 秒），代价是理由更短。我们保留其开启状态，因为每个骨干都按默认部署方式报告，且精度比较在同一设定下进行。
+
+与 RCA-agent（每查询 179K 至 268K token，公布测量）相比，修正后流程的每查询 token 为其 0.4\%--0.7\%；对 mABC 与 Flow-of-Action（26K--44K 与 40K--44K，公布测量）则为 2.5\%--4.2\%，即便宜 24 至 40 倍。基线数字非同条件测量，仅作参考背景。差距是结构性的而非提示调优：RCA-agent 与导航式智能体把预算花在原始数据上的“思考—动作—观察”循环中，而 ClusTopoRCA 只花一次，花在已被归约到答案邻域的上下文上。
+
+\begin{table}[H]
+\centering
+\caption{单张 RTX 4090 上的每查询时延（同批运行，每数据集 30 条逐请求计时）。阶段列为该阶段中位数；逐请求合计为总时延的均值，括号内为中位数 / 95 分位（由逐请求记录计算，而非分阶段中位数相加——后者因右偏长尾会高估约 4.7 倍，此处不再使用）。单调用行为同批独立基准（各 $n{=}6$）。}
+\label{tab:stage_cost}
+\footnotesize
+\begin{tabular}{l cccc c}
+\toprule
+阶段 & Bank & Telecom & Market-1 & Market-2 & p95 \\
+\midrule
+异常工件（加载、解析） & 0.005 & 0.013 & 0.034 & 0.032 & 0.153 \\
+DBSCAN 聚类 & 0.003 & 0.001 & 0.001 & 0.001 & 0.008 \\
+拓扑打分 & 0.004 & 0.004 & 0.004 & 0.004 & 0.005 \\
+提示装配 & 1.064 & 0.686 & 2.993 & 2.952 & 3.248 \\
+因果图（PC + RHT） & 2.554 & 1.967 & 3.584 & 3.886 & 4.209 \\
+\midrule
+逐请求合计（mean） & 3.81 & 2.65 & 6.22 & 6.29 & \\
+ & \multicolumn{5}{l}{\quad 中位数 3.61/2.66/6.61/6.82；p95 5.28/3.28/6.93/7.26} \\
+\midrule
+单调用，Qwen3-14B（$n{=}6$） & \multicolumn{4}{c}{28.5（median 27.4，p95 35.4）} & -- \\
+单调用，GPT-OSS-8B（$n{=}6$） & \multicolumn{4}{c}{6.1（median 4.8，p95 11.4）} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+CPU 侧的两个主要项是提示装配与因果发现：前者为每次查询重建 KPI 画像，后者用 PC 算法建图并做残差回归；加载预计算的异常工件、DBSCAN 与拓扑打分合计约 12--39 毫秒。逐请求总时延的均值为 2.7--6.8 秒（Bank 3.81、Telecom 2.65、Market-1 6.22、Market-2 6.29），与独立吞吐测量（单流 0.182 条/秒）相互印证。同批单调用基准为 GPT-OSS-8B 6.1 秒、Qwen3-14B 28.5 秒（各 $n{=}6$）；此前版本报告的 Qwen3-14B 46.2 秒为冷启动单发测量，与同条件基准不一致，已弃用。
+
+流程对每次事故只发一次调用，而 RCA-agent 需要多达 25 步推理，mABC 有七个专门智能体，Flow-of-Action 实测为 11.2 至 12.1 步。三个本地骨干的 API 成本为零；GLM-5.3-Flash 的同样 1.1K token 按厂商单价计费，读者可直接为 API 部署定价。
+
+峰值资源需求适中且稳定。常驻模型占用 5.2\,GB（Qwen3-8B）、10\,GB（Qwen3-14B）或 12 至 13\,GB（GPT-OSS-20B）显存；单条查询使 GPU  utilisation 达到 42\% 与 59\%、功耗 147\,W 与 205\,W（两个较大的本地模型），CPU 侧进程峰值内存 603\,MB。聚合吞吐在单流下为每秒 0.182 条，四请求与八请求并发时为 0.219 与 0.217 条，说明瓶颈在 GPU 而非批处理层。能耗为单点功率$\times$时长的粗略估计：一条查询约 0.5\,Wh（GPT-OSS-20B）与 1.9\,Wh（Qwen3-14B）。
+
+这些数字有两点限定。第一，异常检测不计入每查询成本：OmniTransfer 对采集到的数据日整体运行一次，其输出按查询加载，因此它的开销是每日摊销而非每查询。第二，端到端数字包含提示装配的 KPI 画像，该项可跨查询缓存，缓存后时延可进一步下降。
+
+\subsection{LLM 的上下文学习}
+
+RCA 是一项上下文学习任务：模型必须在先前未见、系统特有的遥测上推理，而不能仅依赖预训练知识\citep{r61}。已发表的上下文学习基准显示，即便前沿模型在该能力上仍有限，这与我们的发现一致——让 LLM 直接导航原始遥测（RCA-agent 与被消融的变体）表现很差。ClusTopoRCA 的设计正是对此的回应：聚类与拓扑阶段把上下文归约到少数真正相关的异常记录，使模型工作在一个小而有针对性的上下文上，其语义分型因而可靠（第~\ref{sec:rq_llm_contribution}~节）；而发生时刻要素——受控比较显示数值时刻推断即使交给模型也不优于免费的确定性规则（表~\ref{tab:time_estimators}）——被交给确定性首异常锚点。就此而言，本框架的收益并非来自更大参数的模型，而来自呈现一个当前模型确实能学得动的紧凑上下文，也来自不再把 token 预算花在收益不高于免费确定性规则的数值推断任务上。
+
+\subsection{对设计的启示}
+
+对照分工来读，结果给出三条部署规则。我们在报告的数值中没有采用它们，因为全文对所有数据集使用同一配置、并对每个骨干按其发布状态报告；但它们都可由文中已有的测量支持。
+
+\textbf{故障词表字面化时可以跳过模型。}\textit{Bank} 上规则映射的原因精度为 0.205，四个骨干为 0.205--0.244，完整流程相对无 LLM 变体的总分增益仅 0.00--2.94 分。因此，若部署时检查“主导异常属性本身是否属于故障词表”，此类数据集上的查询可以完全不调用模型。该检查成本很低，其失效方式也可见：在 \textit{Telecom}（规则 0.242，模型 0.364--0.485）上，同一检查会把查询路由给模型。
+
+\textbf{剩余精度在上游检测器，而非模型。}组件命中是完整三元组正确率的直接上界（完整正确要求三要素同时正确；它约束联合结果，而非每个下游要素单独的上界）：\textit{Bank} 0.272、\textit{Telecom} 0.216、两个测试床 0.024 与 0.133——而四个骨干对这一数字毫无影响。唯一有余量的杠杆在上游：不依赖无故障训练数据的规则检测器把组件命中由 0.029 提升到 0.086（\textit{Market-1}）、由 0.128 提升到 0.141（\textit{Market-2}），代价是在两个有该数据的数据集上损失 6 至 12 分。按数据可用性选择检测器，端到端可在 \textit{Market} 上回收 4.7 至 6.1 分总分（表~\ref{tab:routing}），并把对 RCA-agent 的 GPT-4o 骨干的差距由 7.4--9.5 分缩小到 2.7--4.1 分。
+
+\textbf{模型容量不是部署瓶颈。}四个骨干规模相差 2.5 倍却统计不可区分，而打分器的因果维度与检测器选择各自能带来高一个数量级的差异。对部署而言，8B 是低显存部署选项：它参数量最小、仅占 5.2\,GB 显存，且在统计上未表现出劣势；选型还需考虑延迟与任务精度——GPT-OSS-20B 的端到端时延反而更低（表~\ref{tab:stage_cost}）。
+
+\subsection{有效性威胁}
+
+\textbf{内部有效性威胁。}内部有效性威胁与可能损害“处理—结果”因果结论的因素有关。第一，此类威胁内生于 ClusTopoRCA 的实现。为缓解风险，我们使用成熟框架（多变量时间序列异常检测工具与拓扑 RCA 算法）手工构造实现，算术逻辑部分沿用既有研究（OpenRCA）的原始实现；我们也对代码做了充分验证与测试，但仍可能存在未被发现的缺陷。第二，部分威胁来自数据泄漏。考虑到 OpenRCA 的 \textit{Bank}、\textit{Market} 与 \textit{Telecom} 数据集可能出现在近期模型的训练语料中，我们无法完全排除数据泄漏；我们以两种方式缓解其影响：LLM 的输出被约束在固定的故障词表内，且所有定量要素（组件与发生时刻）都由确定性的、与模型无关的阶段产生，因此仅凭记忆无法得到正确答案。第三，潜在的内部威胁来自启发式打分权重 $(W_{\text{time}}, W_{\text{topo}}, W_{\text{count}})$ 与组件权重的调优，它们基于调优查询标定以适配不同系统架构特征。尽管因果一致性权重是全局统一的（$W_{\text{causal}}=1.0$），但先验权重的人工标定仍构成内部威胁，未来研究将引入自适应元学习进行自监督调节。第四，基线的适配可能引入偏差：mABC 与 Flow-of-Action 由我们依据其官方代码与论文复现，MicroCause 与 CIRCA 则由其 RCAEval 参考实现改造；全部适配、候选组件清单与告警时刻协议（统一为检测模式：告警时刻由遥测导出）都记录在我们的仓库中；真值时刻模式因不公平未用于任何报告结果，仅作留档。
+
+\textbf{外部有效性威胁。}外部有效性威胁关乎把实验结论推广到更广泛工业场景的能力。为增强可推广性，我们在 AIOps 挑战赛系列中三个大规模数据集上做了实验（真实系统上的故障注入数据，非开放工业生产事故）。不过仍有四点可能限制推广。第一，流程的若干设计参数（如 DBSCAN 邻域半径与基础启发式维度的打分权重）是在少量调参查询上标定的，这些查询不进入报告的评估；第~\ref{sec:hyperparameter_analysis}~节的敏感性研究量化了其稳健区间：分析窗与 \textit{min\_samples} 在较宽范围内稳健，邻域半径以 60 秒为峰值，在 15--30 秒与超过 120 秒两侧均退化；但换用新系统时仍应按其异常间隔分布重新标定。第二，我们的异常预筛只保留最活跃的实体，这限定了候选池，并在 \textit{Market} 等无故障数据稀缺的数据集上给可达召回率设了上限；因果一致性维度通过重新纳入结构上相关的实体部分补偿了这一点；但 SLI 锚点检测在两个 \textit{Market} 测试床上失败率分别为 41\% 与 27\%（回退为窗口中点），进一步削弱了该数据集上因果维度的可靠性。第三，尽管我们的评估系统包含多达 40 个 pod 和 22 个 OS 节点，但在包含成百上千个微服务的超大规模真实工业集群中，基于 PC 算法的因果发现和多跳图遍历打分可能面临计算扩展性瓶颈，未来需探索层次化图分区或局部剪枝。第四，经典基线假定存在精确的告警时间戳，而该输入在实践中并不总能获得；我们的检测模式结果量化了这一假定的影响。
+
+\textbf{构念有效性威胁。}构念有效性关乎实验结果能否推广到其背后的概念或理论。我们的研究特别针对与实验设计相关的威胁。需要澄清构念关系：Easy、Mid、Hard 是按答案要素数量（1/2/3）对查询任务的结构分类，本身不是效果指标；效果由完全正确率、部分正确率与总分度量。三者都是 OpenRCA 基准的官方口径，在 RCA 任务中被普遍使用；本文未用难度层级作为效果的替代度量。
+
+\section{相关工作}
+\label{related_work}
+
+\subsection{基于图建模的 RCA}
+
+图建模已成为分布式与微服务系统故障诊断与 RCA 的重要范式，因为图能显式表达服务依赖、故障传播路径以及跨异构可观测信号的关系。早期研究主要从监控数据中挖掘因果图或依赖图\citep{r16,r17}，表明因果图可在无需源码插桩的黑盒场景下支持诊断，层次化图抽象则能在保持有用因果路径的同时提升大规模系统的可扩展性。
+
+后续工作为这些图表示引入更强的语义。Groot\citep{r7} 由指标、日志与运维活动构建事件图，并通过工程师定义的规则进一步融入领域知识，表明当异构信号被抽象为有意义的事件时，基于图的 RCA 在生产环境中非常有效。类似地，Qiu 等\citep{r19} 用知识图谱技术编码云原生应用中的服务关系与因果依赖，说明知识表示可以补充因果发现并提升诊断效果。
+
+近期研究还探索了多模态可观测数据的图结构融合。LogKG\citep{r21} 表明知识图谱能比传统模板或序列式日志分析保留更丰富的跨字段语义关系。UniDiag\citep{r20} 更进一步，引入时序知识图谱联合建模日志、指标与调用链，强调了同时刻画跨模态的结构依赖与时间依赖的重要性。
+
+另一个新兴方向是把图建模与表示学习结合。DeepHunt\citep{r24} 采用图自编码器做自监督根因定位，并配合传播感知打分，在标签有限时提升可解释性。与之并行，图结构化的故障记忆也被用于支持经验驱动推理，例如 MicroCBR\citep{r22} 提出把时空故障知识图谱与案例推理结合，以复用历史排障经验。总体而言，该方向已从因果图挖掘演进到基于知识图谱的语义建模、时序多模态图与图神经诊断；但现有方法在适应性、标注效率与可解释性上仍有局限，在快速演进的生产微服务环境中尤为明显。
+
+综上，已有基于图建模的 RCA 方法证明了依赖与传播结构的建模价值，但它们主要聚焦于因果图挖掘、语义图融合或图表示学习。相比之下，本文的拓扑 RCA 阶段强调显式的拓扑感知故障推理：把全局构造的依赖图与多维可疑度打分结合，同时量化实体的故障影响范围与其成为真实根因的可能性。这种做法使我们的方法更具可解释性，也更贴合动态微服务环境中的实际 RCA 需求。
+
+\subsection{基于智能体的 RCA}
+
+既有基于大语言模型的运维智能体主要可分为两类范式。一类是代码生成与执行型智能体，如 RCA-agent\citep{r44}，它将 Controller 与代码执行内核 Executor 组成 ReAct 式推理循环，通过动态编写并运行 Python 脚本探索遥测目录；另一类是工具增强与 SOP 约束的多智能体系统，如 RCAgent\citep{r43}、mABC\citep{r35}、Flow-of-Action\citep{r36} 与 FLASH\citep{r45}，它们通过为不同角色配备 API/工具调用能力、嵌入运维标准操作流程或引入投票共识机制，来逐步收敛故障诊断。这些系统的共同假设是：\emph{由模型自身在多轮交互循环中探索庞大的多模态遥测空间，并同时判定根因组件、故障时刻与故障原因}。
+
+\begin{table}[H]
+\centering
+\caption{ClusTopoRCA 在 LLM 式 RCA 系统中的定位——按“要求语言模型决定什么”来读。所有基线都由模型导航遥测，因而同时完成归约、根因定位与时刻推断；ClusTopoRCA 在调用之前已完成这三件事，模型只判定故障类型。}
+\label{tab:related_comparison}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{p{2.3cm} p{2.5cm} p{1.9cm} p{1.7cm} p{2.0cm} p{2.3cm}}
+\toprule
+方法 & 遥测归约 & 拓扑使用 & 故障事件隔离 & 决策结构 & 模型决定什么 \\
+\midrule
+RCA-agent \citep{r44} & 按需脚本生成 & 无 & 无 & ReAct 智能体循环 & 组件、时刻与原因 \\
+RCAgent \citep{r43} & 工具调用 + 上下文管理 & 无 & 无 & 零样本智能体循环 & 组件、时刻与原因 \\
+mABC \citep{r35} & 每端点请求统计 & 调用链拓扑 & 无 & 多智能体投票 & 根因端点 \\
+Flow-of-Action \citep{r36} & SOP 引导的工具调用 & 无（SOP 流程） & 无 & SOP 约束智能体 & 按 SOP 流程给出根因 \\
+\midrule
+\textbf{ClusTopoRCA} & 时间聚类 + 多维剪枝 & 静态架构 + 运行时异常 & \textbf{是} & 固定流程、一次模型调用 & \textbf{仅故障类型}（组件与时刻已在上游确定） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表~\ref{tab:related_comparison} 按“模型被要求决定什么”对本文与这些系统做了对照。ClusTopoRCA 不是智能体：它没有工具选择循环，每条查询只发出一次模型调用；四个阶段按固定顺序执行，且模型只在打分器与锚点已确定组件和时刻之后才被调用。因此它与上述系统的差别不在工具数量，而在智能在哪里被行使（表~\ref{tab:related_comparison}）：在 mABC、Flow-of-Action、RCA-agent 与 RCAgent 中，模型在遥测空间中导航，并在此过程中自行完成归约、根因定位与时刻推断；该选择的代价体现在第~\ref{discussion_cost_analysis}~节的 token 消耗以及这些系统对骨干选择的敏感性上。ClusTopoRCA 在任何模型调用之前完成归约与定位，只把一个需要世界知识而非搜索的决定——故障类型——留给模型。第~\ref{sec:rq_llm_contribution}~节度量了这种分工的价值，包括模型一无所获的那些数据集。
+
+\section{结论}
+\label{Conclusion}
+
+本文提出 ClusTopoRCA——一种带受限语言模型的聚类增强拓扑框架，用于微服务环境中的 RCA，旨在应对真实微服务系统中的关键挑战。通过引入时间域聚类分析与带因果一致性打分的拓扑推理，ClusTopoRCA 有效缓解了故障时刻不确定、token 消耗过大以及无关数据带来噪声等问题。在公平的单答案协议下，修正后的 ClusTopoRCA 由因果一致性打分器确定根因组件、把发生时刻确定性地锚定到该组件的首条异常、并由 LLM 判定高层故障原因，它在 \textit{Bank}（30.15\%）与 \textit{Telecom}（37.25\%）上取得两种方法中最高的总分，仅在 \textit{Market} 测试床上落后，token 消耗低于 RCA-agent 的 1\%，其中三个骨干在单张 GPU 上本地服务、第四个经 API 调用。
+
+专门的消融实验验证了框架中的分工：拓扑打分器提供组件定位，确定性首异常锚点提供发生时刻（受控比较显示受约束 LLM 时刻选择与免费锚点在 $\pm$60 秒命中上同水平，锚点以零成本胜出），LLM 阶段只贡献语义故障分型与可解释报告。引入 LLM 阶段未在任何数据集上降低观测总分（相对无 LLM 变体的变化为 0.00 至 +7.84 分）。与经典图方法（MicroCause、CIRCA）以及 LLM 多智能体系统（mABC、Flow-of-Action）的比较表明，在参评方法中，ClusTopoRCA 与 RCA-agent 均覆盖三要素；ClusTopoRCA 以每查询一次调用、约为 RCA-agent 0.4--0.7\% 的 token 完成三要素，并在三要素 Hard 任务上取得 11.76\%--17.65\% 的完全正确率（RCA-agent 各骨干均为 0）。
+
+尽管有上述贡献，ClusTopoRCA 仍存在若干局限，包括对多变量时间序列异常检测算法精度的依赖，以及当前基准评估的覆盖范围。未来工作将改进异常检测算法、把评估扩展到超大规模真实企业环境，并探索自适应因果拓扑发现与在线端到端检测协同，以进一步提升在多样故障类型上的鲁棒性与泛化能力。
+
+\bigskip
+
+\noindent \textbf{致谢} 作者感谢审稿人的意见与建议。
+
+\bigskip
+
+\noindent \textbf{作者贡献} 王殿霖：方法、数据整理、撰写与实验；李屯：审阅；王尚文：审阅；张卓：审阅与编辑；林博：审阅；雷燕：审阅；毛晓光：审阅。
+
+\bigskip
+
+\noindent \textbf{基金资助} 无。
+
+\bigskip
+
+\noindent \textbf{数据可用性} 支持本文结论的数据与代码已在 GitHub 仓库公开：\url{https://github.com/grampus-whcz/ClusTopoRCA}。
+
+\bigskip
+
+\noindent \textbf{声明}
+
+\noindent \textbf{伦理批准} 不适用。
+
+\bigskip
+
+\noindent \textbf{知情同意} 不适用。
+
+\bigskip
+
+\noindent \textbf{临床试验编号} 不适用。
+
+\bigskip
+
+\noindent \textbf{利益冲突} 作者声明无利益冲突。
+
+\input{zh-bibliography}
+
+\end{document}

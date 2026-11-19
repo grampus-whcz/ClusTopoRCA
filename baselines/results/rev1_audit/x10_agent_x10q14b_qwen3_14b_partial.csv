@@ -1,0 +1,23 @@
+instruction,prediction,groundtruth,passed,failed,score,row_id,task_index
+"On March 4, 2021, within the time range of 14:30 to 15:00, a single failure was detected in the system. The exact time when the root cause occurred is unknown. Please identify the specific occurrence time of the root cause.","{
+    ""1"": {
+        ""root cause occurrence datetime"": ""2021-03-04 21:10:00"",
+        ""root cause component"": ""Tomcat02"",
+        ""root cause reason"": ""high JVM CPU load""
+    }
+}","level: pod
+component: Mysql02
+timestamp: 1614841020.0
+datetime: 2021-03-04 14:57:00
+reason: high memory usage",,2021-03-04 14:57:00,0.0,0.0,task_1
+"On March 4, 2021, between 18:00 and 18:30, there was a single failure observed in the system. The exact component that caused this failure is unknown, and the reason behind the failure is also undetermined. Your task is to identify the root cause component and the root cause reason for this failure.","{
+    ""1"": {
+        ""root cause component"": ""Tomcat03"",
+        ""root cause reason"": ""high CPU usage""
+    }
+}","level: pod
+component: Redis02
+timestamp: 1614852540.0
+datetime: 2021-03-04 18:09:00
+reason: high memory usage",,"Redis02
+high memory usage",0.0,1.0,task_6
