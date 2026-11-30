@@ -10,22 +10,6 @@ ClusTopoRCA answers a root-cause query with a single triple $(e^*, t^*, r^*)$ an
 
 <img src="./.asset/framework.png"/>
 
-The paper is maintained under [`tex/MDPI_template_ACS/`](./tex/MDPI_template_ACS/):
-
-| Artifact | Path |
-|---|---|
-| Manuscript source | `tex/MDPI_template_ACS/mdpi_ClusTopoRCA.tex` |
-| Compiled manuscript | `tex/MDPI_template_ACS/mdpi_ClusTopoRCA.pdf` |
-| Bibliography | `tex/MDPI_template_ACS/sn-bibliography.bib` |
-| Figures | `tex/MDPI_template_ACS/0.*.pdf` (see the table below) |
-
-Build the paper with Tectonic:
-
-```bash
-cd tex/MDPI_template_ACS
-tectonic -X compile mdpi_ClusTopoRCA.tex      # or: xelatex -> bibtex -> xelatex x2
-```
-
 ## 1. Quick Start
 
 > ⚠️ We use the **OpenRCA** dataset and the supplementary baseline **RCA-agent** (https://github.com/microsoft/OpenRCA) to evaluate ClusTopoRCA. Since OpenRCA contains a large amount of telemetry and RCA-agent requires extensive memory operations, we recommend a machine with at least 80 GB of storage and 32 GB of memory.
@@ -63,25 +47,25 @@ We employ **OmniTransfer** for multivariate time-series anomaly detection to obt
 
 ## 3. Datasets and Evaluation Protocol
 
-| Dataset | #Queries | Entity scale / level | #Failure reasons | Task complexity (Easy/Mid/Hard) | Modalities | Collection days (failure-free) |
-|---|---|---|---|---|---|---|
-| *Bank* | 136 | 14 pods, 6 services | 8 | 62/57/17 | Metrics, traces, logs | 10 (1) |
-| *Market-1 / Market-2* | 70 / 78 | 40 pods, 10 services, 6 nodes | 15 | 63/68/17 | Metrics, traces, logs | 2 (0) |
-| *Telecom* | 51 | 22 OS, 8 pods, 13 DB, 12 Redis | 5 | 24/18/9 | Metrics, traces | 15 (4) |
+| Dataset               | #Queries | Entity scale / level           | #Failure reasons | Task complexity (Easy/Mid/Hard) | Modalities            | Collection days (failure-free) |
+| --------------------- | -------- | ------------------------------ | ---------------- | ------------------------------- | --------------------- | ------------------------------ |
+| _Bank_                | 136      | 14 pods, 6 services            | 8                | 62/57/17                        | Metrics, traces, logs | 10 (1)                         |
+| _Market-1 / Market-2_ | 70 / 78  | 40 pods, 10 services, 6 nodes  | 15               | 63/68/17                        | Metrics, traces, logs | 2 (0)                          |
+| _Telecom_             | 51       | 22 OS, 8 pods, 13 DB, 12 Redis | 5                | 24/18/9                         | Metrics, traces       | 15 (4)                         |
 
 **Scoring.** Each query requires one, two or three root-cause elements. With $s(q)=\frac{1}{|N(q)|}\sum_{j\in N(q)}h_j(q)$, where $h_j\in\{0,1\}$ uses exact matching for component/reason and $|t_{\text{pred}}-t_{\text{gt}}|\le 60$ s for time: **C** = share of queries with $s=1$, **P** = share with $0<s<1$, **T = C + P**. Both methods submit exactly one answer per query and are scored by the official OpenRCA evaluator (`main/evaluate.py`); component-localization methods are additionally scored with hit@1/hit@3 on the official candidate list.
 
 ## 4. End-to-End Results (one answer per query, top-1 component)
 
-| Model | Bank (C/P/T) | Telecom (C/P/T) | Market (All) (C/P/T) |
-|---|---|---|---|
-| Qwen3-8B (local) | 13.97 / 16.18 / **30.15** | 21.57 / 15.69 / **37.25** | 0.68 / 10.81 / 11.49 |
-| Qwen3-14B (local) | 14.71 / 13.97 / 28.68 | 13.73 / 19.61 / 33.33 | 2.70 / 10.14 / **12.84** |
-| GPT-OSS-20B (local) | 12.50 / 14.71 / 27.21 | 11.76 / 23.53 / 35.29 | 1.35 / 9.46 / 10.81 |
-| GLM-5.3-Flash (API) | 13.24 / 14.71 / 27.94 | 15.69 / 17.65 / 33.33 | 1.35 / 9.46 / 10.81 |
-| RCA-agent, GPT-4o | 7.35 / 9.56 / 16.91 | 7.84 / 3.92 / 11.76 | 7.43 / 6.76 / 14.19 |
-| RCA-agent, Qwen3-235B | 10.29 / 14.71 / 25.00 | 9.80 / 9.80 / 19.61 | 6.08 / 6.76 / 12.84 |
-| RCA-agent, GLM-4.7 | 11.03 / 11.76 / 22.79 | 15.69 / 17.65 / 33.33 | 10.14 / 10.81 / **20.95** |
+| Model                 | Bank (C/P/T)              | Telecom (C/P/T)           | Market (All) (C/P/T)      |
+| --------------------- | ------------------------- | ------------------------- | ------------------------- |
+| Qwen3-8B (local)      | 13.97 / 16.18 / **30.15** | 21.57 / 15.69 / **37.25** | 0.68 / 10.81 / 11.49      |
+| Qwen3-14B (local)     | 14.71 / 13.97 / 28.68     | 13.73 / 19.61 / 33.33     | 2.70 / 10.14 / **12.84**  |
+| GPT-OSS-20B (local)   | 12.50 / 14.71 / 27.21     | 11.76 / 23.53 / 35.29     | 1.35 / 9.46 / 10.81       |
+| GLM-5.3-Flash (API)   | 13.24 / 14.71 / 27.94     | 15.69 / 17.65 / 33.33     | 1.35 / 9.46 / 10.81       |
+| RCA-agent, GPT-4o     | 7.35 / 9.56 / 16.91       | 7.84 / 3.92 / 11.76       | 7.43 / 6.76 / 14.19       |
+| RCA-agent, Qwen3-235B | 10.29 / 14.71 / 25.00     | 9.80 / 9.80 / 19.61       | 6.08 / 6.76 / 12.84       |
+| RCA-agent, GLM-4.7    | 11.03 / 11.76 / 22.79     | 15.69 / 17.65 / 33.33     | 10.14 / 10.81 / **20.95** |
 
 **Cost.** One LLM call per query: mean input tokens 235--319, mean output tokens 56--60, per-dataset combined means 291--379, pooled mean ≈0.36 K tokens — i.e. 0.11%--0.21% of the 179--268 K tokens a script-generating agent consumes per query.
 
@@ -130,19 +114,19 @@ This recomputes all main/ablation/routing/element tables and audits them against
 
 All figures in the manuscript are vector PDFs under `tex/MDPI_template_ACS/`:
 
-| Figure (label) | File | Generated by |
-|---|---|---|
-| Framework | `0.framework.pdf` | drawing (no data) |
-| Prompt template | `0.prompt.pdf` | typeset template (no data) |
-| Anomaly statistics (Bank) | `0.bank_fault_anomaly_analysis.pdf` | OmniTransfer artifacts |
-| Topology graph construction | `0.graph.pdf` | drawing (no data) |
-| Component localization comparison | `0.baseline_comparison.pdf` | `results/FINAL_baselines_component_accuracy.csv` |
-| Ablation | `0.ablation.pdf` | `tex/make_result_figs.py` |
-| Clustering strategies | `0.clustering_variants.pdf` | `results/rev1_audit/x18_clustering_variants.csv`, `x19_*` |
-| Hyperparameter sensitivity | `0.hyperparameter.pdf` | `results/rev1_audit/x15_min_samples_sweep_and_fig_rev1.py` (from `eps_sweep/num_sweep/min_samples_sweep.csv`) |
-| PC pre-window history | `0.pcrht_history.pdf` | `tex/make_result_figs.py` (values from `pcrht_sweep.csv`, see `x6_pcrht_rev1.py`) |
-| Detector routing | `0.detector_routing.pdf` | `results/e2e_Market-*_rule_*.jsonl` |
-| Token consumption | `0.token_volume.pdf` | `tex/make_token_fig_rev1.py` (data: `results/token_stats*.csv`) |
+| Figure (label)                    | File                                | Generated by                                                                                                  |
+| --------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Framework                         | `0.framework.pdf`                   | drawing (no data)                                                                                             |
+| Prompt template                   | `0.prompt.pdf`                      | typeset template (no data)                                                                                    |
+| Anomaly statistics (Bank)         | `0.bank_fault_anomaly_analysis.pdf` | OmniTransfer artifacts                                                                                        |
+| Topology graph construction       | `0.graph.pdf`                       | drawing (no data)                                                                                             |
+| Component localization comparison | `0.baseline_comparison.pdf`         | `results/FINAL_baselines_component_accuracy.csv`                                                              |
+| Ablation                          | `0.ablation.pdf`                    | `tex/make_result_figs.py`                                                                                     |
+| Clustering strategies             | `0.clustering_variants.pdf`         | `results/rev1_audit/x18_clustering_variants.csv`, `x19_*`                                                     |
+| Hyperparameter sensitivity        | `0.hyperparameter.pdf`              | `results/rev1_audit/x15_min_samples_sweep_and_fig_rev1.py` (from `eps_sweep/num_sweep/min_samples_sweep.csv`) |
+| PC pre-window history             | `0.pcrht_history.pdf`               | `tex/make_result_figs.py` (values from `pcrht_sweep.csv`, see `x6_pcrht_rev1.py`)                             |
+| Detector routing                  | `0.detector_routing.pdf`            | `results/e2e_Market-*_rule_*.jsonl`                                                                           |
+| Token consumption                 | `0.token_volume.pdf`                | `tex/make_token_fig_rev1.py` (data: `results/token_stats*.csv`)                                               |
 
 ## 7. Reproducing the RCA-agent Baseline
 
