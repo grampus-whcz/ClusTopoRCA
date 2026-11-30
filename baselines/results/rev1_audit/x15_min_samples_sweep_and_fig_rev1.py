@@ -71,9 +71,9 @@ def make_figure():
     eps = pd.read_csv(os.path.join(RESULTS, "eps_sweep.csv"))
     ms = pd.read_csv(os.path.join(RESULTS, "min_samples_sweep.csv"))
     num = pd.read_csv(os.path.join(RESULTS, "num_sweep.csv"))
-    panels = [("eps_seconds", eps, "eps", 60),
-              ("min_samples", ms, "min_samples", 3),
-              ("window num (min)", num, "num", None)]
+    panels = [(r"$\epsilon (seconds)$", eps, "eps", 60),
+              (r"$\mathtt{min\_samples}$", ms, "min_samples", 3),
+              (r"$\mathtt{window\_num}$ (minutes)", num, "num", None)]
     datasets = ["Bank", "Telecom", "Market-1", "Market-2"]
     markers = {"Bank": "o", "Telecom": "s", "Market-1": "^", "Market-2": "D"}
     fig, axes = plt.subplots(1, 3, figsize=(13, 3.8), sharey=True)

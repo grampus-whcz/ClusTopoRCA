@@ -1,0 +1,17 @@
+method,dataset,model,n,median_prompt,mean_prompt,median_output,geomean_total,min_total,max_total
+ClusTopoRCA,Bank,Qwen3-8B,136,300,301.0,52,351.5,281,428
+ClusTopoRCA,Bank,Qwen3-14B,136,300,301.0,54,353.0,282,416
+ClusTopoRCA,Bank,GPT-OSS-20B,136,300,301.0,54,353.8,289,429
+ClusTopoRCA,Bank,GLM-5.3-Flash,136,300,301.0,77,377.2,317,451
+ClusTopoRCA,Telecom,Qwen3-8B,51,239,234.9,47,281.3,245,333
+ClusTopoRCA,Telecom,Qwen3-14B,51,239,234.9,49,284.9,250,336
+ClusTopoRCA,Telecom,GPT-OSS-20B,51,239,234.9,53,287.7,246,360
+ClusTopoRCA,Telecom,GLM-5.3-Flash,51,239,234.9,69,304.3,255,370
+ClusTopoRCA,Market-1,Qwen3-8B,70,297,306.6,51,358.2,328,416
+ClusTopoRCA,Market-1,Qwen3-14B,70,297,306.6,57,363.4,330,426
+ClusTopoRCA,Market-1,GPT-OSS-20B,70,297,306.6,57,362.4,329,434
+ClusTopoRCA,Market-1,GLM-5.3-Flash,70,297,306.6,66,374.2,337,452
+ClusTopoRCA,Market-2,Qwen3-8B,78,316,319.2,54,372.9,331,439
+ClusTopoRCA,Market-2,Qwen3-14B,78,316,319.2,54,373.7,330,430
+ClusTopoRCA,Market-2,GPT-OSS-20B,78,316,319.2,56,375.2,320,435
+ClusTopoRCA,Market-2,GLM-5.3-Flash,78,316,319.2,71,390.8,344,455

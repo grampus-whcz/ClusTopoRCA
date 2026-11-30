@@ -1,0 +1,5 @@
+dataset,n,median_prompt,mean_prompt,median_output,geomean_total,p5,p95
+Bank,544,300,301.0,56,358.7,312,412
+Market-1,280,297,306.6,58,364.5,336,414
+Market-2,312,316,319.2,58,378.1,342,419
+Telecom,204,239,234.9,52,289.4,256,335

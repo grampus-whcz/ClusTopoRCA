@@ -686,86 +686,162 @@ Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
 \tcb@temp=\box72
 \tcb@temp=\box73
 \tcb@temp=\box74
+) (algorithm.sty
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
+nment
+
+(ifthen.sty
+Package: ifthen 2020/11/24 v1.1c Standard LaTeX ifthen package (DPC)
 )
-(sn-article-zh.aux)
+\@float@every@algorithm=\toks39
+\c@algorithm=\count343
+) (algpseudocode.sty
+Package: algpseudocode 
+ (algorithmicx.sty
+Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
+
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+\c@ALG@line=\count344
+\c@ALG@rem=\count345
+\c@ALG@nested=\count346
+\ALG@tlm=\skip69
+\ALG@thistlm=\skip70
+\c@ALG@Lnr=\count347
+\c@ALG@blocknr=\count348
+\c@ALG@storecount=\count349
+\c@ALG@tmpcounter=\count350
+\ALG@tmplength=\skip71
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (threeparttable.sty
+Package: threeparttable 2003/06/13  v 3.0
+\@tempboxb=\box75
+) (adjustbox.sty
+Package: adjustbox 2020/08/19 v1.3 Adjusting TeX boxes (trim, clip, ...)
+ (xkeyval.sty
+Package: xkeyval 2020/11/20 v2.8 package option processing (HA)
+ (xkeyval (xkvutils
+\XKV@toks=\toks40
+\XKV@tempa@toks=\toks41
+)
+\XKV@depth=\count351
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(adjcalc.sty
+Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
+-ends (calc, etex, pgfmath)
+) (trimclip.sty
+Package: trimclip 2020/08/19 v1.2 Trim and clip general TeX material
+ (collectbox.sty
+Package: collectbox 2012/05/17 v0.4b Collect macro arguments as boxes
+\collectedbox=\box76
+)
+\tc@llx=\dimen316
+\tc@lly=\dimen317
+\tc@urx=\dimen318
+\tc@ury=\dimen319
+Package trimclip Info: Using driver 'tc-xetex.def'.
+ (tc-xetex.def
+File: tc-xetex.def 2019/01/04 v2.2 Clipping driver for xetex
+))
+\adjbox@Width=\dimen320
+\adjbox@Height=\dimen321
+\adjbox@Depth=\dimen322
+\adjbox@Totalheight=\dimen323
+\adjbox@pwidth=\dimen324
+\adjbox@pheight=\dimen325
+\adjbox@pdepth=\dimen326
+\adjbox@ptotalheight=\dimen327
+ (ifoddpage.sty
+Package: ifoddpage 2016/04/23 v1.1 Conditionals for odd/even page detection
+\c@checkoddpage=\count352
+)
+(varwidth.sty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box77
+\sift@deathcycles=\count353
+\@vwid@loff=\dimen328
+\@vwid@roff=\dimen329
+)) (sn-article-zh.aux)
 \openout1 = `sn-article-zh.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 44.
+LaTeX Font Info:    ... okay on input line 44.
 
 Package fontspec Info: Adjusting the maths setup (use [no-math] to avoid
 (fontspec)             this).
 
 \symlegacymaths=\mathgroup6
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 35.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 35.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 35.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 35.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 35.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 35.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 35.
-LaTeX Font Info:    Redeclaring math accent \check on input line 35.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 35.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 35.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 35.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 35.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 35.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 44.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 44.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 44.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 44.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 44.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 44.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 44.
+LaTeX Font Info:    Redeclaring math accent \check on input line 44.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 44.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 44.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 44.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 44.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 44.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 35.
+(Font)              `operators' in the math version `normal' on input line 44.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/lmr/m/n on input line 35.
+(Font)                  OT1/cmr/m/n --> TU/lmr/m/n on input line 44.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 35.
+(Font)              `operators' in the math version `bold' on input line 44.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/lmr/m/n on input line 35.
+(Font)                  OT1/cmr/bx/n --> TU/lmr/m/n on input line 44.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  TU/lmr/m/n --> TU/lmr/m/n on input line 35.
+(Font)                  TU/lmr/m/n --> TU/lmr/m/n on input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 35.
+(Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> TU/lmr/b/n on input line 35.
+(Font)                  OT1/cmr/bx/n --> TU/lmr/b/n on input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 35.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 35.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 44.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  TU/lmr/m/n --> TU/lmr/b/n on input line 35.
+(Font)                  TU/lmr/m/n --> TU/lmr/b/n on input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> TU/lmr/b/it on input line 35.
+(Font)                  OT1/cmr/bx/it --> TU/lmr/b/it on input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 35.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 44.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 35.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 44.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -801,7 +877,7 @@ LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring ON on input line 35.
+Package hyperref Info: Link coloring ON on input line 44.
 (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -809,17 +885,18 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 ) (gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count343
+\c@section@level=\count354
 )
-LaTeX Info: Redefining \ref on input line 35.
-LaTeX Info: Redefining \pageref on input line 35.
-LaTeX Info: Redefining \nameref on input line 35.
+LaTeX Info: Redefining \ref on input line 44.
+LaTeX Info: Redefining \pageref on input line 44.
+LaTeX Info: Redefining \nameref on input line 44.
  (sn-article-zh.out)
 (sn-article-zh.out)
 \@outlinefile=\write4
 \openout4 = `sn-article-zh.out'.
 
 Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: threeparttable package is loaded.
 Package caption Info: End \AtBeginDocument code.
 
 Package fontspec Info: Font family 'FandolHei-Regular(0)' created for font
@@ -838,18 +915,38 @@ Package fontspec Info: Font family 'FandolHei-Regular(0)' created for font
 (fontspec)             <->"[FandolHei-Bold.otf]/OT:script=hani;language=dflt;"
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 37.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 46.
 
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 37.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 46.
 
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
 ]
+LaTeX Font Info:    Font shape `TU/FandolSong-Regular(0)/m/sl' in size <10.95> 
+not available
+(Font)              Font shape `TU/FandolSong-Regular(0)/m/it' tried instead on
+ input line 78.
+ [2] [3]
+File: 0.framework.pdf Graphic file (type pdf)
+<use 0.framework.pdf>
+ [4]
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
+put line 159.
+ [5] [6]
+Overfull \hbox (2.39223pt too wide) in paragraph at lines 201--203
+\TU/FandolSong-Regular(0)/m/n/10.95 其 中，|  每 个 $\OMS/cmsy/m/n/10.95 C[]$ \TU/Fa
+ndolSong-Regular(0)/m/n/10.95 对 应 一 个 候 选 故 障 相 关 区 间，| $\OMS/cmsy/m/n/10.95 C[
+]$ \TU/FandolSong-Regular(0)/m/n/10.95 不 参 与 后 续 打 分。|  默 认 取 $\OML/cmm/m/it/10
+.95 ^^O \OT1/cmr/m/n/10.95 = 60$\TU/lmr/m/n/10.95 s\TU/FandolSong-Regular(0)/m/
+n/10.95 、| $[] \OT1/cmr/m/n/10.95 =
+ []
+
+[7]
 
 Package fontspec Info: Font family 'FandolFang-Regular(0)' created for font
 (fontspec)             'FandolFang-Regular' with options
@@ -863,196 +960,139 @@ Package fontspec Info: Font family 'FandolFang-Regular(0)' created for font
 t;"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
 
-File: 0.framework.pdf Graphic file (type pdf)
-<use 0.framework.pdf>
-LaTeX Font Info:    Font shape `TU/FandolSong-Regular(0)/m/sl' in size <10.95> 
-not available
-(Font)              Font shape `TU/FandolSong-Regular(0)/m/it' tried instead on
- input line 69.
- [2] [3] [4]
-File: 0.bank_fault_anomaly_analysis.pdf Graphic file (type pdf)
-<use 0.bank_fault_anomaly_analysis.pdf>
-LaTeX Font Info:    Trying to load font information for OMS+lmr on input line 9
-9.
- (omslmr.fd
-File: omslmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-99.
- (omslmsy.fd
-File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Font shape `OMS/lmr/m/n' in size <10> not available
-(Font)              Font shape `OMS/lmsy/m/n' tried instead on input line 99.
- [5] [6]
-Missing character: There is no 模 (U+6A21) in font [lmroman10-regular]:mapping=t
-ex-text;!
-Missing character: There is no 态 (U+6001) in font [lmroman10-regular]:mapping=t
-ex-text;!
-Missing character: There is no 类 (U+7C7B) in font [lmroman10-regular]:mapping=t
-ex-text;!
-Missing character: There is no 型 (U+578B) in font [lmroman10-regular]:mapping=t
-ex-text;!
-Missing character: There is no 实 (U+5B9E) in font [lmroman10-regular]:mapping=t
-ex-text;!
-Missing character: There is no 体 (U+4F53) in font [lmroman10-regular]:mapping=t
-ex-text;!
-Missing character: There is no 属 (U+5C5E) in font [lmroman10-regular]:mapping=t
-ex-text;!
-Missing character: There is no 性 (U+6027) in font [lmroman10-regular]:mapping=t
-ex-text;!
-Missing character: There is no 时 (U+65F6) in font [lmroman10-regular]:mapping=t
-ex-text;!
-Missing character: There is no 间 (U+95F4) in font [lmroman10-regular]:mapping=t
-ex-text;!
-Missing character: There is no 戳 (U+6233) in font [lmroman10-regular]:mapping=t
-ex-text;!
-[7]
-File: 0.graph.pdf Graphic file (type pdf)
-<use 0.graph.pdf>
- [8] [9]
-Underfull \hbox (badness 1565) in paragraph at lines 203--203
-[]|\TU/FandolSong-Regular(0)/m/n/9 指 向 该 实 体 的 边 的 数 量，|  反 映 有 多
+ [8] [9] [10]
+Overfull \hbox (3.18779pt too wide) in paragraph at lines 449--450
+[]\TU/FandolSong-Regular(0)/m/n/10.95 图 [][]\TU/lmr/m/n/10.95 3[][] \TU/FandolS
+ong-Regular(0)/m/n/10.95 在 官 方 候 选 清 单 上 比 较 \TU/lmr/m/n/10.95 ClusTopoRCA \TU/
+FandolSong-Regular(0)/m/n/10.95 的 拓 扑 因 果 定 位 器 与 \TU/lmr/m/n/10.95 CIRCA\TU/Fa
+ndolSong-Regular(0)/m/n/10.95 、| \TU/lmr/m/n/10.95 MicroCause\TU/FandolSong-Reg
+ular(0)/m/n/10.95 、| \TU/lmr/m/n/10.95 mABC
  []
 
+File: 0.baseline_comparison.pdf Graphic file (type pdf)
+<use 0.baseline_comparison.pdf>
 
-Underfull \hbox (badness 5374) in paragraph at lines 207--207
-[]|\TU/FandolSong-Regular(0)/m/n/9 可 达 异 常 节
+Overfull \hbox (5.09196pt too wide) in paragraph at lines 458--459
+[]\TU/FandolSong-Regular(0)/m/n/10.95 在 \TU/lmr/m/n/10.95 Bank \TU/FandolSong-R
+egular(0)/m/n/10.95 与 \TU/lmr/m/n/10.95 Telecom \TU/FandolSong-Regular(0)/m/n/1
+0.95 上，| \TU/lmr/m/n/10.95 ClusTopoRCA \TU/FandolSong-Regular(0)/m/n/10.95 的 \T
+U/lmr/m/n/10.95 hit@1/hit@3 \TU/FandolSong-Regular(0)/m/n/10.95 均 高 于 \TU/lmr/m
+/n/10.95 CIRCA\TU/FandolSong-Regular(0)/m/n/10.95 ：| \TU/lmr/m/n/10.95 Bank \TU
+/FandolSong-Regular(0)/m/n/10.95 上 为 \TU/lmr/m/n/10.95 0.272/0.456
  []
 
-
-Underfull \hbox (badness 1253) in paragraph at lines 207--207
-[]|\TU/FandolSong-Regular(0)/m/n/9 在 时 间 窗 内 从 该 实 体 可 达 的 下 游 异
- []
-
-[10]
-Overfull \hbox (38.08253pt too wide) in paragraph at lines 253--255
-\TU/FandolSong-Regular(0)/m/n/10.95 其 中 $\OML/cmm/m/it/10.95 W[]$\TU/FandolSong
--Regular(0)/m/n/10.95 、| $\OML/cmm/m/it/10.95 W[]$\TU/FandolSong-Regular(0)/m/n
-/10.95 、| $\OML/cmm/m/it/10.95 W[]$\TU/FandolSong-Regular(0)/m/n/10.95 、| $\OML
-/cmm/m/it/10.95 W[]$ \TU/FandolSong-Regular(0)/m/n/10.95 分 别 为 时 序、|  拓 扑、|  异 
-常 计 数 与 因 果 一 致 性 维 度 的 权 重，| $\OML/cmm/m/it/10.95 component[]$
- []
-
-[11] [12] [13] [14] [15] [16] [17] [18]
-File: 0.ablation_ClusTopo.pdf Graphic file (type pdf)
-<use 0.ablation_ClusTopo.pdf>
- [19] [20]
+[11] [12]
+File: 0.ablation.pdf Graphic file (type pdf)
+<use 0.ablation.pdf>
+ [13]
+File: 0.clustering_variants.pdf Graphic file (type pdf)
+<use 0.clustering_variants.pdf>
+ [14]
 File: 0.hyperparameter.pdf Graphic file (type pdf)
 <use 0.hyperparameter.pdf>
- [21] [22] [23] [24] [25]
-File: 0.case.pdf Graphic file (type pdf)
-<use 0.case.pdf>
-
-[26]
-File: 0.stage_cost.pdf Graphic file (type pdf)
-<use 0.stage_cost.pdf>
- [27] [28] [29] [30]
-Underfull \hbox (badness 4739) in paragraph at lines 843--843
-[]|\TU/lmr/m/n/8 ReAct \TU/FandolSong-Regular(0)/m/n/8 智 能 体
- []
-
-
-Underfull \hbox (badness 1281) in paragraph at lines 846--846
-[]|\TU/lmr/m/n/8 SOP \TU/FandolSong-Regular(0)/m/n/8 约 束 智 能
- []
-
-[31]
-Overfull \hbox (21.9988pt too wide) in paragraph at lines 878--879
+ [15]
+File: 0.pcrht_history.pdf Graphic file (type pdf)
+<use 0.pcrht_history.pdf>
+ [16]
+File: 0.detector_routing.pdf Graphic file (type pdf)
+<use 0.detector_routing.pdf>
+ [17]
+File: 0.token_volume.pdf Graphic file (type pdf)
+<use 0.token_volume.pdf>
+ [18] [19]
+Overfull \hbox (21.9988pt too wide) in paragraph at lines 839--840
 \TU/FandolSong-Regular(0)/b/n/10.95 数 据 可 用 性 \TU/FandolSong-Regular(0)/m/n/10.
 95 支 持 本 文 结 论 的 数 据 与 代 码 已 在 \TU/lmr/m/n/10.95 GitHub \TU/FandolSong-Regular(
 0)/m/n/10.95 仓 库 公 开：| [][]$[][][][][] [] [] [] [][][][][][] [] [][][] [] [][][
 ][][][][][][][][][][] []
  []
 
-(zh-bibliography [32] [33]
-Underfull \hbox (badness 10000) in paragraph at lines 28--29
-[]\TU/lmr/m/n/9 Toufique Ahmed, Supriyo GHOSH, Chetan Bansal, Tom Zimmermann, \
-TU/FandolSong-Regular(0)/m/n/9 等\TU/lmr/m/n/9 . Recom-
+(sn-article-zh.bbl [20]
+Underfull \hbox (badness 4492) in paragraph at lines 24--28
+[]\TU/lmr/m/n/10.95 Brandón A, Solé M, Huélamo A, et al (2020) Graph-based root
+ cause anal-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 28--29
-\TU/lmr/m/n/9 mending Root-Cause and Mitigation Steps for Cloud Incidents using
- Large Lan-
+Underfull \hbox (badness 8151) in paragraph at lines 24--28
+\TU/lmr/m/n/10.95 ysis for service-oriented and microservice architectures. J S
+yst Softw 159(C).
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 28--29
-\TU/lmr/m/n/9 guage Models. Proceedings of the 45th IEEE/ACM International Conf
-erence on Soft-
+Underfull \hbox (badness 5274) in paragraph at lines 30--33
+[]\TU/lmr/m/n/10.95 Chang C, Wang WY, Peng WC, et al (2025) Llm4ts: Aligning pr
+e-trained
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 28--29
-\TU/lmr/m/n/9 ware Engineering (ICSE), 2023. [][]$[][][][][] [] [] [] [][][] []
- [][][][][][][][][] [] [][][] [] [][][][][][] [] [][][][][][][][] [] [][][][][]
-[][][][][][] []
+Underfull \hbox (badness 1342) in paragraph at lines 30--33
+\TU/lmr/m/n/10.95 llms as data-efficient time-series forecasters. ACM Trans Int
+ell Syst Technol 16(3).
  []
 
 
-Overfull \hbox (12.47876pt too wide) in paragraph at lines 28--29
-[][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][
-][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][][]
-[][][][][][][][][][][][][][][][][][][][][][][][][][]$[][] 
+Underfull \hbox (badness 1803) in paragraph at lines 57--61
+[]\TU/lmr/m/n/10.95 Ding W, Guo Z, Zhang J, et al (2026) Decausal: Deviation-aw
+are causal infer-
  []
 
-[34] [35] [36]
-Underfull \hbox (badness 1895) in paragraph at lines 67--68
-[]\TU/lmr/m/n/9 Chuanjia Hou, Tong Jia, Yifan Wu, Ying Li, \TU/FandolSong-Regul
-ar(0)/m/n/9 等\TU/lmr/m/n/9 . Diagnosing Performance Issues in Microser-
- []
-
-
-Underfull \hbox (badness 2941) in paragraph at lines 67--68
-\TU/lmr/m/n/9 vices with Heterogeneous Data Source. 2021 IEEE Intl Conf on Para
-llel & Distributed Pro-
+[21] [22] [23]
+Underfull \hbox (badness 3838) in paragraph at lines 236--239
+[]\TU/lmr/m/n/10.95 Sui Y, Zhang Y, Sun J, et al (2023) Logkg: Log failure diag
+nosis through
  []
 
 
-Underfull \hbox (badness 1728) in paragraph at lines 67--68
-\TU/lmr/m/n/9 cessing with Applications, Big Data & Cloud Computing, Sustainabl
-e Computing & Communi-
- []
-
-[37] [38]
-Underfull \hbox (badness 1365) in paragraph at lines 94--95
-[]\TU/lmr/m/n/9 Ailin Deng, Bryan Hooi. Graph Neural Network-Based Anomaly Dete
-ction in Multivariate Time
+Underfull \hbox (badness 10000) in paragraph at lines 236--239
+\TU/lmr/m/n/10.95 knowledge graph. IEEE Transactions on Services Computing 16(5
+):3493–3507.
  []
 
 
-Underfull \hbox (badness 3919) in paragraph at lines 94--95
-\TU/lmr/m/n/9 Series. Proceedings of the AAAI Conference on Artificial Intellig
-ence, 35: 4027-4035, 2021.
+Underfull \hbox (badness 1902) in paragraph at lines 256--260
+[]\TU/lmr/m/n/10.95 Sun Y, Pan X, Xiong X, et al (2025) Clusterrca: An end-to-e
+nd approach for
  []
 
 
-Underfull \hbox (badness 2538) in paragraph at lines 95--96
-[]\TU/lmr/m/n/9 Shreshth Tuli, Giuliano Casale, Nicholas R. Jennings. TranAD: d
-eep transformer networks for
+Underfull \hbox (badness 1635) in paragraph at lines 256--260
+\TU/lmr/m/n/10.95 network fault localization and classification for hpc system.
+ In: 2025 IEEE 36th
  []
 
 
-Underfull \hbox (badness 1320) in paragraph at lines 95--96
-\TU/lmr/m/n/9 anomaly detection in multivariate time series data. Proc. VLDB En
-dow., 15: 1201 |\TU/FandolSong-Regular(0)/m/n/9 –| \TU/lmr/m/n/9 1214, 2022.
- []
-
-[39]
-Underfull \hbox (badness 3088) in paragraph at lines 102--103
-[]\TU/lmr/m/n/9 Yuhan Zhu, Jian Wang, Bing Li, Yuqi Zhao, \TU/FandolSong-Regula
-r(0)/m/n/9 等\TU/lmr/m/n/9 . MicroIRC: Instance-level Root Cause Lo-
+Underfull \hbox (badness 1515) in paragraph at lines 256--260
+\TU/lmr/m/n/10.95 International Symposium on Software Reliability Engineering (
+ISSRE), pp 347–358,
  []
 
 
-Underfull \hbox (badness 5161) in paragraph at lines 102--103
-\TU/lmr/m/n/9 calization for Microservice Systems. Journal of Systems and Softw
-are, 216: 112145, 2024.
+Underfull \hbox (badness 2884) in paragraph at lines 273--277
+[]\TU/lmr/m/n/10.95 Tuli S, Casale G, Jennings NR (2022) Tranad: deep transform
+er networks for
  []
 
-[40]) [41] (sn-article-zh.aux)
+[24] [25]
+Underfull \hbox (badness 2644) in paragraph at lines 412--416
+[]\TU/lmr/m/n/10.95 Zhu Y, Wang J, Li B, et al (2024) Microirc: Instance-level 
+root cause local-
+ []
+
+
+Underfull \hbox (badness 5832) in paragraph at lines 412--416
+\TU/lmr/m/n/10.95 ization for microservice systems. Journal of Systems and Soft
+ware 216:112145.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 412--416
+[][]\TU/lmtt/m/n/10.95 doi:https://doi.org/10.1016/j.jss.2024.112145[][]\TU/lmr
+/m/n/10.95 , URL [][]$[][][][][] [] [] [] [][][] []
+ []
+
+) [26] (sn-article-zh.aux)
 Package rerunfilecheck Info: File `sn-article-zh.out' has not changed.
-(rerunfilecheck)             Checksum: 87B9334BC9DAAC7BAFDDF7D0C2DE9510;3496.
+(rerunfilecheck)             Checksum: 10FC466801B3676FC83C64A24D214B73;4176.
  )
-Output written on sn-article-zh.xdv (41 pages, 1029824 bytes).
+Output written on sn-article-zh.xdv (26 pages, 615064 bytes).

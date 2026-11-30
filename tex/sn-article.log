@@ -750,22 +750,7 @@ File: tikzlibraryfadings.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 File: pgflibraryfadings.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 ))) (tcbposter.code.tex
 Library (tcolorbox): 'tcbposter.code.tex' version '5.0.2'
-)) (cleveref.sty
-Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
-Package cleveref Info: `hyperref' support loaded on input line 2370.
-LaTeX Info: Redefining \cref on input line 2370.
-LaTeX Info: Redefining \Cref on input line 2370.
-LaTeX Info: Redefining \crefrange on input line 2370.
-LaTeX Info: Redefining \Crefrange on input line 2370.
-LaTeX Info: Redefining \cpageref on input line 2370.
-LaTeX Info: Redefining \Cpageref on input line 2370.
-LaTeX Info: Redefining \cpagerefrange on input line 2370.
-LaTeX Info: Redefining \Cpagerefrange on input line 2370.
-LaTeX Info: Redefining \labelcref on input line 2370.
-LaTeX Info: Redefining \labelcpageref on input line 2370.
-Package cleveref Info: `amsthm' support loaded on input line 3026.
-Package cleveref Info: `listings' support loaded on input line 3131.
-) (algorithm.sty
+)) (algorithm.sty
 Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
 Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
 nment
@@ -792,15 +777,15 @@ Package: soul 2003/11/17 v2.4 letterspacing/underlining (mf)
 \SOUL@ulht=\dimen304
 ) (amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-
-(amsfonts.sty
+ (amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-)) (mathrsfs.sty
+))
+(mathrsfs.sty
 Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
 \symrsfs=\mathgroup6
 ) (multirow.sty
@@ -837,24 +822,70 @@ Package: tabularx 2020/01/15 v2.11c `tabularx' package (DPC)
 \TX@delta=\dimen323
 \TX@cols=\count354
 \TX@ftn=\toks63
-)
-(makecell.sty
+) (makecell.sty
 Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
 \rotheadsize=\dimen324
 \c@nlinenum=\count355
 \TeXr@lab=\toks64
-) (caption.sty
+)
+(adjustbox.sty
+Package: adjustbox 2020/08/19 v1.3 Adjusting TeX boxes (trim, clip, ...)
+ (xkeyval.sty
+Package: xkeyval 2020/11/20 v2.8 package option processing (HA)
+ (xkeyval (xkvutils
+\XKV@toks=\toks65
+\XKV@tempa@toks=\toks66
+)
+\XKV@depth=\count356
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+)) (adjcalc.sty
+Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
+-ends (calc, etex, pgfmath)
+) (trimclip.sty
+Package: trimclip 2020/08/19 v1.2 Trim and clip general TeX material
+
+(collectbox.sty
+Package: collectbox 2012/05/17 v0.4b Collect macro arguments as boxes
+\collectedbox=\box105
+)
+\tc@llx=\dimen325
+\tc@lly=\dimen326
+\tc@urx=\dimen327
+\tc@ury=\dimen328
+Package trimclip Info: Using driver 'tc-xetex.def'.
+ (tc-xetex.def
+File: tc-xetex.def 2019/01/04 v2.2 Clipping driver for xetex
+))
+\adjbox@Width=\dimen329
+\adjbox@Height=\dimen330
+\adjbox@Depth=\dimen331
+\adjbox@Totalheight=\dimen332
+\adjbox@pwidth=\dimen333
+\adjbox@pheight=\dimen334
+\adjbox@pdepth=\dimen335
+\adjbox@ptotalheight=\dimen336
+ (ifoddpage.sty
+Package: ifoddpage 2016/04/23 v1.1 Conditionals for odd/even page detection
+\c@checkoddpage=\count357
+) (varwidth.sty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box106
+\sift@deathcycles=\count358
+\@vwid@loff=\dimen337
+\@vwid@roff=\dimen338
+)) (caption.sty
 Package: caption 2022/03/01 v3.6b Customizing captions (AR)
- (caption3.sty
+
+(caption3.sty
 Package: caption3 2022/03/17 v2.3b caption3 kernel (AR)
-\caption@tempdima=\dimen325
-\captionmargin=\dimen326
-\caption@leftmargin=\dimen327
-\caption@rightmargin=\dimen328
-\caption@width=\dimen329
-\caption@indent=\dimen330
-\caption@parindent=\dimen331
-\caption@hangindent=\dimen332
+\caption@tempdima=\dimen339
+\captionmargin=\dimen340
+\caption@leftmargin=\dimen341
+\caption@rightmargin=\dimen342
+\caption@width=\dimen343
+\caption@indent=\dimen344
+\caption@parindent=\dimen345
+\caption@hangindent=\dimen346
 Package caption Info: Unknown document class (or package),
 (caption)             standard defaults will be used.
 Package caption Info: \@makecaption = \long macro:#1#2->\ifx \FigName \@captype
@@ -866,8 +897,8 @@ Package caption Warning: Unknown document class (or package),
 (caption)                standard defaults will be used.
 See the caption package documentation for explanation.
 
-\c@caption@flags=\count356
-\c@continuedfloat=\count357
+\c@caption@flags=\count359
+\c@continuedfloat=\count360
 Package caption Info: float package is loaded.
 Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
@@ -878,15 +909,15 @@ Package caption Info: wrapfig package is loaded.
 Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
 
 Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
-\c@ALG@line=\count358
-\c@ALG@rem=\count359
-\c@ALG@nested=\count360
+\c@ALG@line=\count361
+\c@ALG@rem=\count362
+\c@ALG@nested=\count363
 \ALG@tlm=\skip73
 \ALG@thistlm=\skip74
-\c@ALG@Lnr=\count361
-\c@ALG@blocknr=\count362
-\c@ALG@storecount=\count363
-\c@ALG@tmpcounter=\count364
+\c@ALG@Lnr=\count364
+\c@ALG@blocknr=\count365
+\c@ALG@storecount=\count366
+\c@ALG@tmpcounter=\count367
 \ALG@tmplength=\skip75
 ) (algpseudocode.sty
 Package: algpseudocode 
@@ -897,8 +928,8 @@ Package: seqsplit 2006/08/07 v0.1 Splitting long sequences (DNA, RNA, proteins,
  etc.) 
 ) (tabto.sty
 Package: tabto 2018/12/28  v 1.4  Another tabbing mechanism
-\CurrentLineWidth=\dimen333
-\TabPrevPos=\dimen334
+\CurrentLineWidth=\dimen347
+\TabPrevPos=\dimen348
 ) (textcomp.sty
 Package: textcomp 2020/02/02 v2.0n Standard LaTeX package
 ) (manyfoot.sty
@@ -906,16 +937,16 @@ Package: manyfoot 2019/08/03 v1.11 Many Footnote Levels Package (NCC)
  (nccfoots.sty
 Package: nccfoots 2005/02/03 v1.2 NCC Footnotes Package (NCC)
 )
-\MFL@columnwidth=\dimen335
+\MFL@columnwidth=\dimen349
 )
 (babel.sty
 Package: babel 2022/02/26 3.73 The Babel package
-\babel@savecnt=\count365
-\U@D=\dimen336
+\babel@savecnt=\count368
+\U@D=\dimen350
 \l@unhyphenated=\language87
  (xebabel.def (txtbabel.def))
 \bbl@readstream=\read4
-\bbl@dirlevel=\count366
+\bbl@dirlevel=\count369
  (english.ldf
 Language: english 2017/06/06 v3.3r English support from the babel system
 Package babel Info: Hyphen rules for 'canadian' set to \l@english
@@ -929,9 +960,9 @@ Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
 Package: l3keys2e 2022-01-12 LaTeX2e option processing using LaTeX3 keys
 )
 Package: lipsum 2021-09-20 v2.7 150 paragraphs of Lorem Ipsum dummy text
-\g__lipsum_par_int=\count367
-\l__lipsum_a_int=\count368
-\l__lipsum_b_int=\count369
+\g__lipsum_par_int=\count370
+\l__lipsum_a_int=\count371
+\l__lipsum_b_int=\count372
  (lipsum.ltd)) (ragged2e.sty
 Package: ragged2e 2021/12/15 v3.1 ragged2e Package
 \CenteringLeftskip=\skip76
@@ -948,6 +979,22 @@ Package: ragged2e 2021/12/15 v3.1 ragged2e Package
 \RaggedLeftParindent=\skip87
 \RaggedRightParindent=\skip88
 \JustifyingParindent=\skip89
+) (cleveref.sty
+Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
+Package cleveref Info: `hyperref' support loaded on input line 2370.
+LaTeX Info: Redefining \cref on input line 2370.
+LaTeX Info: Redefining \Cref on input line 2370.
+LaTeX Info: Redefining \crefrange on input line 2370.
+LaTeX Info: Redefining \Crefrange on input line 2370.
+LaTeX Info: Redefining \cpageref on input line 2370.
+LaTeX Info: Redefining \Cpageref on input line 2370.
+LaTeX Info: Redefining \cpagerefrange on input line 2370.
+LaTeX Info: Redefining \Cpagerefrange on input line 2370.
+LaTeX Info: Redefining \labelcref on input line 2370.
+LaTeX Info: Redefining \labelcpageref on input line 2370.
+Package cleveref Info: `amsthm' support loaded on input line 3026.
+Package cleveref Info: `algorithmicx' support loaded on input line 3120.
+Package cleveref Info: `listings' support loaded on input line 3131.
 )
 (tikzlibraryshapes.geometric.code.tex
 File: tikzlibraryshapes.geometric.code.tex 2021/05/15 v3.1.9a (3.1.9a)
@@ -956,43 +1003,43 @@ File: pgflibraryshapes.geometric.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 ))
 (pgflibraryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgfarrowinset=\dimen337
-\pgfarrowlength=\dimen338
-\pgfarrowwidth=\dimen339
-\pgfarrowlinewidth=\dimen340
+\pgfarrowinset=\dimen351
+\pgfarrowlength=\dimen352
+\pgfarrowwidth=\dimen353
+\pgfarrowlinewidth=\dimen354
 ) (tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 )
 (tikzlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 )
-\c@theorem=\count370
-\c@example=\count371
-\c@remark=\count372
-\c@definition=\count373
+\c@theorem=\count373
+\c@example=\count374
+\c@remark=\count375
+\c@definition=\count376
  (sn-article.aux)
 \openout1 = `sn-article.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 210.
-LaTeX Font Info:    ... okay on input line 210.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 210.
-LaTeX Font Info:    ... okay on input line 210.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 210.
-LaTeX Font Info:    ... okay on input line 210.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 210.
-LaTeX Font Info:    ... okay on input line 210.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 210.
-LaTeX Font Info:    ... okay on input line 210.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 210.
-LaTeX Font Info:    ... okay on input line 210.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 210.
-LaTeX Font Info:    ... okay on input line 210.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 210.
-LaTeX Font Info:    ... okay on input line 210.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 210.
-LaTeX Font Info:    ... okay on input line 210.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 210.
-LaTeX Font Info:    ... okay on input line 210.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 192.
+LaTeX Font Info:    ... okay on input line 192.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -1029,13 +1076,13 @@ LaTeX Font Info:    ... okay on input line 210.
 * \@reversemargintrue
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Redefining \S on input line 210.
-LaTeX Font Info:    Redeclaring symbol font `AMSa' on input line 210.
+LaTeX Info: Redefining \S on input line 192.
+LaTeX Font Info:    Redeclaring symbol font `AMSa' on input line 192.
 LaTeX Font Info:    Overwriting symbol font `AMSa' in version `normal'
-(Font)                  U/msa/m/n --> U/msa/m/n on input line 210.
+(Font)                  U/msa/m/n --> U/msa/m/n on input line 192.
 LaTeX Font Info:    Overwriting symbol font `AMSa' in version `bold'
-(Font)                  U/msa/m/n --> U/msa/m/n on input line 210.
-Package hyperref Info: Link coloring ON on input line 210.
+(Font)                  U/msa/m/n --> U/msa/m/n on input line 192.
+Package hyperref Info: Link coloring ON on input line 192.
 (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -1043,41 +1090,41 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 ) (gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count374
+\c@section@level=\count377
 )
-LaTeX Info: Redefining \ref on input line 210.
-LaTeX Info: Redefining \pageref on input line 210.
-LaTeX Info: Redefining \nameref on input line 210.
+LaTeX Info: Redefining \ref on input line 192.
+LaTeX Info: Redefining \pageref on input line 192.
+LaTeX Info: Redefining \nameref on input line 192.
  (sn-article.out)
 (sn-article.out)
 \@outlinefile=\write4
 \openout4 = `sn-article.out'.
 
-\c@lstlisting=\count375
+\c@lstlisting=\count378
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
 File: 0.ORCID-iD_icon_vector.pdf Graphic file (type pdf)
 <use 0.ORCID-iD_icon_vector.pdf>
-LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 249.
+LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 231.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 249
+LaTeX Font Info:    Trying to load font information for U+msa on input line 231
 .
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 249
+LaTeX Font Info:    Trying to load font information for U+msb on input line 231
 .
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for U+rsfs on input line 24
-9.
+LaTeX Font Info:    Trying to load font information for U+rsfs on input line 23
+1.
  (ursfs.fd
 File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
 )
 
 LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 249.
+(Font)              size <8> substituted on input line 231.
 
 File: 0.ORCID-iD_icon_vector.pdf Graphic file (type pdf)
 <use 0.ORCID-iD_icon_vector.pdf>
@@ -1091,22 +1138,21 @@ File: 0.ORCID-iD_icon_vector.pdf Graphic file (type pdf)
 <use 0.ORCID-iD_icon_vector.pdf>
 File: 0.ORCID-iD_icon_vector.pdf Graphic file (type pdf)
 <use 0.ORCID-iD_icon_vector.pdf>
-LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 24
-9.
+LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 23
+1.
 
 LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <5.52061> not available
-(Font)              size <6> substituted on input line 249.
+(Font)              size <6> substituted on input line 231.
 
+Missing character: There is no – ("2013) in font ec-lmr9!
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [1
 
 ]
-LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 24
-9.
-
-Missing character: There is no ’ ("2019) in font ec-lmr10!
+LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 23
+1.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -1114,9 +1160,6 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [3]
-File: 0.framework.pdf Graphic file (type pdf)
-<use 0.framework.pdf>
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [4]
@@ -1126,32 +1169,28 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [6]
+Underfull \hbox (badness 1009) in paragraph at lines 278--279
+\T1/lmr/m/n/10.03749 Aware Causal Scor-ing and Lo-cal-iza-tion, and Task-Constr
+ained LLM Se-man-tic
+ []
+
+File: 0.framework.pdf Graphic file (type pdf)
+<use 0.framework.pdf>
+
+Overfull \hbox (230.48825pt too wide) in paragraph at lines 287--310
+ [] 
+ []
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [7]
-File: 0.bank_fault_anomaly_analysis.pdf Graphic file (type pdf)
-<use 0.bank_fault_anomaly_analysis.pdf>
-LaTeX Font Info:    Trying to load font information for OMS+lmr on input line 3
-08.
-
-(omslmr.fd
-File: omslmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-308.
- (omslmsy.fd
-File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Font shape `OMS/lmr/m/n' in size <10.03749> not available
-(Font)              Font shape `OMS/lmsy/m/n' tried instead on input line 308.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 3
-08.
- (t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [8]
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
+put line 339.
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [9]
@@ -1164,92 +1203,80 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [12]
-File: 0.graph.pdf Graphic file (type pdf)
-<use 0.graph.pdf>
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
+72.
 
+(t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [13]
+Overfull \hbox (182.39272pt too wide) in paragraph at lines 502--516
+ [] 
+ []
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [14]
-Underfull \hbox (badness 6157) in paragraph at lines 418--418
-[]|\T1/lmr/m/n/10.03749 The num-ber of in-com-ing
- []
-
-
-Underfull \hbox (badness 2707) in paragraph at lines 418--418
-\T1/lmr/m/n/10.03749 degree of 1 (only de-pen-dent
- []
-
-
-Underfull \hbox (badness 7851) in paragraph at lines 418--418
-[]|\T1/lmr/m/n/10.03749 The num-ber of out-go-ing
- []
-
-
-Underfull \hbox (badness 1874) in paragraph at lines 418--418
-\T1/lmr/m/n/10.03749 edges from the en-tity, re-
- []
-
-
-Underfull \hbox (badness 1331) in paragraph at lines 418--418
-\T1/lmr/m/n/10.03749 degree of 4 (de-pen-dent on a
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 418--418
-[]|\T1/lmr/m/n/10.03749 Reachable
- []
-
-
-Underfull \hbox (badness 1112) in paragraph at lines 418--418
-\T1/lmr/m/n/10.03749 ab-nor-mal en-ti-ties reach-able
- []
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [15]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [16]
+Overfull \hbox (36.32028pt too wide) in paragraph at lines 603--628
+ [] 
+ []
+
+File: 0.baseline_comparison.pdf Graphic file (type pdf)
+<use 0.baseline_comparison.pdf>
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [17]
+
+LaTeX Warning: Text page 18 contains only floats.
+
+
+Overfull \vbox (1.56638pt too high) has occurred while \output is active []
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [18]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [19]
-Missing character: There is no ’ ("2019) in font ec-lmr10!
-Missing character: There is no ’ ("2019) in font ec-lmr10!
+File: 0.ablation.pdf Graphic file (type pdf)
+<use 0.ablation.pdf>
+File: 0.clustering_variants.pdf Graphic file (type pdf)
+<use 0.clustering_variants.pdf>
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [20]
-Missing character: There is no → ("2192) in font ec-lmr10!
-Missing character: There is no → ("2192) in font ec-lmr10!
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [21]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [22]
-Overfull \vbox (3.26091pt too high) has occurred while \output is active []
-
+File: 0.hyperparameter.pdf Graphic file (type pdf)
+<use 0.hyperparameter.pdf>
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [23]
+File: 0.pcrht_history.pdf Graphic file (type pdf)
+<use 0.pcrht_history.pdf>
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [24]
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
+File: 0.detector_routing.pdf Graphic file (type pdf)
+<use 0.detector_routing.pdf>
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -1257,8 +1284,8 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [26]
-File: 0.ablation_ClusTopo.pdf Graphic file (type pdf)
-<use 0.ablation_ClusTopo.pdf>
+File: 0.token_volume.pdf Graphic file (type pdf)
+<use 0.token_volume.pdf>
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -1266,15 +1293,6 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [28]
-LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 723.
-
-
-LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <4.015> not available
-(Font)              size <5> substituted on input line 723.
-
-File: 0.hyperparameter.pdf Graphic file (type pdf)
-<use 0.hyperparameter.pdf>
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [29]
@@ -1284,6 +1302,12 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [31]
+(sn-article.bbl
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 6
+5.
+ (t1lmss.fd
+File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [32]
@@ -1296,308 +1320,36 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [35]
-File: 0.case.pdf Graphic file (type pdf)
-<use 0.case.pdf>
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [36]
+Underfull \hbox (badness 1831) in paragraph at lines 842--853
+\T1/lmr/m/n/10.03749 Model, pp. 131--154. Apress, Berke-ley, CA (2025). [][]$ht
+tps : / / doi . org / 10 . 1007 /
+ []
+
+
+Underfull \hbox (badness 1314) in paragraph at lines 999--1020
+\T1/lmr/m/n/10.03749 X., Li, X.: Mi-cro-rank: End-to-end la-tency is-sue lo-cal
+-iza-tion with ex-tended
+ []
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [37]
-File: 0.stage_cost.pdf Graphic file (type pdf)
-<use 0.stage_cost.pdf>
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [38]
+ [38])
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [39]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [40]
-
-Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 1023.
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [41]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [42]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [43]
-Missing character: There is no ’ ("2019) in font ec-lmr10!
-Missing character: There is no – ("2013) in font ec-lmr10!
-Missing character: There is no – ("2013) in font ec-lmr10!
-Missing character: There is no – ("2013) in font ec-lmr10!
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [44]
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 Topology
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 Fault-event
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 Decision
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 ReAct agent
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 tool calls +
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 zero-shot
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 trace call
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 multi-agent
- []
-
-
-Underfull \hbox (badness 6412) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 root-cause end-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 SOP-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-\T1/lmr/m/n/10.03749 constrained
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 root cause by
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 temporal
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-\T1/lmr/m/n/10.03749 clus-ter-ing +
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-\T1/lmr/m/n/10.03749 mul-ti-di-men-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-[]|\T1/lmr/m/n/10.03749 static ar-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1073--1073
-\T1/lmr/m/n/10.03749 chi-tec-ture
- []
-
-
-Underfull \hbox (badness 4036) in paragraph at lines 1073--1073
-\T1/lmr/m/n/10.03749 + run-time
- []
-
-
-Underfull \hbox (badness 5036) in paragraph at lines 1073--1073
-\T1/lmr/m/n/10.03749 time fixed up-
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [45]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [46]
-(sn-article.bbl
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [47]
-LaTeX Font Info:    Trying to load font information for T1+lmss on input line 2
-43.
-
-(t1lmss.fd
-File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Underfull \hbox (badness 7814) in paragraph at lines 231--246
-[]\T1/lmr/m/n/10.03749 Nagaraj, K., Kil-lian, C., Neville, J.: Struc-tured com-
-par-a-tive anal-y-
- []
-
-
-Underfull \hbox (badness 5847) in paragraph at lines 231--246
-\T1/lmr/m/n/10.03749 sis of sys-tems logs to di-ag-nose per-for-mance prob-lems
-. In: Pro-ceed-
- []
-
-
-Underfull \hbox (badness 5802) in paragraph at lines 231--246
-\T1/lmr/m/n/10.03749 ings of the 9th USENIX Con-fer-ence on Net-worked Sys-tems
- De-sign
- []
-
-
-Underfull \hbox (badness 1400) in paragraph at lines 231--246
-\T1/lmr/m/n/10.03749 and Im-ple-men-ta-tion. NSDI'12, p. 26. USENIX As-so-ci-a-
-tion, USA (2012).
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [48]
-Underfull \hbox (badness 1142) in paragraph at lines 482--502
-[]\T1/lmr/m/n/10.03749 Liu, F., Wang, Y., Li, Z., Ren, R., Guan, H., Yu, X., Ch
-en, X., Xie,
- []
-
-
-Underfull \hbox (badness 1609) in paragraph at lines 580--594
-[]\T1/lmr/m/n/10.03749 Ahmed, T., GHOSH, S., Bansal, C., Zim-mer-mann, T., Zhan
-g, X., Ra-
- []
-
-
-Underfull \hbox (badness 4429) in paragraph at lines 580--594
-\T1/lmr/m/n/10.03749 j-mo-han, S.: Rec-om-mend-ing root-cause and mit-i-ga-tion
- steps for cloud
- []
-
-
-Underfull \hbox (badness 6542) in paragraph at lines 580--594
-\T1/lmr/m/n/10.03749 in-ci-dents us-ing large lan-guage mod-els. In: Pro-ceed-i
-ngs of the 45th
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 580--594
-\T1/lmss/m/n/10.03749 https://www.microsoft.com/en-us/research/publication/reco
-mmending-root-cause-
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [49]
-Underfull \hbox (badness 7814) in paragraph at lines 699--706
-[]\T1/lmr/m/n/10.03749 Community, O.: 2025 In-ter-na-tional AIOPS Chal-lenge. A
-c-cessed: De-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 699--706
-\T1/lmr/m/n/10.03749 cem-ber 30, 2025 (2025). [][]$https : / / challenge . aiop
-s . cn / home / competition /
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [50]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [51]
-Missing character: There is no ‐ ("2010) in font ec-lmr10!
-Missing character: There is no ‐ ("2010) in font ec-lmr10!
-Missing character: There is no ‐ ("2010) in font ec-lmr10!
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [52]
-Underfull \hbox (badness 1057) in paragraph at lines 1246--1260
-[]\T1/lmr/m/n/10.03749 Lee, C., Yang, T., Chen, Z., Su, Y., Lyu, M.R.: Eadro: A
-n end-to-end
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [53]
-Underfull \hbox (badness 7740) in paragraph at lines 1455--1469
-[]\T1/lmr/m/n/10.03749 Zhang, X., Mit-tal, T., Bansal, C., Wang, R., Ma, M., Re
-n, Z.,
- []
-
-
-Underfull \hbox (badness 7740) in paragraph at lines 1455--1469
-\T1/lmr/m/n/10.03749 Huang, H., Ra-j-mo-han, S.: FLASH: A Work-flow Au-toma-tio
-n Agent
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1455--1469
-\T1/lmr/m/n/10.03749 for Di-ag-nos-ing Re-cur-ring In-ci-dents. Mi-crosoft Re-s
-earch tech-ni-cal re-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1455--1469
-\T1/lmr/m/n/10.03749 port (2024). [][]$https : / / www . microsoft . com / en-[
-]us / research / publication /
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [54]
-Underfull \hbox (badness 1009) in paragraph at lines 1590--1606
-[]\T1/lmr/m/n/10.03749 Ester, M., Kriegel, H.-P., Sander, J., Xu, X.: A density
--based al-go-rithm
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [55]
-Underfull \hbox (badness 1067) in paragraph at lines 1745--1761
-\T1/lmr/m/n/10.03749 Ki-gali, Rwanda, May 1-5, 2023. Open-Re-view.net, Ki-gali,
- Rwanda (2023).
- []
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [56])
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [57]
 (sn-article.aux)
 
 LaTeX Font Warning: Size substitutions with differences
-(Font)              up to 0.985pt have occurred.
+(Font)              up to 0.47939pt have occurred.
 
 Package rerunfilecheck Info: File `sn-article.out' has not changed.
-(rerunfilecheck)             Checksum: 41BEFA2A5C0765332CBEFA007304904D;6016.
+(rerunfilecheck)             Checksum: 3081963ACC8E9C222017C4E2701E61ED;7820.
  )
-Output written on sn-article.xdv (57 pages, 341168 bytes).
+Output written on sn-article.xdv (39 pages, 249268 bytes).
