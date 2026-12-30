@@ -1,0 +1,41 @@
+dataset,idx,gt_reason,pred_reason,hit,parsed,json_reason,json_hit,agree
+Market-1,0,container read I/O load,container CPU load,0,1,container CPU load,0,1.0
+Market-1,3,node memory consumption,container CPU load,0,1,container CPU load,0,1.0
+Market-1,5,container network packet corruption,node disk read I/O consumption,0,1,node disk read I/O consumption,0,1.0
+Market-1,9,node CPU load,container CPU load,0,1,node CPU spike,0,0.0
+Market-1,12,container network packet retransmission,node memory consumption,0,1,node memory consumption,0,1.0
+Market-1,17,container network packet corruption,container CPU load,0,1,container CPU load,0,1.0
+Market-1,18,container network packet retransmission,container CPU load,0,1,container CPU load,0,1.0
+Market-1,19,node disk read I/O consumption,container CPU load,0,1,container CPU load,0,1.0
+Market-1,20,container CPU load,container CPU load,1,1,container CPU load,1,1.0
+Market-1,22,container memory load,container memory load,1,1,container memory load,1,1.0
+Market-1,25,container memory load,container CPU load,0,1,container CPU load,0,1.0
+Market-1,27,container network latency,node CPU spike,0,1,node CPU spike,0,1.0
+Market-1,28,container network latency,node CPU spike,0,1,node CPU spike,0,1.0
+Market-1,29,container network latency,container process termination,0,1,container process termination,0,1.0
+Market-1,31,container process termination,container CPU load,0,1,container CPU load,0,1.0
+Market-1,32,container process termination,node disk read I/O consumption,0,1,node disk write I/O consumption,0,0.0
+Market-1,33,container network packet retransmission,container CPU load,0,1,container CPU load,0,1.0
+Market-1,35,container read I/O load,container CPU load,0,1,container CPU load,0,1.0
+Market-1,38,node disk write I/O consumption,container memory load,0,1,container memory load,0,1.0
+Market-1,39,container network packet retransmission,node memory consumption,0,1,node memory consumption,0,1.0
+Market-1,42,container read I/O load,container process termination,0,1,container process termination,0,1.0
+Market-1,44,container CPU load,container CPU load,1,1,container CPU load,1,1.0
+Market-1,45,container CPU load,container CPU load,1,1,container CPU load,1,1.0
+Market-1,47,container CPU load,container CPU load,1,1,container CPU load,1,1.0
+Market-1,50,node CPU spike,container CPU load,0,1,container CPU load,0,1.0
+Market-1,51,node disk space consumption,container memory load,0,1,container memory load,0,1.0
+Market-1,54,container memory load,container CPU load,0,1,container CPU load,0,1.0
+Market-1,55,container read I/O load,container process termination,0,1,container process termination,0,1.0
+Market-1,56,container write I/O load,container process termination,0,1,container process termination,0,1.0
+Market-1,59,container packet loss,container process termination,0,1,container process termination,0,1.0
+Market-1,60,container read I/O load,container CPU load,0,1,container CPU load,0,1.0
+Market-1,61,node disk space consumption,node disk read I/O consumption,0,1,node disk read I/O consumption,0,1.0
+Market-1,63,node memory consumption,container process termination,0,1,container process termination,0,1.0
+Market-1,65,node disk space consumption,node CPU spike,0,1,node CPU spike,0,1.0
+Market-1,66,node CPU load,node disk space consumption,0,1,node disk space consumption,0,1.0
+Market-1,67,container network packet corruption,container CPU load,0,1,container CPU load,0,1.0
+Market-1,69,container process termination,container memory load,0,1,container memory load,0,1.0
+Market-1,6,node disk read I/O consumption,node disk read I/O consumption,1,1,node disk read I/O consumption,1,1.0
+Market-1,7,container CPU load,node disk read I/O consumption,0,1,node disk read I/O consumption,0,1.0
+Market-1,26,container CPU load,container memory load,0,1,container CPU load,1,0.0

@@ -1,0 +1,9 @@
+method,dataset,n,median,mean
+foa,Bank,136,5201,5830
+foa,Market-1,70,5366,5746
+foa,Market-2,78,5761,5790
+foa,Telecom,51,4150,5581
+mabc,Bank,136,424,494
+mabc,Market-1,70,394,530
+mabc,Market-2,78,405,464
+mabc,Telecom,51,400,446
